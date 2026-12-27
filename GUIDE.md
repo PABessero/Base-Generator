@@ -1,4 +1,4 @@
-# GTNH Base Planner: full guide
+# OneBlock Base Planner: full guide
 
 Everything the planner can do, section by section. For a quick overview, see the [README](README.md).
 
@@ -12,7 +12,7 @@ Everything the planner can do, section by section. For a quick overview, see the
 - [Service floors](#service-floors)
 - [3 Heights and floor designs](#3-heights-and-floor-designs)
 - [4 Blocks and themes](#4-blocks-and-themes)
-- [5 Angles (ArchitectureCraft)](#5-angles-architecturecraft)
+- [5 Angles](#5-angles)
 - [7 Lighting](#7-lighting)
 - [Views](#views)
 - [9 Placement and export](#9-placement-and-export)
@@ -53,7 +53,7 @@ Each random base is built and checked first. It's thrown away if:
 - a floor is reached only by ladder;
 - the build has any other warning;
 - a floor spot is dark enough for mobs;
-- it doesn't fit between Y 1 and Y 255 at your placement.
+- it doesn't fit between Y -64 and Y 319 at your placement.
 
 It tries up to 15 times; about nine in ten pass. **Undo** steps back through up to 20 earlier settings.
 
@@ -109,7 +109,7 @@ Every setting Randomize changes has a padlock. A locked setting keeps its value,
 **Pyramid**
 - **Pyramid plan**: a **true pyramid** has 45° faces from the top of the ground floor's walls to a capstone; each floor stands one floor height in from the one below, so the faces just clear its walls. A **step pyramid** has an open terrace round each floor, **Terrace depth** blocks deep. A **temple** is a step pyramid with a **talud-tablero** along the foot of each floor's walls (a sloped course under a framed panel), a stair up the front with a glowing serpent head at the foot of each balustrade, and the top floor one **temple room**, its doorway on the south side. A **ziggurat** is a step pyramid with shallow buttresses along its walls, a **triple stair** (below) and the top floor one room, the **shrine**. A **Nubian** pyramid has faces twice as steep as a true pyramid's: each floor stands only half a floor height in from the one below, so more floors fit on a small plot; at its front doorway (at each doorway with Mirror both axes) is a small chapel behind a **pylon**, two broad towers with the gate between them. A **tomb-world** pyramid is as steep, with glowing channels up its corner ridges and round its faces at each floor, a blade on each corner, a deep **portal** at its front doorway (at each doorway with Mirror both axes) and a glowing crystal on a short neck for a capstone; add **Crypt levels** to put most of it below ground. **Picked from the seed** picks a true or a step pyramid.
 - **Top** (two floors or more): **As the plan has it** is a capstone on a true, Nubian or tomb-world pyramid, a temple room on a temple or ziggurat, and a flat roof on a step pyramid. **Capstone** puts a small pyramid over the top floor of a pyramid with terraces. **Landing platform** makes the top floor's roof a flat pad with a ring, a cross and corner lamps, and a ladder up to it from the top floor. **Temple room** makes the top floor one room with its doorway to the front; on a true, Nubian or tomb-world pyramid the faces stop below it, so it stands in the open on a terrace. **Temple room with a roof comb** adds the crest.
-- **Pyramid faces** (true pyramid): smooth slopes (ArchitectureCraft) or stepped blocks. The top three courses are the capstone, in the theme's glowing bar block.
+- **Pyramid faces** (true pyramid): smooth slopes (FramedBlocks) or stepped blocks. The top three courses are the capstone, in the theme's glowing bar block.
 - **Floor plan**: **Pyramid chambers** (a core, a corridor round it, passages to each side and chambers in the four quarters) or another room style. A floor too small for its style becomes one chamber.
 - The space under a true pyramid's faces is walkable and lit, with a doorway out to it in the middle of each side of each floor. The floors stop before one would be too small for a flight of stairs.
 - **Bands on the faces**: a course of the **Accent** block every 3, 5 or 8 courses. **Corner ridges**: the faces' corners in the frame block. **Capstone** and **Capstone size**: the glowing bar block, gold, glass or the accent block, 3, 5 or 7 across (a tomb-world pyramid has its crystal and glowing ridges instead).
@@ -289,7 +289,7 @@ Upper floors may reach up to 6 blocks past the ground floor's outline. Pillars c
 **How they look**
 - Each pillar gets a wider **plinth** and **capital**, in the pillar cap block, but only if they fit whole under the floor above.
 - If they don't fit, the pillar moves up to 2 blocks inwards. Failing that, it stays a plain column. **No plinth is ever half built.**
-- With ArchitectureCraft shapes on, pillars 6+ tall get sloped plinths and capitals, and pillars 7+ tall get a glowing band.
+- With sloped shapes on, pillars 6+ tall get sloped plinths and capitals, and pillars 7+ tall get a glowing band.
 - Each theme picks matching shaft and cap blocks.
 
 ---
@@ -324,9 +324,9 @@ A crawl space between each pair of floors (2+ floors), for cables and pipes.
 
 - Ceiling heights for rooms, the hub and corridors, plus doorway height.
 - **24 floor designs**, after common Minecraft floor patterns: checkerboards, borders, stripes, chevrons, a compass star, a rosette, basket weave and more. "Mixed" gives each room its own, and each room can pick its own in the Rooms list.
-- **Machine pads** lays out square pads for GregTech multiblocks: each pad in the second tone, framed by a one-block accent border for hatches, cables and pipes, with walkways at least 3 wide between pads and 2 at the walls. Lights go only in the walkways. **Machine pad size** offers 3, 5, 7, 9, 11 or 15 (the sizes that fit 88% of the pack's multiblocks), or **Auto**: the size that suits your **My progress** stage (Steam 7, MV 5, EV 9, LuV 11, ZPM and later 15; 7 with none set), smaller where a room is too small. Rooms too small for a pad get an accent border.
+- **Machine pads** lays out square pads for multiblocks: each pad in the second tone, framed by a one-block accent border for hatches, cables and pipes, with walkways at least 3 wide between pads and 2 at the walls. Lights go only in the walkways. **Machine pad size** offers 3, 5, 7, 9, 11 or 15 or **Auto**: a size that grows with your **My progress** tier (5 up to T3, 7 up to T6, 9 up to T8, 11 up to T11, 15 after; 7 with none set), smaller where a room is too small. Rooms too small for a pad get an accent border.
 - Each design is centred on its room.
-- Room lights sit on an even grid. A light that can't go on the grid is glowbrushed into the design instead, so the pattern isn't broken.
+- Room lights sit on an even grid. A light that can't go on the grid is hidden in the design as a glowing block instead, so the pattern isn't broken.
 - **Details:** windows, pillars, accent bands, roof parapet and courtyard roof lights.
 - **Corbelled corridor ceilings** (off until ticked; any style): along the walls of every corridor 4 or more blocks high, the top of the corridor steps in twice, first a row of upside-down stairs, then a row of base blocks with upside-down stairs beside them. Corners are filled solid. Over stairs the headroom stays clear. Pyramids and tombs also get them with Tomb details.
 - **Battlements**: merlons (raised blocks) along the parapet with gaps (crenels) between them: 1 and 1, 2 and 1, or 3 and 2. Every third merlon holds a lamp, which lights the roof behind it. Battlements stand on a square roof edge, in place of the 45° cut. **On castles only** (the default) gives castles 1 and 1 and leaves every other building with its plain parapet.
@@ -336,7 +336,7 @@ A crawl space between each pair of floors (2+ floors), for cables and pipes.
   - **Talus**: a sloped foot, one block high, along the outside of the outer walls, leaving doorways clear. Not inside courtyards.
 - **Talud-tablero plinth** (off until ticked; any style, castles too): along the outside of the ground floor's outer walls, a band 4 high as on the terraces of Teotihuacan: a sloped course (the talud), a moulding course of the frame block, the wall itself showing as the panel (the tablero), and a frame cornice. It stands in front of windows and light bars; each run ends in a full post a cell before a doorway or a corner, so no slope ends open. It takes the talus's place when both are ticked, and the plot grows by a block where the building reaches its edge. Not round courtyards or a castle's bailey.
   - Where the building comes right up to the plot's edge, the plot grows by 2 blocks each side (1 without bartizans) to make room for them, so the footprint is that much bigger.
-- **Pyramid roofs** (None until set): a square pyramid roof, rising one block for each block in, on every tower that isn't round (a castle's square and eight-sided towers, and stair towers) and on a core room that isn't round, wherever nothing is built above it. **Smooth** builds it from ArchitectureCraft slopes, with hip pieces at the corners (stepped while shapes are off). **Stepped** builds it as steps of full blocks, like a step pyramid. A ridge, or a piece that wouldn't meet its neighbours cleanly, is a full block. The room inside is open up into the roof, with a ledge of ceiling along its walls, and an odd-sized top gets a finial with a glowing tip. The roof is the "Tower roofs" block, or each room's accent colour while that is unset. It takes the place of a pointed roof, battlements, a parapet or bartizans on that room.
+- **Pyramid roofs** (None until set): a square pyramid roof, rising one block for each block in, on every tower that isn't round (a castle's square and eight-sided towers, and stair towers) and on a core room that isn't round, wherever nothing is built above it. **Smooth** builds it from framed slopes, with hip pieces at the corners (stepped while shapes are off). **Stepped** builds it as steps of full blocks, like a step pyramid. A ridge, or a piece that wouldn't meet its neighbours cleanly, is a full block. The room inside is open up into the roof, with a ledge of ceiling along its walls, and an odd-sized top gets a finial with a glowing tip. The roof is the "Tower roofs" block, or each room's accent colour while that is unset. It takes the place of a pointed roof, battlements, a parapet or bartizans on that room.
 - **Grand entrance** (off until ticked; not on districts, but on castles: see Castle above): a pylon 3 × 3 either side of each outside doorway, rising 3 blocks above the wall, with a lamp on its front and a finial on top, and a lintel across the front. The plot grows by up to 4 blocks each side to make room. Where an upper floor overhangs a doorway, that doorway gets none.
 - **Roof comb on the core room** (off until ticked; any style): a pierced crest, as on a Maya temple, on the flat roof of each building's core room, on the highest floor it reaches with nothing built over it (or, with no core room, on each of its largest rooms). Three tiers along the room's longer side, each 2 shorter at each end than the one below, every other block of each tier's middle course open, each tier's top course glowing (the light bar block). Over a room an even number of blocks across it is two blocks thick, so a mirrored plan stays mirrored. Not over round rooms or pyramid roofs; a temple's temple room has its own Roof comb setting under Pyramid.
 - **Obelisks** (None until set; any style): a plinth of the base block, a shaft of the pillar block and a glowing tip (the light bar block), 7 high.
@@ -362,18 +362,19 @@ A crawl space between each pair of floors (2+ floors), for cables and pipes.
 
 *For a short illustrated walk-through of the colour finder, palette generator and gradients, see [COLOURS.md](COLOURS.md).*
 
-- About **12,400 blocks** from the pack (vanilla, Et Futurum, Chisel, Ztones, GregTech, Extra Utilities, AE2 and more): every variant in the game's creative lists, named as the game names them. Search, filter by group, or type any `id:meta`.
-- Each block shows the texture the game draws on its side. Tags in the picker mark glass, blocks that aren't full blocks, tile entities, blocks whose sides differ, and the few whose colour is still a guess.
+- About **21,700 blocks** from the pack (vanilla, Chipped, Chisel, Rechiseled, Create, Immersive Engineering, Macaw's and many more), named as the game names them. Search, filter by group, or type any block id, such as `minecraft:stone`.
+- Each block shows the texture the game draws on its side. Tags in the picker mark glass, blocks that aren't full blocks, block entities, blocks whose sides differ, and the few whose colour is still a guess.
 - Every part of the build has its own block: walls, floor, ceiling, lights, glass, stairs, railings, slopes, pillars and more.
 - Stairs are turned the right way automatically.
 - Each room can have its own name and accent colour.
-- **Glowing blocks:** any block can be made glowing (light 15, same look). In game: cut it into a Square on the Architect's Sawbench, then use the Architect's Glowbrush.
+- **Glowing blocks:** any full block can be made glowing (light 15, same look). In game it is a Framed Cube: place it, right-click it with the block, then with glowstone dust. The picker tags the few blocks FramedBlocks can't take the look of *no slopes*.
+- **Blocks that fall** (sand, gravel, concrete powder) are tagged *falls*: on a floating base they need something under them.
 
 ### My progress
-Set **My progress** to the stage you've reached (Stone Age, Steam, LV … UV, UHV+). Blocks you can't make yet stay in the picker, greyed out and tagged with the stage they need; each theme shows its stage; **Adapt to my tier** swaps a theme's later blocks for the nearest you can make; the colour tools have an **I can make it** filter; Randomize keeps to themes you can build; and the results warn about blocks past your stage. Stages come from the pack's recipes; see [COLOURS.md, section 4](COLOURS.md#4-blocks-for-your-progress).
+Set **My progress** to the OneBlock tier you've unlocked (T0 Beginnings to T15 Monolith). Blocks you can't make yet stay in the picker, greyed out and tagged with the tier they need; each theme shows its tier; **Adapt to my tier** swaps a theme's later blocks for the nearest you can make; the colour tools have an **I can make it** filter; Randomize keeps to themes you can build; and the results warn about blocks past your tier. Tiers come from the pack's recipes and OneBlock drops; see [COLOURS.md, section 4](COLOURS.md#4-blocks-for-your-progress).
 
 ### Finding a block by colour
-In the block picker, switch to **By colour**. Pick a colour, type a hex code, or click **Use the current block's colour**. The list shows the closest blocks first, each tagged with how close it is (same colour, very close, close, near or far). Filter chips narrow the list: full blocks only, no glass, no lights, no tile entities, same on all sides, real colours only, building blocks only (concrete, stone and brick, wood, Chisel, Ztones, lab blocks, casings, vanilla and Et Futurum), and no ores or novelty blocks.
+In the block picker, switch to **By colour**. Pick a colour, type a hex code, or click **Use the current block's colour**. The list shows the closest blocks first, each tagged with how close it is (same colour, very close, close, near or far). Filter chips narrow the list: full blocks only, no glass, no lights, no block entities, same on all sides, real colours only, building blocks only (concrete, stone and brick, wood, Chisel, Chipped, Rechiseled and vanilla), and no ores or novelty blocks.
 
 ### Palette generator
 Click **Palette generator…** at the end of the theme presets to make a palette from one colour:
@@ -410,36 +411,39 @@ Click a part to open the gradient maker:
 Gradients only change each part's own plain blocks. Stripes, light bars, trim, cut shapes and lights stay, and mirrored plans stay mirrored. Gradients are saved in projects and share links.
 
 ### Themes
-| Theme | Look |
-|---|---|
-| White lab | White concrete, teal neon |
-| Neo lab | Dark concrete, green neon |
-| Dark industrial | Steel casings, orange neon |
-| Timber hall | Spruce and dark oak, lantern light |
-| Stone keep | Cobblestone and stone brick |
-| Castle | Twilight Forest castle brick, dark oak, lanterns |
-| Nether fortress | Nether brick, blackstone, glowstone |
-| End city | Purpur, end stone, violet light |
-| Arcane sanctum | Arcane stone, greatwood, amethyst |
-| Alchemist's tower | Cobble bricks, dark oak, copper |
-| Brass observatory | Stone brick, spruce, brass |
-| Tidecaller | Cobble tiles, prismarine, sea-green lamps |
-| Industrial | Sheet metal, steel casings, hazard stripes |
-| Research lab | Enamelled lab panels, quartz lamps |
-| Space station | Tyrian panels, dark glass, blue light |
-| Steam era | Brick, bronze, brass, wooden floors |
-| Cityscape | Brutalist cement, asphalt, yellow light |
-| Warehouse | Sheet metal, concrete floors |
-| Utopia | Porcelain, quartz, green light |
-| Deep bunker | Deepslate, blackstone, soul lanterns |
+| Theme | Tier | Look |
+|---|---|---|
+| White lab | T1 | White concrete, cyan neon |
+| Neo lab | T1 | Dark concrete, magenta neon |
+| Dark industrial | T3 | Black and gray concrete, stainless steel, orange neon |
+| Timber hall | T1 | Spruce, dark oak, stone lamps |
+| Stone keep | T1 | Stone brick and cobblestone |
+| Castle | T2 | Tuff brick, dark oak, lamps |
+| Nether fortress | T3 | Nether brick, blackstone, glowstone |
+| End city | T6 | Purpur, end stone, violet light |
+| Arcane sanctum | T3 | Sourcestone, soulwood, amethyst |
+| Alchemist's tower | T1 | Cobble bricks, dark oak, copper |
+| Brass observatory | T2 | Stone brick, spruce, brass |
+| Tidecaller | T3 | Cobble tiles, prismarine, sea lanterns |
+| Industrial | T2 | Sheet metal, steel, hazard stripes |
+| Research lab | T4 | White panels, quartz, sea lanterns |
+| Space station | T2 | Gray panels, dark glass, blue light |
+| Steam era | T2 | Brick, copper, wooden floors |
+| Cityscape | T1 | Raw concrete, asphalt, yellow light |
+| Warehouse | T1 | Sheet metal, concrete floors |
+| Utopia | T4 | White concrete, quartz, green light |
+| Deep bunker | T3 | Deepslate, blackstone, blue light |
+| Desert tomb | T1 | Sandstone and gold |
+| Tomb world | T3 | Dark tiles, crying obsidian, green light |
+| Jungle temple | T2 | Limestone and mossy stone |
 
 With **Each room gets its own accent colour** on, each room takes another colour of the theme's accent block. The four magical themes rotate through amethyst, copper, brass and prismarine.
 
 ---
 
-## 5 Angles (ArchitectureCraft)
+## 5 Angles
 
-Uses ArchitectureCraft slopes for an angled, late-game look. Each option can be switched off, or you can turn shapes off altogether.
+Uses FramedBlocks slopes, which take the look of the block you choose. Each option can be switched off, or you can turn shapes off altogether.
 
 | Option | Effect |
 |---|---|
@@ -457,20 +461,20 @@ Uses ArchitectureCraft slopes for an angled, late-game look. Each option can be 
 ## 7 Lighting
 
 - **No light sources at all** builds the base with nothing that gives light, whatever the theme picks:
-  - no light blocks, no light poles, no auto-lighting, and nothing glowbrushed or glowing;
+  - no light blocks, no light poles, no auto-lighting, and nothing glowing;
   - a light block the theme would place becomes the plain block around it (a floor light becomes floor);
   - glowing bars and trim stay, as plain blocks;
   - the switches that place lights are greyed out while it's on;
   - the dark spots are listed as a note, and Randomize doesn't throw a base out for them.
 - Light is simulated block by block, the way Minecraft spreads it.
-- The Layers view marks any floor block at light 7 or less, where mobs can spawn.
-- **Add floor lights at any dark spots** (auto-lighting) first lights open outdoor ground on a diagonal grid 12 apart (counted from the plot's edges, so a mirrored plan gets mirrored lights), then lights the darkest spot again and again until none are left, however many that takes. It glowbrushes a floor block there rather than adding a lamp, so the light hides in the floor. A dark stair step is lit from the floor beside it.
-  - It lights **roofs and terraces** too: the open tops of the building, the roofs of lower parts in the massing styles, tower tops and wall-walks. Roofs get the same diagonal grid 12 apart first, then the darkest roof spots are filled in, each light a glowbrushed roof block. On a mirrored plan each roof light has its mirror image. Glass, slopes and the tops of parapets, merlons and bartizans don't count as roof to walk on, so they get no light.
+- The Layers view marks any floor block in full darkness (light 0), where mobs can spawn.
+- **Add floor lights at any dark spots** (auto-lighting) first lights open outdoor ground on a diagonal grid 12 apart (counted from the plot's edges, so a mirrored plan gets mirrored lights), then lights the darkest spot again and again until none are left, however many that takes. It makes the floor block there glow rather than adding a lamp, so the light hides in the floor. A dark stair step is lit from the floor beside it.
+  - It lights **roofs and terraces** too: the open tops of the building, the roofs of lower parts in the massing styles, tower tops and wall-walks. Roofs get the same diagonal grid 12 apart first, then the darkest roof spots are filled in, each light a glowing roof block. On a mirrored plan each roof light has its mirror image. Glass, slopes and the tops of parapets, merlons and bartizans don't count as roof to walk on, so they get no light.
   - The light is worked out for the open air above the top of the building too, so even the highest roof is checked.
 - **Vertical light bars on walls** are spaced along each straight stretch of wall on its own, from corner to corner or corner to door frame: evenly, mirrored about its middle, never more than the light spacing apart. Windows sit between them. The bars stop under the top band (neon trim or accent band), which runs unbroken along the wall.
-- **Glowpainted lights in domes** (on by default) keep domes and spires lit inside.
+- **Glowing lights in domes** (on by default) keep domes and spires lit inside.
 - **Lamps in roof parapets** (off by default): a lamp in the parapet every light spacing, so the roof and its terraces (the roofs of lower parts of a massing style, say) are lit from their edge and no lamp stands where you walk. With battlements, the lamps go in the merlons, the nearest whole number of merlon patterns apart. It needs a parapet: a roof parapet, battlements or machicolations. Where the roof's edge is cut at 45° there is no parapet to hold them. Auto-lighting lights whatever of the roof the lamps leave dark.
-- **Glowing ridge lines on outside corners and roof edges** (off by default; any style): the neon trim on the outside. Each outside corner where two straight walls meet is glowbrushed in its own blocks from the ground to the top of its wall, and so is the top block of every outside wall with nothing over it (the roof edge, the parapet or the merlons). The steps of round and eight-sided walls stay plain at the corners. Glass, lamps and shapes with no glowing version keep their block. No light sources turns it off.
+- **Glowing ridge lines on outside corners and roof edges** (off by default; any style): the neon trim on the outside. Each outside corner where two straight walls meet glows in its own blocks from the ground to the top of its wall, and so is the top block of every outside wall with nothing over it (the roof edge, the parapet or the merlons). The steps of round and eight-sided walls stay plain at the corners. Glass, lamps and shapes with no glowing version keep their block. No light sources turns it off.
 - **Lit niches in corridor walls** (off by default; any style): a lamp set into the walls of each corridor 5 or more blocks high, at the third block up with a frame block over it, every 4 blocks along a straight wall (counted from the middle, so a mirrored plan gets mirrored niches). Never beside a doorway, nor in a window, a light bar or an accent band. Tomb passages always have niches, and pyramids get them with Tomb details.
 - A chart shows how well lit the air is at each height.
 
@@ -481,7 +485,7 @@ Uses ArchitectureCraft slopes for an angled, late-game look. Each option can be 
 | View | What it shows |
 |---|---|
 | **Layers** | One layer at a time, from above. Hover to see world coordinates. **Chunk borders** draws the 16 × 16 chunk grid with labels. |
-| **3D** | An isometric view you can turn and cut away by height. With **Machine pads**, **Machines** draws blue outlines of real GregTech multiblocks on the pads (shown here and in Free view only, never exported), picked to fit each pad and the clear height above it and no later than your **My progress** stage. Lower **Cut at** to see inside. |
+| **3D** | An isometric view you can turn and cut away by height. With **Machine pads**, **Machines** draws blue outlines of the pack's multiblocks (Immersive Engineering, Mekanism) on the pads (shown here and in Free view only, never exported), picked to fit each pad and the clear height above it and no later than your **My progress** tier. Lower **Cut at** to see inside. |
 | **Free view** | The build in WebGL from any angle. Drag to turn, right-drag or Shift-drag to move, scroll to zoom, double-click to reset. Needs WebGL 2. **Lighting** shades it by block light, as it looks at night, so dark corners stand out. |
 | **Materials** | Block counts and stack counts. |
 
@@ -493,8 +497,8 @@ Uses ArchitectureCraft slopes for an angled, late-game look. Each option can be 
 
 - **Placement:** the world coordinates of the main floor's north-west corner. With a basement, the planner also tells you the schematic's bottom Y.
 - **Facing:** as planned, or turned 90° clockwise, 180° or 90° anticlockwise. The export comes out already turned, slopes, stairs and ladders included. The views stay north-up, but coordinates and chunk borders follow the facing.
-- **Downloads:** `.schematic`, `/setblock` commands, a materials CSV, and project files you can reopen.
+- **Downloads:** an `.nbt` file for Create's Schematic Table and Schematicannon, a `.schem` file for WorldEdit, `/setblock` commands, a materials CSV, and project files you can reopen. The page warns you when the `.nbt` file is over 256 KB, the most a server takes with the pack's settings.
 - **Copy share link** (top of the page): one link holds the whole plan.
 - Your current plan is saved in the browser between visits.
 
-For how to load the schematic in game, see [Putting it in your world](README.md#putting-it-in-your-world).
+For how to load it in game, see **Putting it in your world** in the [README](README.md).

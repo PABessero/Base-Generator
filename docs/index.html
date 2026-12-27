@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTNH Base Planner</title>
-<meta name="description" content="Plan a base for GregTech New Horizons 2.9.2: pick a footprint, room count and layout style, choose blocks from the pack, check the lighting, and download a Schematica schematic.">
+<title>OneBlock Base Planner</title>
+<meta name="description" content="Plan a base for the Project OneBlock modpack: pick a footprint, room count and layout style, choose blocks from the pack, check the lighting, and download a schematic for Create.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{const t=localStorage.getItem("gtnh-theme");if(t==="light"||t==="dark")document.documentElement.style.colorScheme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem("oneblock-theme");if(t==="light"||t==="dark")document.documentElement.style.colorScheme=t}catch(e){}</script>
 <style>
-/* VOICE work tool: a GregTech machine room for planning a base, open beside the game (see the shell section below) */
+/* VOICE work tool: a machine room for planning a base, open beside the game (see the shell section below) */
 :root{color-scheme:light dark;--bg:light-dark(#c6c6c6,#1d2027);--ink:light-dark(#1b1b1b,#dde1e8);--mute:light-dark(#454545,#8f97a7);--rule:light-dark(#8b8b8b,#363b46);--panel:light-dark(#b8b8b8,#23272f);--band:#16181d;--cy:light-dark(#6e5200,#f2c200);--glow:#f2c200;--warn:light-dark(#a8140c,#ff6a5e);--on-cy:light-dark(#fff,#141414);
   --hz:#f2c200;--alarm:#ff5a4e;--ok:light-dark(#2f8a3a,#7dff8a);--num:light-dark(#1b1b1b,#ffd84a);--steel:light-dark(#6f6f6f,#4b505c);--rivet:light-dark(#f4f4f4,#a9aeb9);--plate:light-dark(#d3d3d3,#2a2e37);--well:light-dark(#ececec,#14161b);--hi:light-dark(#ffffff,#3d4250);--lo:light-dark(#555555,#0e1014);
   --hazard:repeating-linear-gradient(-45deg,#f2c200 0 9px,#16181d 9px 18px)}
@@ -237,7 +237,7 @@ a.help::before{content:"? ";font-weight:700}
 @media (max-width:640px){.pgrid,.gdgrid{grid-template-columns:minmax(0,1fr)}}
 .mute{color:var(--mute);font-weight:400}
 /* ================= the shell: header, icon rail, one settings panel, the view =================
-   VOICE a GregTech machine room: steel plate, rivets, hazard tape, tier lamps
+   VOICE a machine room: steel plate, rivets, hazard tape, tier lamps
    COLOUR slate and steel greys, hazard yellow for what is on or chosen, alarm red only for problems,
           green readouts for the figures; light mode is the grey Minecraft machine GUI under the same dark header and rail
    TYPE Silkscreen (pixel) for titles, section heads, rail and main buttons; Chakra Petch for settings; IBM Plex Mono for numbers
@@ -437,6 +437,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
 .dlb.go small{color:#3a3000}
 
 /* phones and narrow tablets: the view on top, a bottom bar of sections, a panel opens as a sheet over the view */
+@media(min-width:981px) and (max-width:1240px){.top h1{font-size:16px}}
 @media(max-width:980px){
 .top{flex-wrap:wrap;padding:6px 10px 14px;gap:6px}
 .top::after{height:6px}
@@ -537,7 +538,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1>GTNH Base Planner</h1><div class="sub">GregTech New Horizons 2.9.2 <span class="tierline" id="tierLine"></span></div></div>
+  <div class="brand"><h1>OneBlock Base Planner</h1><div class="sub">Project OneBlock 0.1.7 <span class="tierline" id="tierLine"></span></div></div>
   <div class="grow"></div>
   <div class="tb">
     <div class="split">
@@ -593,7 +594,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
       <div class="fld"><span>Footprint length (Z)</span><div class="rng"><input type="range" id="lengthR" min="32" max="192" step="1"><input class="num" id="length" type="number" min="24" max="256"></div></div>
       <div class="fld"><span id="roomsLbl">Number of rooms (including the core or main hall)</span><div class="rng"><input type="range" id="roomsR" min="1" max="30"><input class="num" id="rooms" type="number" min="1" max="40"></div></div>
       <label class="fld"><span>Room shape</span><select id="roomShape"><option value="rect">Rectangular</option><option value="round">Circular</option><option value="mixed">Mix of circular and rectangular</option><option value="hub">Circular core only</option><option value="octagon">Eight-sided</option><option value="octmixed">Mix of eight-sided and rectangular</option></select></label>
-      <label class="chk" title="Every room's floor comes out an odd number of blocks across, both ways, so it has a middle row and column (for a multiblock's controller, a doorway or a floor design's centre). Walls move a block where they need to; your other settings stay as they are."><input type="checkbox" id="oddRooms">Odd room sizes</label>
+      <label class="chk" title="Every room's floor comes out an odd number of blocks across, both ways, so it has a middle row and column (for a machine's controller, a doorway or a floor design's centre). Walls move a block where they need to; your other settings stay as they are."><input type="checkbox" id="oddRooms">Odd room sizes</label>
       <p class="hint" id="oddHint" hidden></p>
       </div></section>
       <section class="sg ctx" id="castleF"><h3 class="sgh"><button type="button" aria-expanded="true">Castle</button></h3><div class="sgb">
@@ -608,7 +609,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
         <label class="fld" title="True: sloped faces at 45° over the whole building, from the top of the ground floor's walls to a capstone; each floor stands in from the one below by its floor-to-floor height. Step: each floor stands in by the terrace depth, leaving a terrace you can walk on round it. Temple: a step pyramid with a sloped course and a framed panel along the foot of each floor's walls (talud-tablero), a stair up the front with a serpent head at the foot of each balustrade, and the top floor one temple room. Ziggurat: a step pyramid with shallow buttresses along its walls, a triple stair up to a gate on the first terrace, and the top floor one room, the shrine. Nubian: faces twice as steep as a true pyramid's, so more floors fit on a small plot, and a chapel behind a pylon (two broad towers) at the front doorway. Tomb world: as steep as a Nubian pyramid, with glowing channels up its corner ridges and round its faces at each floor, a blade on each corner, a deep portal at the front doorway and a glowing crystal on a short neck on top."><span>Pyramid plan</span><select id="pyramidPlan"><option value="random">Picked from the seed</option><option value="true">True pyramid (sloped faces over every floor)</option><option value="step">Step pyramid (terraces you can walk on)</option><option value="temple">Temple (terraces, a stair up the front, a temple room on top)</option><option value="ziggurat">Ziggurat (buttressed terraces, a triple stair, a shrine on top)</option><option value="nubian">Nubian (steep faces, a chapel at the front)</option><option value="tombworld">Tomb world (steep, glowing channels, a crystal on top)</option></select></label>
         <label class="fld" title="How each floor is laid out. Pyramid chambers: a core in the middle with a corridor round it, a passage along each centre line out to the walls, and chambers in the four quarters. Or one of the other room styles, fitted inside each floor (a floor under 25 across has the chambers)."><span>Floor plan</span><select id="pyramidRooms"><option value="chambers">Pyramid chambers (a core with chambers round it)</option><option value="spine">Spine</option><option value="grid">Campus grid</option><option value="cross">Cross</option></select></label>
         <label class="fld" id="pyramidTopF" title="What stands on top. As the plan has it: a capstone on a true, Nubian or tomb-world pyramid (there a glowing crystal), a temple room on a temple or ziggurat, a flat roof on a step pyramid. Capstone: on a pyramid with terraces, a small pyramid over the top floor. Landing platform: the top floor's roof is a flat pad with a ring, a cross and corner lamps, and a ladder up to it from inside. Temple room: the top floor is one room with its doorway to the front; on a true, Nubian or tomb-world pyramid it stands in the open, on a terrace where the faces stop. With a roof comb: a pierced crest along its roof. It needs two floors or more."><span>Top</span><select id="pyramidTop"><option value="auto">As the plan has it</option><option value="capstone">Capstone</option><option value="platform">Landing platform</option><option value="temple">Temple room</option><option value="comb">Temple room with a roof comb</option></select></label>
-        <label class="fld" id="pyramidFacesF" title="A true pyramid's faces: ArchitectureCraft slopes with hip pieces at the corners (stepped while slopes are off), or a step at each course."><span>Faces</span><select id="pyramidFaces"><option value="smooth">Smooth (slopes)</option><option value="stepped">Stepped</option></select></label>
+        <label class="fld" id="pyramidFacesF" title="A true pyramid's faces: framed slopes with hip pieces at the corners (stepped while slopes are off), or a step at each course."><span>Faces</span><select id="pyramidFaces"><option value="smooth">Smooth (slopes)</option><option value="stepped">Stepped</option></select></label>
         <label class="fld" id="faceBandsF" title="A course of the Accent block round the faces every few courses up."><span>Bands on the faces</span><select id="faceBands"><option value="off">None</option><option value="3">Every 3 courses</option><option value="5">Every 5 courses</option><option value="8">Every 8 courses</option></select></label>
         <label class="chk" id="cornerRidgesC" title="The corners of the faces in the frame block, from the ground up to the capstone (a tomb-world pyramid's already glow)."><input type="checkbox" id="cornerRidges">Corner ridges</label>
         <label class="fld" id="capstoneBlockF" title="What the capstone is made of. A tomb-world pyramid has its crystal instead."><span>Capstone</span><select id="capstoneBlock"><option value="auto">Glowing (light bar block)</option><option value="gold">Gold</option><option value="glass">Glass (window block)</option><option value="accent">Accent block</option></select></label>
@@ -681,7 +682,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
         <div class="fld" id="basementF"><span>Basement height (clear blocks)</span><div class="rng"><input type="range" id="basementHR" min="2" max="12"><input class="num" id="basementH" type="number" min="2" max="16"></div></div>
         <div class="fld" id="cryptLevelsF"><span>Crypt levels below ground</span><div class="rng"><input type="range" id="cryptLevelsR" min="0" max="4"><input class="num" id="cryptLevels" type="number" min="0" max="4"></div></div>
         <p class="hint fold" data-for="cryptLevels" id="cryptLevelsHint">Levels below the ground floor, or below the basement: long galleries with rows of small crypts either side, for single machines or storage, with a flight of stairs down to each level. Separate buildings each get their own where there is room for the stairs.</p>
-        <label class="chk" id="groundFillL" title="Dirt below the ground and grass at it, outside the building, so a pasted schematic meets the terrain instead of leaving a pit"><input type="checkbox" id="groundFill">Fill around the basement and crypts with earth</label>
+        <label class="chk" id="groundFillL" title="Dirt below the ground and grass at it, outside the building, so the base stands on solid earth. It takes a lot of dirt; over the void you can leave it off"><input type="checkbox" id="groundFill">Fill around the basement and crypts with earth</label>
         <p class="hint fold" data-for="basement" id="basementHint">An open level under the whole building, with pillars under the walls, walkways under the corridors and stairs down from the core or largest room. The main floor is its ceiling.</p>
         <label class="chk" id="serviceC"><input type="checkbox" id="service">Service floor between floors for cables and pipes</label>
         <div class="fld" id="serviceF"><span>Service floor height (clear blocks)</span><div class="rng"><input type="range" id="serviceHR" min="2" max="6"><input class="num" id="serviceH" type="number" min="2" max="6"></div></div>
@@ -709,8 +710,8 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
     <section class="pnl" data-pnl="blocks" aria-label="Blocks" hidden>
       <header class="ph"><h2>Blocks</h2><p class="sums"><small class="sum" id="sumBlocks"></small></p></header>
       <section class="sg"><h3 class="sgh"><button type="button" aria-expanded="true">Progress and theme</button></h3><div class="sgb">
-<label class="fld"><span>My progress</span><select id="progress" title="The stage you've reached in the game. Blocks you can't make yet are greyed out and marked, the colour tools leave them out, and Randomize picks themes you can build."></select></label>
-      <p class="hint fold" data-for="progress">Set the stage you've reached, and the planner marks the blocks you can't make yet. Each theme shows the stage its blocks need. <a class="help" href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md#4-blocks-for-your-progress" target="_blank" rel="noopener">How progress works</a></p>
+<label class="fld"><span>My progress</span><select id="progress" title="The highest OneBlock tier you've unlocked. Blocks you can't make yet are greyed out and marked, the colour tools leave them out, and Randomize picks themes you can build."></select></label>
+      <p class="hint fold" data-for="progress">Set the OneBlock tier you've unlocked, and the planner marks the blocks you can't make yet. Each theme shows the tier its blocks need. A block's tier is the earliest one with a way to get it, worked out from the pack's recipes, so some blocks take a while longer in practice. <a class="help" href="colours.html#4-blocks-for-your-progress" target="_blank" rel="noopener">How progress works</a></p>
       <div class="fld tcard"><span id="presetLbl">Theme</span>
       <div class="tcur"><b id="themeName"></b><small class="tier" id="themeTier"></small><span class="tstrip" id="themeStrip"></span></div>
       <div class="presets"><button class="chip" id="bThemes" type="button" data-win="themeWin" title="Pick a theme: each sets the block for every part">Change theme…</button><button class="chip mk" id="bPalette" type="button" title="Make a palette from one colour and apply it to the selected theme">Palette generator…</button><button class="chip mk ad" id="bAdapt" type="button" hidden>Adapt to my tier</button></div></div>
@@ -721,8 +722,8 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
       <div class="cut" id="cutBox"><canvas id="cutCv" width="400" height="380" aria-label="Cutaway of the build: click a part to choose it"></canvas><div class="pins" id="cutPins"></div></div>
       <div class="psel" id="psel" aria-live="polite"></div>
       <div class="pcats" id="roles"></div>
-      <p class="hint">Pick a part, then <b>Change block…</b> to choose another (or double-click the part) from the pack's 12,000+ blocks, by name or by colour. Tick <b>Glowing</b> in the picker to make any full block a light source with the Architect's Glowbrush. <a class="help" href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md" target="_blank" rel="noopener">How to use the colour finder, palettes and gradients</a></p>
-      <p class="hint">Walls, floors and ceilings can blend from one block to another: pick one and use <b>Add gradient…</b>. <a class="help" href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md#3-add-or-fine-tune-a-gradient" target="_blank" rel="noopener">How gradients work</a></p>
+      <p class="hint">Pick a part, then <b>Change block…</b> to choose another (or double-click the part) from the pack's 21,000+ blocks, by name or by colour. Tick <b>Glowing</b> in the picker to make any full block a light source: a Framed Cube that looks like the block, lit with glowstone dust. <a class="help" href="colours.html" target="_blank" rel="noopener">How to use the colour finder, palettes and gradients</a></p>
+      <p class="hint">Walls, floors and ceilings can blend from one block to another: pick one and use <b>Add gradient…</b>. <a class="help" href="colours.html#3-add-or-fine-tune-a-gradient" target="_blank" rel="noopener">How gradients work</a></p>
       </div></section>
 
     </section>
@@ -730,7 +731,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
       <header class="ph"><h2>Details</h2><p class="sums"><small class="sum" id="sumDetails"></small><small class="sum" id="sumAngles"></small></p></header>
       <section class="sg"><h3 class="sgh"><button type="button" aria-expanded="true">Floors and walls</button></h3><div class="sgb">
 <label class="fld"><span>Room floors</span><select id="floorStyle"><option value="aisle">Centre aisle with accent lines</option><option value="border">Accent border</option><option value="tiles">Framed tiles (lights at the crossings)</option><option value="checker">Large checkerboard with border</option><option value="chess">Fine checkerboard</option><option value="bosses">Framed lights</option><option value="lattice">Crossing straps</option><option value="brackets">Corner brackets</option><option value="plaid">Plaid</option><option value="dots">Dotted</option><option value="stripes">Stripes</option><option value="chevron">Chevrons</option><option value="bond">Brick bond</option><option value="spiral">Square spiral</option><option value="star">Compass star</option><option value="rosette">Rosette</option><option value="banded">Checker band border</option><option value="cross">Cross inlay</option><option value="medallion">Woven medallion</option><option value="rings">Concentric squares</option><option value="diamond">Concentric diamonds</option><option value="weave">Basket weave</option><option value="pads">Machine pads (squares sized for multiblocks)</option><option value="plain">Plain</option><option value="mixed">Mixed: a design per room</option></select></label>
-      <label class="fld" id="padSizeF" title="Pads for GregTech multiblocks, each framed by a one-block border for hatches, cables and pipes, with walkways at least 3 wide between them and round the walls. Lights go only in the walkways."><span>Machine pad size</span><select id="padSize"><option value="auto">Auto: suits My progress, smaller where a room is small</option><option value="3">3 × 3 (Coke Oven, EBF, Vacuum Freezer)</option><option value="5">5 × 5 (Pyrolyse Oven, Industrial Centrifuge)</option><option value="7">7 × 7 (Chemical Plant, Molecular Transformer)</option><option value="9">9 × 9 (Mega Chemical Reactor, Elemental Duplicator)</option><option value="11">11 × 11 (Coolant Tower, Drone Centre)</option><option value="15">15 × 15 (Fusion Reactor, Solar Tower)</option></select></label>
+      <label class="fld" id="padSizeF" title="Pads for multiblock machines, each framed by a one-block border for ports, cables and pipes, with walkways at least 3 wide between them and round the walls. Lights go only in the walkways."><span>Machine pad size</span><select id="padSize"><option value="auto">Auto: suits My progress, smaller where a room is small</option><option value="3">3 × 3 (Coke Oven, Blast Furnace, Crusher)</option><option value="5">5 × 5 (Arc Furnace, Mekanism Fusion Reactor)</option><option value="7">7 × 7 (Supercritical Phase Shifter, medium tanks)</option><option value="9">9 × 9 (Excavator, Fission Reactor)</option><option value="11">11 × 11 (large tanks and turbines)</option><option value="15">15 × 15 (large Extreme Reactors)</option></select></label>
       <label class="fld"><span>Corridor floor edges</span><select id="corridorEdges"><option value="light">Light blocks</option><option value="accent">Accent colour</option><option value="none">Same as floor</option></select></label>
       <label class="fld"><span>Exterior windows</span><select id="windows"><option value="slots">Slots</option><option value="tall">Tall</option><option value="arrow">Arrow slits</option><option value="cross">Cross slits</option><option value="none">None</option></select></label>
       <label class="fld"><span>Courtyards</span><select id="courtyard"><option value="glass">Glass roof (enclosed)</option><option value="open">Open (no roof)</option></select></label>
@@ -743,7 +744,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
       <label class="fld" title="Merlons (raised blocks) along the parapet, with gaps (crenels) between them; every third merlon holds a lamp. Battlements replace the 45° cut on the roof edge."><span>Battlements</span><select id="crenels"><option value="auto">On castles only</option><option value="plain">None</option><option value="1-1">1 merlon, 1 gap</option><option value="2-1">2 merlons, 1 gap</option><option value="3-2">3 merlons, 2 gaps</option></select></label>
       <label class="chk" title="The parapet stands one block out from the wall on a row of corbels, so the roof's edge juts out. On a castle, on its towers and gatehouse; on other buildings, all round the outside of the roof, in place of the 45° roof edge cut."><input type="checkbox" id="machicolations">Machicolations (overhanging parapet)</label>
       <label class="chk" title="A small turret with a pointed cap, hung on a corbel. On a castle, on each outside corner of a square tower's top; on other buildings, on each square outside corner of the roof."><input type="checkbox" id="bartizans">Bartizans (corner turrets)</label>
-      <label class="fld" title="A square pyramid roof, one block up for each block in, on every tower that is not round (a castle's square and eight-sided towers, and stair towers) and on a core room that is not round, wherever nothing stands above it. Smooth: ArchitectureCraft slopes with hip corners (stepped while slopes are off). Stepped: a step at each course. It takes the place of a pointed roof or battlements; its block is the Tower roofs block."><span>Pyramid roofs (square towers and the core)</span><select id="pyramidRoof"><option value="off">None</option><option value="smooth">Smooth (slopes)</option><option value="stepped">Stepped</option></select></label>
+      <label class="fld" title="A square pyramid roof, one block up for each block in, on every tower that is not round (a castle's square and eight-sided towers, and stair towers) and on a core room that is not round, wherever nothing stands above it. Smooth: framed slopes with hip corners (stepped while slopes are off). Stepped: a step at each course. It takes the place of a pointed roof or battlements; its block is the Tower roofs block."><span>Pyramid roofs (square towers and the core)</span><select id="pyramidRoof"><option value="off">None</option><option value="smooth">Smooth (slopes)</option><option value="stepped">Stepped</option></select></label>
       <label class="chk" title="A sloped foot one block high along the outside of the outer walls, leaving doorways clear. Not round courtyards or a castle's bailey."><input type="checkbox" id="talus">Talus (sloped foot of the outer walls)</label>
       <label class="chk" title="A pierced crest on the flat roof of each building's core room (or its largest room), as on a Maya temple: three tiers along the room's longer side, each narrower than the one below, every other block of the middle course open, the top course of each glowing. Two blocks thick over a room an even number of blocks across, so mirrored plans stay mirrored. Not over round rooms or pyramid roofs; a temple has its own Roof comb setting."><input type="checkbox" id="roofCombs">Roof comb on the core room</label>
       <label class="chk" title="Along the outside of the ground floor's outer walls, a sloped course under a framed panel, 4 high: the slope, a moulding course, the wall itself as the panel, and a cornice, as on the terraces of Teotihuacan. It stands in front of windows and light bars; each run ends in a full post before a doorway or a corner. In place of the talus. Not round courtyards or a castle's bailey."><input type="checkbox" id="taludTablero">Talud-tablero plinth (sloped course under a framed panel)</label>
@@ -755,32 +756,32 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
       <label class="chk" id="districtCausewayF" title="A paved way raised one block, with a wall 2 high and lamps along each side, from one building's outside doorway to another's. It takes the largest two buildings that are not far apart and have open ground between their doorways. The ground before each doorway stays level and open at the sides; where a street or a path crosses, the walls stop and steps go up on each side. A mirrored plan gets its mirror image too."><input type="checkbox" id="districtCauseway">Causeway between two buildings</label>
       <label class="chk" id="waterF" title="Still water, 2 deep and flush with the ground, held in on every side and never near the plot's edge: a pool in each plaza (and in a walled yard), with a fountain in a large one; a canal with a footbridge across it on a large lawn, a pond on a smaller one; and a pool filling each courtyard of the ground floor. The schematic goes 2 blocks below the ground."><input type="checkbox" id="water">Water: pools, fountains, canals and footbridges</label>
       </div></section>
-      <section class="sg"><h3 class="sgh"><button type="button" aria-expanded="true">Slopes (ArchitectureCraft)</button></h3><div class="sgb">
-      <label class="chk"><input type="checkbox" id="shapes">Use ArchitectureCraft slopes</label>
+      <section class="sg"><h3 class="sgh"><button type="button" aria-expanded="true">Slopes (FramedBlocks)</button></h3><div class="sgb">
+      <label class="chk"><input type="checkbox" id="shapes">Use FramedBlocks slopes</label>
       <div class="grp" id="shapesF">
       <label class="chk"><input type="checkbox" id="chamfer">Chamfered ceilings along every wall</label>
       <label class="chk"><input type="checkbox" id="trim">Neon trim strip under the chamfers</label>
       <label class="chk"><input type="checkbox" id="bevel">Angled room corners</label>
       <label class="chk"><input type="checkbox" id="roofSlope">Cut outside edges: sloped roof edges and angled outside corners</label>
       </div>
-      <p class="hint fold" data-for="shapes">Slopes and corner pieces are ArchitectureCraft shapes cut from the <b>Slopes</b> block. The schematic stores the shape and its direction for each block. WorldEdit's <code>//paste</code> keeps them. Stock Schematica's survival printer doesn't, so use a Schematica build that prints ArchitectureCraft shapes, place shaped blocks by hand, or use the commands export.</p>
+      <p class="hint fold" data-for="shapes">Slopes and corner pieces are FramedBlocks pieces that look like the <b>Slopes</b> block: cut them on the Framing Saw, or let Create's Schematicannon place them. The exports store each piece's direction and the block it looks like. Each one takes the framed piece and one of the block.</p>
       </div></section>
 
     </section>
     <section class="pnl" data-pnl="light" aria-label="Lighting" hidden>
       <header class="ph"><h2>Lighting</h2><p class="sums"><small class="sum" id="sumLight"></small></p></header>
       <section class="sg"><h3 class="sgh"><button type="button" aria-expanded="true">Light sources</button></h3><div class="sgb">
-      <label class="chk" title="Places no block that gives light: no light blocks, nothing glowbrushed or glowing, no light poles and no auto-lighting, even where the theme uses them. Light blocks the theme would place become the plain block around them; glowing bars and trim stay as plain blocks. Mobs can spawn in the dark spots."><input type="checkbox" id="noLights">No light sources at all</label>
+      <label class="chk" title="Places no block that gives light: no light blocks, nothing glowing, no light poles and no auto-lighting, even where the theme uses them. Light blocks the theme would place become the plain block around them; glowing bars and trim stay as plain blocks. Mobs can spawn in the dark spots."><input type="checkbox" id="noLights">No light sources at all</label>
       <label class="chk"><input type="checkbox" id="floorLights">Light blocks in the floor grid</label>
       <label class="chk"><input type="checkbox" id="ceilingLights">Light blocks in the ceiling grid</label>
       <label class="chk"><input type="checkbox" id="wallBars">Vertical light bars on walls</label>
       <label class="chk"><input type="checkbox" id="courtLights">Lights in courtyard roofs</label>
       <label class="chk" title="A lamp set into the corridor walls under a frame block, every 4 blocks along a straight wall (counted from the middle, so a mirrored plan stays mirrored), never beside a doorway, in a window or a light bar. Only in corridors 5 or more blocks high."><input type="checkbox" id="wallNiches">Lit niches in corridor walls</label>
-      <label class="chk" title="The neon trim on the outside: each outside corner where two straight walls meet glows from the ground to the roof, and so does the top of every outside wall (the roof edge, parapet or merlons), glowbrushed in their own blocks. Not the steps of round or eight-sided walls. No light sources turns it off."><input type="checkbox" id="ridgeLines">Glowing ridge lines on outside corners and roof edges</label>
+      <label class="chk" title="The neon trim on the outside: each outside corner where two straight walls meet glows from the ground to the roof, and so does the top of every outside wall (the roof edge, parapet or merlons), as lit framed blocks that look like the blocks there. Not the steps of round or eight-sided walls. No light sources turns it off."><input type="checkbox" id="ridgeLines">Glowing ridge lines on outside corners and roof edges</label>
       <label class="chk" title="A lamp in the roof parapet (or battlements) every light spacing, so the roof and terraces are lit from their edge and no lamp stands where you walk. Needs a roof parapet, battlements or machicolations; where the roof's edge is cut at 45° there is no parapet to hold them."><input type="checkbox" id="parapetLamps">Lamps in roof parapets</label>
       <label class="chk"><input type="checkbox" id="domeGlow">Glowpainted lights in domes</label>
       <label class="chk"><input type="checkbox" id="streetLamps">Light poles in districts (off: lights hidden in the paving)</label>
-      <label class="chk" title="Glowbrushes a block wherever mobs could spawn: on every floor, outdoor ground, and the roofs and terraces (the tops of parapets and merlons, glass and slopes aside). Outdoor ground and roofs get a grid of lights first, then the darkest spots are filled in."><input type="checkbox" id="autoLight">Add floor lights at any dark spots</label>
+      <label class="chk" title="Lights a block wherever mobs could spawn: on every floor, outdoor ground, and the roofs and terraces (the tops of parapets and merlons, glass and slopes aside). Outdoor ground and roofs get a grid of lights first, then the darkest spots are filled in."><input type="checkbox" id="autoLight">Add floor lights at any dark spots</label>
       </div></section>
       <section class="sg"><h3 class="sgh"><button type="button" aria-expanded="true">Grid</button></h3><div class="sgb">
       <div class="fld"><span>Light and bar spacing</span><div class="rng"><input type="range" id="lightSpacingR" min="3" max="9"><input class="num" id="lightSpacing" type="number" min="2" max="12"></div></div>
@@ -805,27 +806,25 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
       <section class="sg"><h3 class="sgh"><button type="button" aria-expanded="true">Blocks to gather</button></h3><div class="sgb">
       <div class="presets"><button class="chip" type="button" data-open-export>Download as a list…</button></div>
       <table><thead><tr><th>Block</th><th class="n">Count</th><th class="n">Stacks</th></tr></thead><tbody id="mats"></tbody></table>
-      <p class="hint">Glowing blocks are ArchitectureCraft "Square (Glow)" shapes: cut the block into a Square on the Architect's Sawbench, then use the Architect's Glowbrush on it. Slopes are cut on the Sawbench too. The schematic stores each one's shape, material and direction. WorldEdit pastes them as they are. Stock Schematica's survival printer matches items without that data, so it may place the wrong shape, colour or direction: use a Schematica build that prints shapes, place them by hand, or use the setblock commands.</p>
+      <p class="hint">Glowing blocks are Framed Cubes that look like the block, lit with glowstone dust: right-click a placed Framed Cube with the block, then with glowstone dust. The exports store all of that, and Create's Schematicannon asks for the frame, the block and the dust.</p>
       </div></section>
 
     </section>
     <section class="pnl" data-pnl="about" aria-label="About" hidden>
       <header class="ph"><h2>About</h2><p class="sums"></p></header>
       <div class="about">
-      <p>Plan a base for GregTech New Horizons 2.9.2: rooms, paths, blocks, lighting and a schematic to build from.</p>
-      <p class="modnote"><b>Plan in game:</b> the <a href="https://github.com/DruidicData/GTNH-Base-Planner#readme" target="_blank" rel="noopener">GTNH Base Planner mod</a> puts this whole planner inside GT New Horizons, with every setting, placing the base in your world and handing it to Schematica or WorldEdit, without leaving the game. It is an optional add-on: it adds no blocks or items. <a href="https://github.com/DruidicData/GTNH-Base-Planner/releases/latest" target="_blank" rel="noopener">Download the mod</a>.</p>
+      <p>Plan a base for Project OneBlock: rooms, paths, blocks, lighting and a schematic to build from.</p>
       <ul class="links">
-        <li><a href="https://github.com/DruidicData/GTNH-Base-Planner#readme" target="_blank" rel="noopener">The in-game mod</a></li>
-        <li><a href="https://github.com/DruidicData/Base-Generator/blob/main/GUIDE.md" target="_blank" rel="noopener">Guide</a></li>
-        <li><a href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md" target="_blank" rel="noopener">Colours, palettes and gradients how-to</a></li>
-        <li><a href="https://github.com/DruidicData/Base-Generator" target="_blank" rel="noopener">Source on GitHub</a></li>
+        <li><a href="guide.html" target="_blank" rel="noopener">Guide</a></li>
+        <li><a href="colours.html" target="_blank" rel="noopener">Colours, palettes and gradients how-to</a></li>
+        <li><a href="https://github.com/DruidicData/Base-Generator" target="_blank" rel="noopener">The original planner, for GT New Horizons</a></li>
       </ul>
       <footer class="credits">
-      <a href="https://github.com/DruidicData/Base-Generator/blob/main/CHANGELOG.md" target="_blank" rel="noopener" id="version">Version 1.36.1</a> ·
-      Made by <a href="https://github.com/DruidicData" target="_blank" rel="noopener">DruidicData</a> · <a href="https://github.com/DruidicData/Base-Generator" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/DruidicData/GTNH-Base-Planner#readme" target="_blank" rel="noopener">Use it in game (mod)</a> · <a href="https://github.com/DruidicData/Base-Generator/blob/main/GUIDE.md" target="_blank" rel="noopener">Guide</a> · <a href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md" target="_blank" rel="noopener">Colours, palettes and gradients how-to</a> ·
-      Block textures belong to Mojang Studios and the mod authors (<a href="https://github.com/DruidicData/Base-Generator#textures" target="_blank" rel="noopener">full credits</a>) ·
+      <a href="changelog.html" target="_blank" rel="noopener" id="version">Version 1.0.0</a> ·
+      A fork of <a href="https://github.com/DruidicData/Base-Generator" target="_blank" rel="noopener">Base-Generator</a> by <a href="https://github.com/DruidicData" target="_blank" rel="noopener">DruidicData</a> (MIT), changed for Project OneBlock · <a href="guide.html" target="_blank" rel="noopener">Guide</a> · <a href="colours.html" target="_blank" rel="noopener">Colours, palettes and gradients how-to</a> ·
+      Block textures belong to Mojang Studios and the mod authors (<a href="credits.html" target="_blank" rel="noopener">full credits</a>) ·
       Shape models from <a href="https://github.com/GTNewHorizons/ArchitectureCraft" target="_blank" rel="noopener">ArchitectureCraft</a> by gcewing (MIT) ·
-      Built for <a href="https://www.gtnewhorizons.com/" target="_blank" rel="noopener">GregTech New Horizons</a>; not affiliated with the GTNH team or Mojang.
+      Not affiliated with the Project OneBlock or GT New Horizons teams, or Mojang.
     </footer>
       </div>
     </section>
@@ -840,14 +839,14 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
         <button class="ib" id="rotR" title="Rotate right" aria-label="Rotate right">⟳</button>
         <label class="chk">Cut at <input type="range" id="cut" min="1" max="20"> <span id="cutV"></span></label>
         <label class="chk" title="Show block textures (owned by Mojang and the mod authors, see the README)"><input type="checkbox" id="showTex" checked>Textures</label>
-        <label class="chk" id="ghostsL" hidden title="Outlines of real GregTech multiblocks that fit each machine pad and its headroom, no later than My progress, to show their scale. Shown here only, never exported."><input type="checkbox" id="ghosts">Machines</label>
+        <label class="chk" id="ghostsL" hidden title="Outlines of the pack's multiblock machines that fit each machine pad and its headroom, no later than My progress, to show their scale. Shown here only, never exported."><input type="checkbox" id="ghosts">Machines</label>
         <button class="ib" id="zOut" aria-label="Zoom out" title="Zoom out">−</button><button class="ib" id="zIn" aria-label="Zoom in" title="Zoom in">+</button><button class="ib" id="zFit" aria-label="Fit the build to the view" title="Fit the build to the view (it does until you zoom)" disabled>⤢</button>
       </div>
       <div class="vtools" id="toolsFree" hidden>
         <label class="chk">Cut at <input type="range" id="cut2" min="1" max="20"> <span id="cutV2"></span></label>
         <label class="chk" title="Show block textures (owned by Mojang and the mod authors, see the README)"><input type="checkbox" id="showTex3" checked>Textures</label>
         <label class="chk" title="Shade the build by its block light, as it looks at night: dark areas are where mobs can spawn. Glowing blocks stay bright."><input type="checkbox" id="freeLight">Lighting</label>
-        <label class="chk" id="ghostsL2" hidden title="Outlines of real GregTech multiblocks that fit each machine pad and its headroom, no later than My progress, to show their scale. Shown here only, never exported."><input type="checkbox" id="ghosts2">Machines</label>
+        <label class="chk" id="ghostsL2" hidden title="Outlines of the pack's multiblock machines that fit each machine pad and its headroom, no later than My progress, to show their scale. Shown here only, never exported."><input type="checkbox" id="ghosts2">Machines</label>
         <button class="ib" id="freeHome" title="Back to the starting view (or double-click the view)" aria-label="Reset view">⌂</button>
         <span class="hint fhint">Drag to turn · right-drag or Shift-drag to move · scroll or pinch to zoom</span>
       </div>
@@ -880,7 +879,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
 <div class="win" id="themeWin" role="dialog" aria-labelledby="themeWinT" data-pnl="blocks" hidden>
   <div class="wh"><h2 id="themeWinT">Themes</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
   <div class="wb">
-    <p class="hint">Each theme sets the block for every part. The tag shows the stage its blocks need; the strip shows its walls, base, pillars, accent, floors, aisles, ceilings and lights.</p>
+    <p class="hint">Each theme sets the block for every part. The tag shows the tier its blocks need; the strip shows its walls, base, pillars, accent, floors, aisles, ceilings and lights.</p>
     <div id="presets" class="tgrid"></div>
   </div>
 </div>
@@ -912,20 +911,10 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
                         <div class="row"><label for="facing">Facing</label><select id="facing">
         <option value="0">As planned (north up)</option><option value="1">Turned 90° clockwise</option>
         <option value="2">Turned 180°</option><option value="3">Turned 90° anticlockwise</option></select></div>
-      <p class="hint">Turns the downloads, with every slope, stair and ladder turned to match. Turn the build here rather than in Schematica: Schematica moves ArchitectureCraft slopes without turning them. The views stay as planned, north up; the coordinates in the layer view, the chunk borders and the corner above follow the facing.</p>
-      <div class="dl"><button class="dlb go" id="bSchem" type="button" title="One .schematic for Schematica and for WorldEdit (//schem load, then //paste)"><b>Download schematic</b><small>For Schematica, and WorldEdit (//schem load, then //paste)</small></button><button class="dlb" id="bCmds" type="button"><b>Setblock commands</b><small>A text file of /setblock commands</small></button><button class="dlb" id="bCsv" type="button"><b>Materials list</b><small>A spreadsheet (CSV) of every block, with stacks</small></button></div>
-      <p class="hint">Or skip the download: the <a href="https://github.com/DruidicData/GTNH-Base-Planner#readme" target="_blank" rel="noopener">GTNH Base Planner mod</a> runs this planner inside the game, places the base where you look, and hands it to Schematica or WorldEdit for you.</p>
-    </div>
-  </div>
-</dialog>
-<dialog id="modDlg" aria-labelledby="modTitle">
-  <div class="xd">
-    <header class="dh"><h2 id="modTitle">Use the planner in game</h2><button class="btn ghost" type="button" data-close>Close</button></header>
-    <div class="xdb">
-      <p>This whole planner also runs inside GT New Horizons 2.9, as the <b>GTNH Base Planner</b> mod: every setting, block, theme and check from this page, a map and 3D view, placing the base in your world, and handing it to Schematica or WorldEdit. No browser, no links, no coordinates to type.</p>
-      <p class="hint">It is an optional add-on (not part of the pack): it adds no blocks, items or recipes, so you can add it to an existing world or take it out at any time. Plans and share links move both ways between this page and the game. Works on Java 8 and Java 17 to 26.</p>
-      <div class="dl"><a class="dlb go" href="https://github.com/DruidicData/GTNH-Base-Planner/releases/latest" target="_blank" rel="noopener"><b>Download the mod</b><small>The latest release, from GitHub</small></a><a class="dlb" href="https://github.com/DruidicData/GTNH-Base-Planner#readme" target="_blank" rel="noopener"><b>Read more</b><small>How to install and use it</small></a></div>
-      <p class="hint">This window shows once. The link stays in About.</p>
+      <p class="hint">Turns the downloads, with every slope, stair and ladder turned to match. The views stay as planned, north up; the coordinates in the layer view, the chunk borders and the corner above follow the facing.</p>
+      <div class="dl"><button class="dlb go" id="bSchem" type="button" title="A structure file (.nbt) for Create's Schematic Table and Schematicannon"><b>Download for Create</b><small>An .nbt file for the Schematic Table and Schematicannon</small></button><button class="dlb" id="bSponge" type="button" title="A Sponge schematic (.schem). WorldEdit is not in the pack: add it yourself to use this"><b>WorldEdit schematic</b><small>A .schem file, for WorldEdit (not in the pack)</small></button><button class="dlb" id="bCmds" type="button"><b>Setblock commands</b><small>A text file of /setblock commands</small></button><button class="dlb" id="bCsv" type="button"><b>Materials list</b><small>A spreadsheet (CSV) of every block, with stacks</small></button></div>
+      <p class="hint" id="sizeNote" role="status" hidden></p>
+      <p class="hint fold" data-for="bSchem">With Create: put the .nbt file in the <code>schematics</code> folder of your Project OneBlock instance, choose it at a Schematic Table with an Empty Schematic, then place it in the world. A Schematicannon with the blocks in a chest beside it and gunpowder builds it for you, slopes and glowing blocks included. In creative you can print it at once.</p>
     </div>
   </div>
 </dialog>
@@ -944,15 +933,15 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
         <input type="color" id="pkColour" value="#15808f" aria-label="Colour">
         <input type="text" id="pkHex" class="num hex" value="15808f" maxlength="7" spellcheck="false" aria-label="Colour as hex">
         <button type="button" class="linkb" id="pkFromCur">Use the current block's colour</button>
-        <a class="help" href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md#1-find-a-block-by-colour" target="_blank" rel="noopener">How to search by colour</a>
+        <a class="help" href="colours.html#1-find-a-block-by-colour" target="_blank" rel="noopener">How to search by colour</a>
       </div>
     </header>
     <div><div class="gchips" id="pkGroups"></div>
     <div class="gchips" id="pkFilters" hidden></div></div>
     <div class="plist" id="pkList" role="listbox" aria-label="Blocks"></div>
     <footer>
-      <label class="chk"><input type="checkbox" id="pkGlow">Glowing (Architect's Glowbrush): emits light 15 and keeps the block's look</label>
-      <div class="row"><input type="text" id="pkCustom" class="num" style="width:100%;text-align:left" placeholder="Or type any id:meta, e.g. IC2:blockAlloy:0"><button class="btn ghost" id="pkUse">Use id</button><span class="hint" id="pkCount"></span></div>
+      <label class="chk"><input type="checkbox" id="pkGlow">Glowing: a Framed Cube that looks like the block and gives light 15</label>
+      <div class="row"><input type="text" id="pkCustom" class="num" style="width:100%;text-align:left" placeholder="Or type any id, e.g. create:brass_block"><button class="btn ghost" id="pkUse">Use id</button><span class="hint" id="pkCount"></span></div>
     </footer>
   </div>
 </dialog>
@@ -960,7 +949,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
   <div class="pk gd">
     <header>
       <div class="row"><h2 id="gdTitle" style="margin:0">Gradient</h2><button class="btn ghost" id="gdClose" type="button">Close</button></div>
-      <p class="hint"><span id="gdHint"></span> <a class="help" href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md#3-add-or-fine-tune-a-gradient" target="_blank" rel="noopener">How gradients work</a></p>
+      <p class="hint"><span id="gdHint"></span> <a class="help" href="colours.html#3-add-or-fine-tune-a-gradient" target="_blank" rel="noopener">How gradients work</a></p>
     </header>
     <div class="gdbody">
       <div class="fld"><span>Blend between</span><div class="stops" id="gdStops"></div></div>
@@ -986,7 +975,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
   <div class="pk gd">
     <header>
       <div class="row"><h2 id="pgTitle" style="margin:0">Palette generator</h2><button class="btn ghost" id="pgClose" type="button">Close</button></div>
-      <p class="hint">Pick a colour and a scheme, and the planner chooses a block for each part of the build. Click a block to choose another; untick a part to keep the theme's own block. Lights, glass, railings and the ground stay as the theme has them. <a class="help" href="https://github.com/DruidicData/Base-Generator/blob/main/COLOURS.md#2-make-a-palette-for-the-whole-theme" target="_blank" rel="noopener">Step-by-step guide</a></p>
+      <p class="hint">Pick a colour and a scheme, and the planner chooses a block for each part of the build. Click a block to choose another; untick a part to keep the theme's own block. Lights, glass, railings and the ground stay as the theme has them. <a class="help" href="colours.html#2-make-a-palette-for-the-whole-theme" target="_blank" rel="noopener">Step-by-step guide</a></p>
     </header>
     <div class="gdbody">
       <div class="fld"><span>Start from</span><div class="cfind">
@@ -1015,8 +1004,8 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
 </dialog>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 <!-- modules: written by tools/stamp.mjs -->
-<script type="importmap">{"imports":{"./js/acmodels.js":"./js/acmodels.js?v=f5efb1ea67","./js/app.js":"./js/app.js?v=637bb3dfbb","./js/build.js":"./js/build.js?v=f531bb531e","./js/check.js":"./js/check.js?v=49b12a08de","./js/codec.js":"./js/codec.js?v=d18278e75e","./js/colour.js":"./js/colour.js?v=fb9e5979e9","./js/floors.js":"./js/floors.js?v=792fc3ec2f","./js/free.js":"./js/free.js?v=d3c139b2a2","./js/ghosts.js":"./js/ghosts.js?v=ae38eda148","./js/gradients.js":"./js/gradients.js?v=67df8f2a7b","./js/layout.js":"./js/layout.js?v=6014f9007b","./js/massing.js":"./js/massing.js?v=53d7e51253","./js/oddrooms.js":"./js/oddrooms.js?v=f3c8e96b70","./js/parts.js":"./js/parts.js?v=feffff9681","./js/pipeline.js":"./js/pipeline.js?v=3ccbd0c05d","./js/plans.js":"./js/plans.js?v=598bb089fa","./js/randomize.js":"./js/randomize.js?v=9f67d5437a","./js/render.js":"./js/render.js?v=b6afc45bdc","./js/results.js":"./js/results.js?v=03b75a9ea5","./js/rooms.js":"./js/rooms.js?v=090876d081","./js/roomsize.js":"./js/roomsize.js?v=fdde381218","./js/schematic.js":"./js/schematic.js?v=94f785b61c","./js/settings.js":"./js/settings.js?v=80a2fb338f","./js/shapes.js":"./js/shapes.js?v=40bdfeca89","./js/stairtowers.js":"./js/stairtowers.js?v=6512eafddf","./js/themes.js":"./js/themes.js?v=33bffe0232","./js/turn.js":"./js/turn.js?v=56a64aa72f","./js/ui.js":"./js/ui.js?v=87348ad459"}}</script>
-<script type="module" src="js/app.js?v=637bb3dfbb"></script>
+<script type="importmap">{"imports":{"./js/acmodels.js":"./js/acmodels.js?v=f5efb1ea67","./js/app.js":"./js/app.js?v=ffa384757b","./js/build.js":"./js/build.js?v=99e89f9937","./js/check.js":"./js/check.js?v=7e9513e33e","./js/codec.js":"./js/codec.js?v=1561d4ea25","./js/colour.js":"./js/colour.js?v=0c2bb3991a","./js/floors.js":"./js/floors.js?v=fb9fc452ba","./js/framed.js":"./js/framed.js?v=4a4e28629b","./js/free.js":"./js/free.js?v=d3c139b2a2","./js/ghosts.js":"./js/ghosts.js?v=1134c7a666","./js/gradients.js":"./js/gradients.js?v=11a6020db7","./js/layout.js":"./js/layout.js?v=6014f9007b","./js/massing.js":"./js/massing.js?v=53d7e51253","./js/oddrooms.js":"./js/oddrooms.js?v=f3c8e96b70","./js/parts.js":"./js/parts.js?v=59e4e596e5","./js/pipeline.js":"./js/pipeline.js?v=5ba5dd9b63","./js/plans.js":"./js/plans.js?v=598bb089fa","./js/randomize.js":"./js/randomize.js?v=9f67d5437a","./js/render.js":"./js/render.js?v=a4311ebdab","./js/results.js":"./js/results.js?v=e9f83f26cf","./js/rooms.js":"./js/rooms.js?v=0c66cf7f9c","./js/roomsize.js":"./js/roomsize.js?v=fdde381218","./js/schematic.js":"./js/schematic.js?v=e92a59aa4b","./js/settings.js":"./js/settings.js?v=45f77ced94","./js/shapes.js":"./js/shapes.js?v=77c35323bc","./js/stairtowers.js":"./js/stairtowers.js?v=6512eafddf","./js/themes.js":"./js/themes.js?v=5c0813f3a2","./js/turn.js":"./js/turn.js?v=6fcac74129","./js/ui.js":"./js/ui.js?v=c396d44592"}}</script>
+<script type="module" src="js/app.js?v=ffa384757b"></script>
 <!-- /modules -->
 </body>
 </html>

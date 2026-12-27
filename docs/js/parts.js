@@ -1,4 +1,4 @@
-// The Blocks section as data, for the page and the in-game mod (MOD-PLAN.md phase 5): which parts of the base matter
+// The Blocks section as data: which parts of the base matter
 // for a plan, their groups, the themes with the stage each needs, and the changes the section makes (a theme, a
 // part's block). blocksForm(S, cat) gives all of it for a plan, ready to draw; materials(model) the blocks to gather.
 import { STYLES } from './layout.js';
@@ -6,7 +6,8 @@ import { ROLES, GRADIENT_PARTS } from './build.js';
 import { anyRoundRooms } from './settings.js';
 import { presets, presetTier, adaptToTier } from './themes.js';
 import { setProgress, canMake, nearest, FILTERS } from './colour.js';
-import { blockInfo, blockKey, progressIndex } from './pipeline.js';
+import { blockInfo, progressIndex } from './pipeline.js';
+import { isFramed, framedId, FRAMED_NAME } from './framed.js';
 
 // the eight parts a theme's strip shows
 export const THEME_STRIP = ['wall', 'base', 'pillar', 'accent', 'floor', 'aisle', 'ceiling', 'light'];
@@ -62,15 +63,16 @@ export function setPart(S, key, ref) {
   return true;
 }
 
-// the item a material row is gathered as: ArchitectureCraft shapes for shaped and glowing blocks
-export const acId = p => p.glow ? 'ArchitectureCraft:shapeSE' : p.shape != null ? 'ArchitectureCraft:shape' : p.id;
-// how a shaped or glowing block is made ('' for a plain block)
-export const howTo = p => p.shape != null ? `${p.label.replace(/^.*\((.*)\)$/, '$1')} shapes cut from ${p.id}:${p.meta} on the Architect's Sawbench${p.glow ? ', then glowbrushed' : ''}`
-  : p.glow ? `Square (Glow) shapes cut from ${p.id}:${p.meta} on the Architect's Sawbench, then glowbrushed` : '';
-// ArchitectureCraft shapes and glowing blocks are cut on the Architect's Sawbench, so they need its tier too
-export const sawTier = cat => cat.byKey.get(blockKey('ArchitectureCraft:sawbench', 0))?.tier ?? 2;
-// the tier a material row needs: its block's, and the Sawbench's for a shape or a glowing block
-export const needTier = (cat, p) => Math.max(p.tier ?? 0, p.shape != null || p.glow ? sawTier(cat) : 0);
+// the item a material row is gathered as: a FramedBlocks piece for sloped and glowing blocks
+export const acId = p => isFramed(p) ? framedId(p) : p.id;
+const pieceName = p => FRAMED_NAME[framedId(p).split(':')[1]];
+// how a sloped or glowing block is made ('' for a plain block)
+export const howTo = p => !isFramed(p) ? '' : `${pieceName(p)}${p.shape != null ? ' from the Framing Saw' : ''}, right-clicked with ${p.id}${p.glow ? ', then with glowstone dust' : ''}: one of each per block`;
+// framed pieces need the Framing Saw, and glowing ones glowstone dust: the tier of each (blocks.json "framed")
+export const sawTier = cat => cat.framed?.saw ?? 0;
+export const glowTier = cat => cat.framed?.glow ?? 0;
+// the tier a material row needs: its block's, the Framing Saw's for a slope, and the glowstone's for a glowing block
+export const needTier = (cat, p) => Math.max(p.tier ?? 0, p.shape != null ? sawTier(cat) : 0, p.glow ? glowTier(cat) : 0);
 // whether a gradient's part shows for the current settings
 export function gradientShown(S, p) {
   const round = anyRoundRooms(S);
@@ -177,6 +179,8 @@ export function blockTags(cat, r, d) {
   if (r.flags & 2) out.push(['colour approx.', '']);
   if (r.flags & 16) out.push(['tile entity', '']);
   if (r.flags & 32) out.push(['sides differ', '']);
+  if (r.flags & 64) out.push(['falls', '']);
+  if (r.flags & 128) out.push(['no slopes', '']);
   return out;
 }
 // the picker's list: blocks whose name, mod or id has every word looked for, or the nearest to a colour that pass

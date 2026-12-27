@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- made from the .md files by tools/docs.mjs: change those, then npm run docs -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colours, palettes and gradients: quick how-to</title><style>:root{color-scheme:light dark}body{margin:0;background:light-dark(#f4f4f2,#1d2027);color:light-dark(#1b1b1b,#dde1e8);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main,nav{max-width:860px;margin:0 auto;padding:0 20px}main{padding-bottom:60px}nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:16px}a{color:light-dark(#0b6b78,#7fd6e2)}nav a[aria-current]{color:inherit;font-weight:600;text-decoration:none}
+h1,h2,h3{line-height:1.2;scroll-margin-top:12px}h2{margin-top:2em}table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid light-dark(#bbb,#3d4350);padding:5px 10px;text-align:left;vertical-align:top}
+code{background:light-dark(#e4e4e0,#2a2e38);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}img{max-width:100%;height:auto}hr{border:0;border-top:1px solid light-dark(#bbb,#3d4350);margin:2em 0}li{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="index.html">Planner</a><a href="guide.html">Guide</a><a href="colours.html" aria-current="page">Colours</a><a href="changelog.html">What's new</a><a href="credits.html">Credits</a></nav>
+<main>
+<h1 id="colours-palettes-and-gradients-quick-how-to">Colours, palettes and gradients: quick how-to</h1>
+<p>Four tools in the <strong>Blocks</strong> section help you choose the blocks of your base:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Colour finder</strong></td>
+<td>find a block close to a colour you have in mind</td>
+</tr>
+<tr>
+<td><strong>Palette generator</strong></td>
+<td>recolour a whole theme from one colour</td>
+</tr>
+<tr>
+<td><strong>Gradients</strong></td>
+<td>blend a part of the build (walls, floors, ceilings, domes, spires) from one block to another</td>
+</tr>
+<tr>
+<td><strong>My progress</strong></td>
+<td>keep to blocks you can make at the OneBlock tier you&#39;ve unlocked</td>
+</tr>
+</tbody></table>
+<p><img src="img/howto/before.jpg" width="49%" alt="A base in the Deep bunker theme"> <img src="img/howto/after.jpg" width="49%" alt="The same base after a blue complementary palette with a wall gradient"></p>
+<p><em>The same base before and after: the Deep bunker theme, then a blue complementary palette with a wall gradient.</em></p>
+<hr>
+<h2 id="1-find-a-block-by-colour">1. Find a block by colour</h2>
+<ol>
+<li>In <strong>Blocks</strong>, click any block (for example <strong>Walls</strong>).</li>
+<li>Switch the picker to <strong>By colour</strong>.</li>
+<li>Pick a colour, type a hex code, or click <strong>Use the current block&#39;s colour</strong>.</li>
+<li>The closest blocks come first, each tagged with how close it is: <em>same colour</em>, <em>very close</em>, <em>close</em>, <em>near</em> or <em>far</em>.</li>
+<li>Use the filter chips to narrow the list. <strong>Full blocks</strong>, <strong>Building blocks</strong> and <strong>Same on all sides</strong> are the most useful for walls and floors.</li>
+<li>Click a block to use it.</li>
+</ol>
+<img src="img/howto/finder.png" width="520" alt="The block picker searching by colour"><hr>
+<h2 id="2-make-a-palette-for-the-whole-theme">2. Make a palette for the whole theme</h2>
+<ol>
+<li><p>Choose a theme with <strong>Change theme…</strong>, then click <strong>Palette generator…</strong>.</p>
+<img src="img/howto/presets.png" width="300" alt="The theme with the Palette generator button">
+</li>
+<li><p>Under <strong>Start from</strong>, pick a colour or type a hex code. You can also click <strong>Use the walls&#39; colour</strong>, or <strong>Start from a block…</strong> to keep a block you like on the walls.</p>
+</li>
+<li><p>Choose a <strong>Scheme</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Shades</strong></td>
+<td>one hue, lighter and darker</td>
+</tr>
+<tr>
+<td><strong>Analogous</strong></td>
+<td>the hue and its neighbours</td>
+</tr>
+<tr>
+<td><strong>Complementary</strong></td>
+<td>the opposite hue for the accents</td>
+</tr>
+<tr>
+<td><strong>Triad</strong></td>
+<td>three hues spaced round the colour wheel</td>
+</tr>
+</tbody></table>
+<p><strong>Contrast</strong> sets how far apart the parts are in lightness.</p>
+</li>
+<li><p>Check the blocks the generator chose:</p>
+<ul>
+<li><strong>Untick</strong> a part to keep the theme&#39;s own block for it.</li>
+<li><strong>Click</strong> a part to pick another block. It is marked <em>picked</em> and stays when you change other settings.</li>
+<li><strong>Try other blocks</strong> swaps in other blocks that are nearly as close to each colour.</li>
+</ul>
+<img src="img/howto/palette.png" width="520" alt="The palette generator">
+</li>
+<li><p>Optionally, under <strong>Gradients</strong>, tick a part to blend it from its new block toward the accent.</p>
+</li>
+<li><p>Check the <strong>Preview</strong> (a two-storey wall with a doorway), then click <strong>Apply to <em>(theme)</em></strong>.</p>
+<img src="img/howto/palette-preview.png" width="520" alt="Gradient options and the preview"></li>
+</ol>
+<p>Lights, light bars, glass, railings, trim and the ground keep the theme&#39;s blocks. The Blocks summary then shows, for example, <em>Deep bunker, new palette</em>. <strong>Undo</strong> (under Randomize) brings back the blocks you had before.</p>
+<hr>
+<h2 id="3-add-or-fine-tune-a-gradient">3. Add or fine-tune a gradient</h2>
+<ol>
+<li>In <strong>Blocks</strong>, pick a part under <strong>Parts</strong> and click <strong>Add gradient…</strong>. Walls, Floors and Ceilings always take one; Tower walls, Domes and Tower roofs show only when the plan has round rooms with that kind of roof.</li>
+<li><strong>Blend between:</strong> the start block is the part&#39;s current block. Click the start or end block to change it; the picker opens by colour. <strong>+ Middle block</strong> adds up to two blocks in between.</li>
+<li><strong>Steps:</strong> choose 2–16 steps. The planner fills them with the closest blocks and never uses a block twice. Click a step to choose its block yourself.</li>
+<li><strong>Runs:</strong> choose the direction, for example up each storey, up the whole build, one step per floor, out from the middle of each room, or west to east.
+For walls, <strong>Over the whole outside</strong> runs one gradient from the ground to the roof over the entire outside of the building, including the base, skirting, corner pillars and parapet, so it isn&#39;t broken up floor by floor.</li>
+<li><strong>Blend:</strong> choose one of three:<ul>
+<li><strong>Bands:</strong> even stripes.</li>
+<li><strong>Dither:</strong> a fine, even mix of neighbouring steps.</li>
+<li><strong>Noise:</strong> a random mix, the same every time for the same seed.</li>
+</ul>
+</li>
+<li>Click <strong>Apply</strong>. To go back to a single block, open the gradient again and click <strong>Remove gradient</strong>.</li>
+</ol>
+<img src="img/howto/gradient.png" width="520" alt="The gradient maker"><p>A gradient changes the plain blocks of its part. On walls and tower walls, the sloped shapes beside them (roof edges, chamfers, angled corners) take the gradient too, each the step for its own height, so the outside has no strips of the old colour. Stripes, light bars, trim and lights stay as they are, and mirrored plans stay mirrored.</p>
+<hr>
+<h2 id="4-blocks-for-your-progress">4. Blocks for your progress</h2>
+<ol>
+<li><p>In <strong>Blocks</strong>, set <strong>My progress</strong> to the OneBlock tier you&#39;ve unlocked, from T0 Beginnings to T15 Monolith.</p>
+</li>
+<li><p>Each theme now shows the tier its blocks need. Themes past yours are dotted, with their tier in red.</p>
+<img src="img/howto/progress.png" width="300" alt="My progress set to T1, with each theme's tier beside its name">
+</li>
+<li><p>Choose a theme as usual. If some of its blocks are past your tier, <strong>Adapt to my tier</strong> appears below the themes. Click it to swap each of those blocks for the nearest in colour that you can make, of the same kind: stairs for stairs, glass for glass, a light for a light. The note under the themes lists every swap, and <strong>Undo</strong> puts them back.</p>
+</li>
+<li><p>In the block picker, blocks you can&#39;t make yet stay in the list, greyed out and tagged with the tier they need. You can still choose them. Hover over a block to see how it&#39;s made.</p>
+<img src="img/howto/picker-tiers.png" width="520" alt="The block picker with later blocks greyed out and tagged with their tier">
+</li>
+<li><p>Searching by colour, the gradient maker and the palette generator have an <strong>I can make it</strong> filter, on by default, so they pick only blocks you can make.</p>
+</li>
+</ol>
+<p>With a progress set:</p>
+<ul>
+<li><strong>Randomize</strong> picks only themes you can build. If none fits (at T0, say), it adapts the theme it picks.</li>
+<li>The results list any blocks in the build that are past your tier, and say when sloped and glowing blocks need a Framing Saw or glowstone dust you can&#39;t have yet.</li>
+<li>The materials list and its CSV show each block&#39;s tier.</li>
+</ul>
+<p>Leave <strong>My progress</strong> at <em>Not set</em> to see every block as before.</p>
+<h3 id="how-the-tiers-are-worked-out">How the tiers are worked out</h3>
+<p>Each block&#39;s tier is the earliest one with a way to get it: dropped by a tier&#39;s OneBlock, or made from things you can have by then, in machines you can have by then, with the pack&#39;s own recipes. It is the earliest possible tier, because it doesn&#39;t count amounts, power or quests. Mob drops and what grows or weathers count too. About one block in ten has no way the planner could find; those say <em>No recipe found</em>. Hover over a block to see how it is made.</p>
+<hr>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Palettes and gradients are saved in projects and share links.</li>
+<li><strong>Randomize</strong> picks a new theme and clears the gradients. Lock the theme (the padlock beside <em>Theme</em>) to keep both your blocks and your gradients.</li>
+<li>The generator remembers your last colour, scheme and choices the next time you open it.</li>
+<li><strong>My progress</strong> is saved in projects and share links, so someone opening your link sees the tier you planned for.</li>
+<li>More detail: <a href="guide.html#4-blocks-and-themes">GUIDE.md, section 4 Blocks and themes</a>.</li>
+</ul>
+</main></body></html>

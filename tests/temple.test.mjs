@@ -43,7 +43,7 @@ const CASES = [
   ['cross floors, 5 floors, a longer plot', { pyramidRooms: 'cross', floors: 5, width: 96, length: 80 }],
   ['narrow terraces, odd room sizes, the Castle theme', { terraceDepth: 3, storeyH: 4, floors: 6, width: 72, length: 72, oddRooms: true, preset: 'Castle', roofComb: true }],
   ['mirrored both ways, tall floors', { symmetric: true, storeyH: 9, width: 80, length: 80 }],
-  ['ArchitectureCraft shapes off, a roof comb', { shapes: false, roofComb: true }],
+  ['sloped shapes off, a roof comb', { shapes: false, roofComb: true }],
   ['a roof comb with pyramid roofs on, the White lab theme', { roofComb: true, pyramidRoof: 'stepped', preset: 'White lab', width: 56, length: 48, floors: 3, rooms: 4, corridor: 5, pyramidRooms: 'cross', storeyH: 5 }],
 ];
 for (const [name, o] of CASES) {

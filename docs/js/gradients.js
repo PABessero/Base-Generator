@@ -1,4 +1,4 @@
-// The gradient maker and the palette generator as data, for the page and the in-game mod (MOD-PLAN.md phase 5).
+// The gradient maker and the palette generator as data, for the page.
 // The page keeps what is being edited in an object (gd for a gradient, pg for a palette) and draws it; these
 // functions make the object, work out its blocks, change it the way the page's controls do, and apply it to a
 // plan. busy(row) is how busy a block's texture is (colour.js tileContrast): the page reads it from its texture
@@ -31,12 +31,12 @@ export function suggestEnd(cat, r0) {
   const lab = hexLab(r ? r.color : '888888');
   const want = [lab[0] > 0.6 ? lab[0] - 0.35 : lab[0] + 0.35, lab[1], lab[2]];
   const near = nearest(want, cat.rows, 1, defaultFilters());
-  return near.length ? { id: near[0].row.id, meta: near[0].row.meta } : { id: 'etfuturum:concrete', meta: 15 };
+  return near.length ? { id: near[0].row.id, meta: near[0].row.meta } : { id: 'minecraft:black_concrete', meta: 0 };
 }
 // the gradient being edited for a part: the plan's own, or a new one from the part's block to a suggested end
 export function openGradient(S, cat, part) {
   const g = S.gradients[part.key];
-  const plain = S.palette[part.role] || B('etfuturum:concrete', 0);
+  const plain = S.palette[part.role] || B('minecraft:white_concrete');
   const gd = g ? { part, stops: g.stops.map(x => ({ ...x })), n: g.steps.length, dir: g.dir, blend: g.blend || 'bands', on: { ...defaultFilters(), ...(g.on || {}) }, pins: { ...(g.pins || {}) }, had: true }
     : { part, stops: [{ id: plain.id, meta: plain.meta | 0 }, suggestEnd(cat, plain)], n: 6, dir: part.dirs[0], blend: 'bands', on: defaultFilters(), pins: {}, had: false };
   gd.on.family = g ? !!g.on?.family : false;

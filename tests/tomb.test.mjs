@@ -70,7 +70,7 @@ for (const [name, o] of CASES) {
       }
     });
     // the earth: where no level lies, the ground is solid up to grass at the surface, and nothing stands above it
-    const grass = pal.findIndex(p => p && p.id === 'minecraft:grass');
+    const grass = pal.findIndex(p => p && p.id === 'minecraft:grass_block');
     // (the way back's hut stands over its shaft)
     const wbs = lays[0].spaces.find(s => s.wayBack && s.area), nearHut = (x, z) => wbs && Math.abs(x - ((wbs.box.x0 + wbs.box.x1) >> 1)) <= 2 && Math.abs(z - ((wbs.box.z0 + wbs.box.z1) >> 1)) <= 2;
     for (let z = 0; z < L; z++) for (let x = 0; x < W; x++) {

@@ -3,6 +3,9 @@
 import { usable } from './layout.js';
 import { slopeSeams } from './shapes.js';
 
+// the overworld's lowest and highest blocks (1.18 and later)
+export const WORLD = [-64, 319];
+
 // a plan that reads the same mirrored left to right ('x') or front to back ('z')
 export function isMirrored(l, ax) {
   const { W, L, type } = l;
@@ -30,7 +33,7 @@ export function problems(lays, model, stats, origin = [0, 64, 0], opts = {}) {
   if (stats && stats.dark && !opts.noLights) out.push(`${stats.dark} floor spots are dark enough for mobs to spawn`);
   // the whole build has to fit between bedrock and the build limit
   const bottom = origin[1] - model.floorY, top = bottom + model.H - 1;
-  if (bottom < 1 || top > 255) out.push(`the build runs from Y ${bottom} to Y ${top}, outside the world's height`);
+  if (bottom < WORLD[0] || top > WORLD[1]) out.push(`the build runs from Y ${bottom} to Y ${top}, outside the world's height`);
   return out;
 }
 

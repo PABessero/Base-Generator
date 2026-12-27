@@ -1,4 +1,4 @@
-// The Rooms section as data, for the page and the in-game mod (MOD-PLAN.md phase 5): every room of the built plan
+// The Rooms section as data, for the page: every room of the built plan
 // with its size, colours and floor design, floor by floor, and the changes the section makes. Names and colours
 // are kept by name; on a floor with its own plan the key carries the floor (pipeline.js roomKey).
 import { roomKey as rk, ACCENT_SEQ, blockInfo } from './pipeline.js';
@@ -90,7 +90,7 @@ export function setRoomFloor(S, f, name, design) {
 }
 // "Fit a machine" in the Rooms list: a multiblock size (Machine pad size) and the inside size of a room that
 // holds it with a one-block border for hatches and walkways 3 wide round it, as Machine pads lays them
-export const FIT_MACHINES = [[3, 'Coke Oven, EBF'], [5, 'Pyrolyse Oven'], [7, 'Chemical Plant'], [9, 'Mega Chemical Reactor'], [11, 'Coolant Tower'], [15, 'Fusion Reactor']];
+export const FIT_MACHINES = [[3, 'Coke Oven, Crusher'], [5, 'Arc Furnace, Fusion Reactor'], [7, 'Phase Shifter'], [9, 'Excavator'], [11, 'large tanks'], [15, 'large reactors']];
 export const fitMachine = n => (n | 0) + 8;
 export const fitLabel = ([n, ex]) => `${n} × ${n} (${ex}): ${fitMachine(n)} × ${fitMachine(n)}`;
 // the All rooms row's note: how many rooms fell short of the size for all rooms (the notes under the figures list

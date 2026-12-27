@@ -1,7 +1,6 @@
-// Machine outlines: wireframes of real GregTech multiblocks standing on the machine pads, to show their
-// scale. They are drawn in the views only and never exported. The machines come from
-// multiblocks.json (each controller's "Dimensions: L×W×H" tooltip in GTNH 2.9.2, with the stage its
-// controller can first be made), chosen to fit each pad and its headroom, and no later than My progress.
+// Machine outlines: wireframes of the pack's multiblock machines standing on the machine pads, to show their
+// scale. They are drawn in the views only and never exported. The machines come from multiblocks.json
+// (tools/multiblocks.mjs: Immersive Engineering's and Mekanism's fixed sizes, with the tier their parts need), chosen to fit each pad and its headroom, and no later than My progress.
 
 // rows of multiblocks.json as objects: {name, L, W, H, tier}
 export function machineList(data) {

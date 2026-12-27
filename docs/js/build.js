@@ -3,7 +3,9 @@ import { OUT, FLOOR, WALL, DOOR, COURT, VOID, GROUND, segDist, STYLES, symAxes, 
 import { isMirrored } from './check.js';
 const STYLES_SPIRAL = new Set(Object.keys(STYLES).filter(k => STYLES[k].spiral));
 import { designFor, designAt, roundDesignAt, axes, isSlot, lines, padFor, EDGE } from './floors.js';
-import { SHAPE, GLOW_OF, SHAPE_NAME, HANGING, faceSeam, slopeSeams, orient, wedgeUp, wedgeDown, wedgeVertical, cornerInUp, cornerInDown, cornerCap, cornerOutUp, cornerOutDown } from './shapes.js';
+import { SHAPE, SHAPE_NAME, HANGING, faceMask, faceSeam, slopeSeams, orient, wedgeUp, wedgeDown, wedgeVertical, cornerInUp, cornerInDown, cornerCap, cornerOutUp, cornerOutDown } from './shapes.js';
+import { framedSolid } from './framed.js';
+import { kindOf } from './schematic.js';
 
 export const ROLES = [
   { key: 'wall', label: 'Walls', hint: 'Main wall surface' },
@@ -23,7 +25,7 @@ export const ROLES = [
   { key: 'subWall', label: 'Basement walls and pillars', hint: 'Outer basement walls, support pillars, fill under the basement stairs', sub: true },
   { key: 'stairs', label: 'Stairs', hint: 'Stair block for flights between floors and to the basement; turned to face the right way automatically', stairs: true },
   { key: 'rail', label: 'Railings', hint: 'Railing beside each flight, around the openings above and around atrium galleries', stairs: true },
-  { key: 'slope', label: 'Slopes and chamfers', hint: 'Material of the ArchitectureCraft slopes: ceiling chamfers, angled room corners, sloped roof edges', shapes: true },
+  { key: 'slope', label: 'Slopes and chamfers', hint: 'Block the framed slopes look like: ceiling chamfers, angled room corners, sloped roof edges', shapes: true },
   { key: 'trim', label: 'Neon trim', hint: 'Glowing strip under the ceiling chamfers and along the edge of atrium galleries', shapes: true },
   { key: 'support', label: 'Support pillars', hint: 'Shaft of the pillars under parts of an upper floor that overhang the floor below', overhang: true },
   { key: 'supportCap', label: 'Pillar bases and capitals', hint: 'The wider plinth at the foot of each support pillar and the capital at its top (and their slopes)', overhang: true },
@@ -51,7 +53,7 @@ const FALLBACK = { subFloor: 'floor', subWall: 'base', stairs: 'frame', rail: 'g
 // the earth round a basement (the app passes the catalogue's own entries as palette.fillDirt and fillGrass)
 const SOIL = {
   dirt: { id: 'minecraft:dirt', meta: 0, label: 'Dirt', color: '8e6945', flags: 0, light: 0, tile: -1 },
-  grass: { id: 'minecraft:grass', meta: 0, label: 'Grass', color: '6c9a3f', flags: 0, light: 0, tile: -1 },
+  grass: { id: 'minecraft:grass_block', meta: 0, label: 'Grass', color: '6c9a3f', flags: 0, light: 0, tile: -1 },
 };
 // still water (a source block): light passes it, nothing spawns in it; laid only where it is held in on
 // every side and below, so it stays put when the schematic is pasted
@@ -140,7 +142,7 @@ for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) if (dx || dz) 
 
 export function build(layIn, cfg, palette, roomAccent) {
   // No light sources: nothing that gives light is placed. The lighting features are off, nothing is
-  // glowbrushed, and any light block still placed (a theme's light block in a floor design, a basement lamp,
+  // lit, and any light block still placed (a theme's light block in a floor design, a basement lamp,
   // a block of the palette that glows) becomes the commonest plain block beside it (see unlight)
   const noLights = !!cfg.noLights;
   if (noLights) cfg = { ...cfg, floorLights: false, ceilingLights: false, courtLights: false, domeGlow: false, streetLamps: false, autoLight: false,
@@ -210,7 +212,7 @@ export function build(layIn, cfg, palette, roomAccent) {
   const crest = new Uint8Array(W * L);          // columns topped by a parapet, merlon or bartizan: not roof to walk on
   const pointed = sp => castleStyle && cfg.towerRoof === 'spire' && !!sp.tower && sp.area > 0;
   const flatTop = sp => castleStyle && cfg.towerRoof === 'battlements' && !!sp.tower;
-  // Pyramid roofs (pyramid phase 0): a square pyramid, smooth (ArchitectureCraft slopes) or stepped, over every
+  // Pyramid roofs (pyramid phase 0): a square pyramid, smooth (framed slopes) or stepped, over every
   // tower that is not round (a castle's square and eight-sided towers, stair towers) and over a core room that
   // is not round, wherever nothing is built above it. It takes the place of a pointed roof or battlements.
   const tombPyr = !!tomb && tomb.entrance === 'pyramid';
@@ -265,13 +267,13 @@ export function build(layIn, cfg, palette, roomAccent) {
   const at = (x, z) => x + z * W;
   const matKey = p => `${p.id}|${p.meta | 0}`;          // a block, whatever its shape
   const inb = (x, z) => x >= 0 && z >= 0 && x < W && z < L;
-  // r: a palette block; sh (optional): an ArchitectureCraft shape {shape, side, turn} cut from it
+  // r: a palette block; sh (optional): a framed shape {shape, side, turn} cut from it
   const plainRef = new Map();                      // palette block -> its index, for uncut blocks (asked for once per block placed)
   const ref = (r, sh) => {
     if (!r) return 0;
     if (!sh) { const c = plainRef.get(r); if (c !== undefined) return c; }
     const shape = sh ? sh.shape : null;
-    const glow = !noLights && !!r.glow && (shape == null || GLOW_OF[shape] != null);   // corners and pillars have no glowing version
+    const glow = !noLights && !!r.glow;
     const k = `${r.id}|${r.meta | 0}|${glow ? 1 : 0}|${shape ?? ''}|${sh ? sh.side : ''}|${sh ? sh.turn : ''}|${sh && sh.cut || ''}`;
     if (!palKey.has(k)) {
       palKey.set(k, pal.length);
@@ -286,7 +288,7 @@ export function build(layIn, cfg, palette, roomAccent) {
     if (!sh) plainRef.set(r, palKey.get(k));
     return palKey.get(k);
   };
-  const AC = cfg.shapes !== false;                 // ArchitectureCraft shapes on
+  const AC = cfg.shapes !== false;                 // framed shapes on
   // crenellated parapets (battlements): [merlon, crenel] lengths; a castle has them unless set to plain
   const cren = ({ '1-1': [1, 1], '2-1': [2, 1], '3-2': [3, 2] })[cfg.crenels] || (cfg.crenels !== 'plain' && STYLES[cfg.style]?.castle ? [1, 1] : null);
   // sh.cut: the part a shape was cut for (slope, base, support ...), so a gradient knows which shapes follow it
@@ -300,7 +302,7 @@ export function build(layIn, cfg, palette, roomAccent) {
     return palette[name] || palette[FALLBACK[name]];
   };
   const role = (name, s) => ref(roleBlock(name, s));
-  // the block a part of the wall is made of, cut to an ArchitectureCraft shape
+  // the block a part of the wall is made of, cut to a framed shape
   const shapedRole = (name, s, sh) => ref(roleBlock(name, s), sh && { ...sh, cut: name });
   const setAbs = (x, y, z, v) => { if (y >= 0 && y < H) vox[idx(x, y, z)] = v; };
   const cx = gridOffset(W, S), cz = gridOffset(L, S);
@@ -546,10 +548,10 @@ export function build(layIn, cfg, palette, roomAccent) {
       return !poles.some(([px, pz]) => Math.max(Math.abs(px - x), Math.abs(pz - z)) < gap);
     };
     // Without light poles (streetLamps off), each pole's spot gets a hidden light instead: the paving
-    // itself, glowbrushed, flush with the ground. A block that can't be glowbrushed (a grass path, gravel
+    // itself, lit, flush with the ground. A block that can't be lit (a grass path, gravel
     // shows fine) takes the paving beside it.
     const lamps = cfg.streetLamps !== false, hiddenAt = [];
-    const canGlow = r => !!r && !r.glow && !r.light && !(r.flags & 1) && (!(r.flags & 4) || r.id === 'minecraft:grass');
+    const canGlow = r => !!r && !r.glow && !r.light && !(r.flags & (1 | 128)) && (!(r.flags & 4) || r.id === 'minecraft:grass_block');
     const groundGlow = (x, z) => {
       let r = roleBlock(ROLE[g[at(x, z)]]);
       if (!canGlow(r)) {
@@ -665,7 +667,7 @@ export function build(layIn, cfg, palette, roomAccent) {
         if (v === role('ceiling', s)) mark(x, Y + h + 1 + y, z, 'dome', s);
       }
       // glowpainted dome lights: the shell block that faces the room (the lowest of the column), on an even
-      // lattice twice as close as the light grid and centred on the room, glowbrushed so the dome glows from
+      // lattice twice as close as the light grid and centred on the room, lit so the dome glows from
       // inside without lamps in it. A light up at the top of a column is mostly hidden behind the blocks
       // under it, which is why domes come out dark.
       const b0 = Math.max(0, lo), low = vox[idx(x, Y + h + 1 + b0, z)];
@@ -989,7 +991,7 @@ export function build(layIn, cfg, palette, roomAccent) {
     // one below on every side, until it closes (a point, or a ridge over a long room). It is a shell one block
     // thick, so the room inside is open up into it, as under a spire. Smooth: every course's edge is a slope
     // rising inwards, with a hip piece at each corner; a piece that would leave a seam (a ridge, the top, the
-    // steps of an eight-sided tower's cut corners) is a full block instead. Stepped, or with ArchitectureCraft
+    // steps of an eight-sided tower's cut corners) is a full block instead. Stepped, or with framed
     // shapes off: full blocks, a step at each course. Its block is the "Tower roofs" block, or else the room's
     // accent colour, as for spires; an odd-sized top gets a finial with a glowing tip.
     function pyramid(sp) {
@@ -1070,7 +1072,7 @@ export function build(layIn, cfg, palette, roomAccent) {
   // ------------------------------------------------ a true pyramid's faces (pyramid phase 1)
   // One square pyramid over the whole building, from the top of the ground floor's walls: each course a block
   // higher and a block further in than the one below, so it passes just outside the top of every floor's walls
-  // (each floor stands in from the one below by a floor to floor). Smooth: ArchitectureCraft slopes, with hip
+  // (each floor stands in from the one below by a floor to floor). Smooth: framed slopes, with hip
   // pieces at the corners (stepped while slopes are off); stepped: a full block at each course. Only each course's
   // edge is laid: under it is the space under the faces, on the roof of each floor, reached by the doorways in the
   // middle of each side of the floor above and lit by a row of glowing ceiling blocks along that floor's outer
@@ -1157,7 +1159,7 @@ export function build(layIn, cfg, palette, roomAccent) {
   // are changed: stair steps, stairwells, atrium gallery edges and railings stay. The room's lights go
   // on an even grid from its middle. A light that has to stay where the design has no light (most often
   // a ceiling light of the room below, which shares this layer) is hidden: the design's own block at that
-  // cell, glowbrushed, so it still gives light but keeps the pattern.
+  // cell, lit, so it still gives light but keeps the pattern.
   // ------------------------------------------------ pyramid phase 2: the inside and the stair up the front
   // a stair block rising towards asc (0 east, 1 west, 2 south, 3 north), upside down if hung
   function stairRef(asc, hung) {
@@ -1520,7 +1522,7 @@ export function build(layIn, cfg, palette, roomAccent) {
 
   // Glowing ridge lines (any style, pyramid phase 6): the neon trim on the outside. Each outside corner of a
   // building (where two straight outside walls meet; not the steps of a round or eight-sided room's wall) is
-  // glowbrushed from its floor to its top, and so is the top block of every outside wall (the roof edge, the
+  // lit from its floor to its top, and so is the top block of every outside wall (the roof edge, the
   // parapet or the merlons), wherever nothing is built over it. Glass, lamps and shapes with no glowing
   // version keep their block.
   function ridgeLines() {
@@ -2251,7 +2253,7 @@ export function build(layIn, cfg, palette, roomAccent) {
       followShapes(P, cells, from, part, stepAt, pos, steps);
     }
   }
-  // ArchitectureCraft slopes (chamfers, sloped edges and corners), and with a gradient over the whole outside
+  // framed slopes (chamfers, sloped edges and corners), and with a gradient over the whole outside
   // the shapes of the base and pillars it takes in, beside an upright gradient (walls, towers, domes, spires): cut from the
   // step their own place asks for, so a gradient wall has no strips of the old block along its edges. Shapes
   // beside such a shape follow too, all along a run of them (a corner edge up a tower). Lights and glowing
@@ -2322,14 +2324,14 @@ export function build(layIn, cfg, palette, roomAccent) {
     }
     for (const i of left) vox[i] = asPlain(vox[i], fallback);
   }
-  // a block glowbrushed (an ArchitectureCraft glowing square cut from it); glass and blocks that already
+  // a block lit (a framed cube with glowstone dust on it); glass and blocks that already
   // give light can't be, so they become a light
   function hidden(r) {
-    if (!r || r.glow || r.light || (r.flags & 1)) return role('light');
+    if (!r || r.glow || r.light || (r.flags & (1 | 128))) return role('light');
     return ref({ ...r, glow: true, label: `Glowing ${r.label || r.id}` });
   }
 
-  // ------------------------------------------------ ArchitectureCraft shapes inside rooms
+  // ------------------------------------------------ framed shapes inside rooms
   // Ceiling chamfers along every wall (a slope hanging from the ceiling, thick against the wall, with
   // the inside-corner piece in corners) and angled room corners (a vertical slope across the corner,
   // so rooms read as octagons). Cells used by stairs are left alone.
@@ -2460,7 +2462,7 @@ export function build(layIn, cfg, palette, roomAccent) {
   function pillars() {
     // pillars stand at least `gap` apart, and every unsupported cell is within gap-1 of one
     const gap = Math.max(4, Math.min(16, cfg.pillarSpacing | 0 || 8)), reach = gap - 1;
-    const pv = role('support');                      // full blocks, not ArchitectureCraft round pillars
+    const pv = role('support');                      // full blocks, not framed round pillars
     let count = 0;
     const cols = [];                                 // every shaft placed, dressed once all stand
     for (const st of storeys) {
@@ -4058,12 +4060,35 @@ export function build(layIn, cfg, palette, roomAccent) {
 // highest block), so a roof at the top of the model has its light above it, and light can pass over a
 // parapet. model.light is that much longer than model.vox; the air above has no blocks.
 export const LIGHT_HEADROOM = 2;
+// Air and glass let light through. So do slopes and stairs, but not through a side they cover, as in the game: light
+// passes between two blocks unless the faces they turn to each other together close the opening. (FramedBlocks lets
+// light through every side of a lit piece, and of the pieces it doesn't count as solid.)
+// closed(a, b, d): whether light can't pass from palette index a to b in direction d (x+, x-, y+, y-, z+, z-)
+const DIR6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+const STAIR_BACK = [0, 1, 4, 5];                  // stairs by meta: the side they cover whole
+const lightFaces = new WeakMap();                 // palette entry -> the light its six faces stop, as faceMask gives them, or null
+function facesOf(p) {
+  let f = lightFaces.get(p);
+  if (f !== undefined) return f;
+  f = null;
+  if (p.shape != null) { if (framedSolid(p) && !p.glow && !p.light) f = DIR6.map(d => faceMask(p, d)); }
+  else if ((p.flags & 1) && kindOf(p.id) === 'stairs') f = DIR6.map((_, k) => k === STAIR_BACK[p.meta & 3] || k === (p.meta & 4 ? 2 : 3) ? 0xffff : 0);
+  lightFaces.set(p, f);
+  return f;
+}
+function lightRules(pal) {
+  const faces = pal.map(p => p ? facesOf(p) : null);
+  return {
+    passes: pal.map(p => !p || (p.flags & 1) === 1),
+    closed: (a, b, d) => { const f = faces[a], g = faces[b]; return !!(f || g) && ((f ? f[d] : 0) | (g ? g[d ^ 1] : 0)) === 0xffff; },
+  };
+}
 export function computeLight(model) {
   const { W, L, H, vox, pal } = model;
   const Hl = H + LIGHT_HEADROOM, N = W * L * Hl, NV = vox.length;
   const light = new Uint8Array(N);
   const emit = pal.map(p => p ? (p.glow ? 15 : p.light | 0) : 0);
-  const passes = pal.map(p => !p || (p.flags & 1) === 1);          // air and glass let light through
+  const { passes, closed } = lightRules(pal);
   const buckets = Array.from({ length: 16 }, () => []);
   for (let i = 0; i < NV; i++) { const e = emit[vox[i]]; if (e) { light[i] = e; buckets[e].push(i); } }
   const WL = W * L;
@@ -4073,10 +4098,11 @@ export function computeLight(model) {
       const i = b[k];
       if (light[i] !== lv) continue;
       const x = i % W, c = i % WL, nl = lv - 1, q = buckets[nl];
-      const go = j => { if (light[j] < nl && (j >= NV || passes[vox[j]])) { light[j] = nl; q.push(j); } };
-      if (x > 0) go(i - 1); if (x < W - 1) go(i + 1);
-      if (c >= W) go(i - W); if (c < WL - W) go(i + W);
-      if (i >= WL) go(i - WL); if (i < N - WL) go(i + WL);
+      const v = i < NV ? vox[i] : 0;
+      const go = (j, d) => { if (light[j] < nl) { const u = j < NV ? vox[j] : 0; if (passes[u] && !closed(v, u, d)) { light[j] = nl; q.push(j); } } };
+      if (x > 0) go(i - 1, 1); if (x < W - 1) go(i + 1, 0);
+      if (c >= W) go(i - W, 5); if (c < WL - W) go(i + W, 4);
+      if (i >= WL) go(i - WL, 3); if (i < N - WL) go(i + WL, 2);
     }
   }
   model.light = light;
@@ -4087,7 +4113,7 @@ export function computeLight(model) {
 function spread(model, start, lv) {
   const { W, L, vox, pal, light } = model;
   const WL = W * L, Hl = light.length / WL, NV = vox.length;
-  const passes = pal.map(p => !p || (p.flags & 1) === 1);
+  const { passes, closed } = lightRules(pal);
   light[start] = Math.max(light[start], lv);
   let front = [start];
   while (front.length) {
@@ -4096,11 +4122,11 @@ function spread(model, start, lv) {
       const v = light[i] - 1;
       if (v <= 0) continue;
       const x = i % W, z = ((i / W) | 0) % L, y = (i / WL) | 0;
-      const nb = [];
-      if (x > 0) nb.push(i - 1); if (x < W - 1) nb.push(i + 1);
-      if (z > 0) nb.push(i - W); if (z < L - 1) nb.push(i + W);
-      if (y > 0) nb.push(i - WL); if (y < Hl - 1) nb.push(i + WL);
-      for (const j of nb) if ((j >= NV || passes[vox[j]]) && light[j] < v) { light[j] = v; next.push(j); }
+      const from = i < NV ? vox[i] : 0;
+      const go = (j, d) => { if (light[j] < v) { const u = j < NV ? vox[j] : 0; if (passes[u] && !closed(from, u, d)) { light[j] = v; next.push(j); } } };
+      if (x > 0) go(i - 1, 1); if (x < W - 1) go(i + 1, 0);
+      if (z > 0) go(i - W, 5); if (z < L - 1) go(i + W, 4);
+      if (y > 0) go(i - WL, 3); if (y < Hl - 1) go(i + WL, 2);
     }
     front = next;
   }
@@ -4109,6 +4135,8 @@ function spread(model, start, lv) {
 // put a floor light under every remaining dark walkable spot, and on roofs and terraces (model.roofLights
 // counts those): first on a grid over open outdoor ground and over roofs, then darkest first. maxAdd is only a safety limit: every light fixes at least one dark spot, and the
 // largest bases need about 750.
+// Hostile mobs spawn only in complete darkness (block light 0) since Minecraft 1.18.
+export const SAFE_LIGHT = 1;
 export const AUTO_LIGHT_MAX = 5000, GROUND_GRID = 12;
 export function fixDarkSpots(model, lay, lightRef, maxAdd = AUTO_LIGHT_MAX) {
   const { W, L, vox, light } = model;
@@ -4117,11 +4145,11 @@ export function fixDarkSpots(model, lay, lightRef, maxAdd = AUTO_LIGHT_MAX) {
   const lv = lightRef.light || 15;
   const fixed = model.pal.map(p => !!(p && p.fixed));
   const levels = walkLevels(model, lay, true);       // doorways too: an outside doorway can be dark
-  // Glowbrushing needs a full, solid block: not glass, slabs, paths or shapes (grass is fine). A spot whose
-  // own block can't be glowbrushed takes the commonest block beside it that can (a grass path cell becomes
+  // Lighting it needs a full, solid block: not glass, slabs, paths or shapes (grass is fine). A spot whose
+  // own block can't be lit takes the commonest block beside it that can (a grass path cell becomes
   // the grass or paving it runs through), so the light still hides in the ground; only where there is
   // none does the light block go in.
-  const canGlow = p => !!p && !p.glow && p.shape == null && !p.light && !(p.flags & 1) && (!(p.flags & 4) || p.id === 'minecraft:grass');
+  const canGlow = p => !!p && !p.glow && p.shape == null && !p.light && !(p.flags & (1 | 128)) && (!(p.flags & 4) || p.id === 'minecraft:grass_block');
   const glowIdx = p => {
     let g = model.pal.findIndex(q => q && q.id === p.id && q.meta === p.meta && q.glow && q.shape == null);
     if (g < 0) {
@@ -4147,7 +4175,7 @@ export function fixDarkSpots(model, lay, lightRef, maxAdd = AUTO_LIGHT_MAX) {
   // changes floor blocks that were already candidates, so no spot can turn dark or become a candidate later:
   // each pass need only look through this list, which shrinks as spots are lit. The darkest spot, the first
   // in scan order on a tie, is the same one a full scan of every level would find.
-  const bad = f => !vox[f] || fixed[vox[f]] || vox[f + WL] || light[f + WL] >= 8;
+  const bad = f => !vox[f] || fixed[vox[f]] || vox[f + WL] || light[f + WL] >= SAFE_LIGHT;
   let dark = [];
   for (const { y, ok } of levels) for (let z = 0; z < L; z++) for (let x = 0; x < W; x++) {
     const f = x + W * (z + L * y);
@@ -4203,7 +4231,7 @@ export function fixDarkSpots(model, lay, lightRef, maxAdd = AUTO_LIGHT_MAX) {
     }
   }
   // Roofs get the same grid, counted from the plot's edges, before the darkest spots are filled in. Only a
-  // block that can be glowbrushed takes a grid light; the rest are left to the darkest-first pass.
+  // block that can be lit takes a grid light; the rest are left to the darkest-first pass.
   for (let c = 0; c < WL && added < maxAdd; c++) {
     const f = roof[c], x = c % W, z = (c / W) | 0;
     if (f < 0) continue;
@@ -4221,7 +4249,7 @@ export function fixDarkSpots(model, lay, lightRef, maxAdd = AUTO_LIGHT_MAX) {
     dark.length = n;
     if (worst < 0) break;
     if (roof[worst % WL] === worst) { const n = lightRoof(worst, true); added += n; model.roofLights += n; continue; }
-    // the floor block itself, glowbrushed, so the light hides in the floor design; glass, slabs and
+    // the floor block itself, lit, so the light hides in the floor design; glass, slabs and
     // shapes can't be, so they get the light block. Outdoors (a wide grass path) the nearest paving
     // within three that can be, open above, glows instead.
     const out = model.outdoor, i0 = worst % WL;
@@ -4248,11 +4276,11 @@ export function fixDarkSpots(model, lay, lightRef, maxAdd = AUTO_LIGHT_MAX) {
   const stuck = [];
   for (const { y, ok } of levels) for (let z = 0; z < L; z++) for (let x = 0; x < W; x++) {
     const f = x + W * (z + L * y);
-    if (ok(x + z * W) && vox[f] && fixed[vox[f]] && !vox[f + WL] && light[f + WL] < 8) stuck.push(f);
+    if (ok(x + z * W) && vox[f] && fixed[vox[f]] && !vox[f + WL] && light[f + WL] < SAFE_LIGHT) stuck.push(f);
   }
   for (const f of stuck) {
     if (added >= maxAdd) break;
-    if (light[f + WL] >= 8) continue;
+    if (light[f + WL] >= SAFE_LIGHT) continue;
     const x = f % W, z = ((f / W) | 0) % L, y = (f / WL) | 0, ok = okAt.get(y);
     let at = -1, g = 0;
     near: for (let r = 1; r <= 3; r++) for (let dz = -r; dz <= r; dz++) for (let dx = -r; dx <= r; dx++) {
@@ -4322,13 +4350,13 @@ export function lightStats(model, lay) {
     if (vox[i1] || !vox[i1 - W * L]) continue;
     const lv = light[i1];
     total++; sum += lv; min = Math.min(min, lv);
-    if (lv <= 7) { dark++; darkCells.push([x, z, y + 1]); }
-    if (sub) { subN++; subMin = Math.min(subMin, lv); if (lv <= 7) subDark++; continue; }
+    if (lv < SAFE_LIGHT) { dark++; darkCells.push([x, z, y + 1]); }
+    if (sub) { subN++; subMin = Math.min(subMin, lv); if (lv < SAFE_LIGHT) subDark++; continue; }
     if (!main) continue;                         // per-room figures are for the ground floor
     const s = lay.sid[x + z * W];
     if (s >= 0) {
       const e = per.get(s) || { min: 15, sum: 0, n: 0, dark: 0 };
-      e.min = Math.min(e.min, lv); e.sum += lv; e.n++; if (lv <= 7) e.dark++;
+      e.min = Math.min(e.min, lv); e.sum += lv; e.n++; if (lv < SAFE_LIGHT) e.dark++;
       per.set(s, e);
     }
   }

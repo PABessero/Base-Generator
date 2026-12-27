@@ -1,4 +1,4 @@
-// docs/js/parts.js holds the page's Blocks section as data (MOD-PLAN.md phase 5), for the page and the in-game mod:
+// docs/js/parts.js holds the page's Blocks section as data:
 // the parts shown for a plan and their groups, the themes and the stage each needs, the changes the section makes,
 // and the materials list.
 import { test } from 'node:test';
@@ -7,7 +7,7 @@ import { catalogFrom, compute, progressIndex } from '../docs/js/pipeline.js';
 import { DEFAULT, adoptSettings, presets } from '../docs/js/themes.js';
 import { STYLES } from '../docs/js/layout.js';
 import { ROLES } from '../docs/js/build.js';
-import { catalogJson } from '../tools/parity/plans.mjs';
+import { catalogJson } from './lib/plans.mjs';
 import { PART_GROUPS, THEME_STRIP, roleShown, partGroups, blocksForm, useTheme, setPart, adaptTheme, aboveTier, materials, materialRows, pickList, pickForm, finderFilters } from '../docs/js/parts.js';
 
 const cat = catalogFrom(catalogJson());

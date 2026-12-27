@@ -8,20 +8,20 @@ import { randomSettings } from '../docs/js/randomize.js';
 import { FLOOR, WALL, DOOR } from '../docs/js/layout.js';
 import { MASSING, massingApplies, heroOf, massRise } from '../docs/js/massing.js';
 import { machineList, placeGhosts, withGhosts } from '../docs/js/ghosts.js';
-import { schematicNBT } from '../docs/js/schematic.js';
+import { structureNBT } from '../docs/js/schematic.js';
 
 const seeded = n => () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const mk = (id, meta, extra = {}) => ({ id, meta, color: '888888', flags: 0, light: 0, ...extra });
 const palette = {
-  wall: mk('etfuturum:concrete', 0), base: mk('etfuturum:concrete', 7), pillar: mk('etfuturum:concrete', 7),
-  skirting: mk('etfuturum:concrete', 7), accent: mk('etfuturum:concrete', 9), frame: mk('etfuturum:concrete', 15),
-  floor: mk('etfuturum:concrete', 8), aisle: mk('chisel:laboratoryblock', 7), ceiling: mk('chisel:laboratoryblock', 5),
-  light: mk('chisel:froglight', 0, { light: 15 }), bar: mk('chisel:neonite', 6, { glow: true }),
-  glass: mk('ExtraUtilities:decorativeBlock2', 0, { flags: 1 }), window: mk('etfuturum:tinted_glass', 0, { flags: 1 }),
-  subFloor: mk('etfuturum:concrete', 8), subWall: mk('etfuturum:concrete', 7), stairs: mk('minecraft:quartz_stairs', 0),
-  rail: mk('ExtraUtilities:decorativeBlock2', 0, { flags: 1 }),
-  slope: mk('etfuturum:concrete', 7), trim: mk('chisel:neonite', 5, { glow: true }), support: mk('etfuturum:concrete', 15),
-  supportCap: mk('chisel:laboratoryblock', 11),
+  wall: mk('minecraft:white_concrete', 0), base: mk('minecraft:gray_concrete', 0), pillar: mk('minecraft:gray_concrete', 0),
+  skirting: mk('minecraft:gray_concrete', 0), accent: mk('minecraft:cyan_concrete', 0), frame: mk('minecraft:black_concrete', 0),
+  floor: mk('minecraft:light_gray_concrete', 0), aisle: mk('chisel:large_tile/white_concrete', 0), ceiling: mk('chisel:tiles_medium/white_concrete', 0),
+  light: mk('luminax:white_luminax_block', 0, { light: 15 }), bar: mk('luminax:cyan_luminax_block', 0, { glow: true }),
+  glass: mk('connectedglass:borderless_glass', 0, { flags: 1 }), window: mk('minecraft:tinted_glass', 0, { flags: 1 }),
+  subFloor: mk('minecraft:light_gray_concrete', 0), subWall: mk('minecraft:gray_concrete', 0), stairs: mk('minecraft:quartz_stairs', 0),
+  rail: mk('connectedglass:borderless_glass', 0, { flags: 1 }),
+  slope: mk('minecraft:gray_concrete', 0), trim: mk('luminax:green_luminax_block', 0, { glow: true }), support: mk('minecraft:black_concrete', 0),
+  supportCap: mk('chisel:panel/light_gray_concrete', 0),
 };
 const built = t => t === FLOOR || t === WALL || t === DOOR;
 
@@ -90,9 +90,9 @@ test('massing builds (random bases): the floors are joined by stairs, and lower 
 test('machine outlines: each fits its pad and headroom, is no later than My progress, stands in the air, and is never exported', () => {
   const tiers = JSON.parse(readFileSync(new URL('../docs/blocks.json', import.meta.url))).tiers;
   const machines = machineList(JSON.parse(readFileSync(new URL('../docs/multiblocks.json', import.meta.url))));
-  assert.ok(machines.length > 300, `the multiblock list loaded (${machines.length})`);
+  assert.ok(machines.length >= 20, `the multiblock list loaded (${machines.length})`);
   let total = 0, withPads = 0;
-  for (const [s, stage] of [[1, 'LV'], [2, 'EV'], [3, 'LuV'], [4, null], [5, 'HV']]) {
+  for (const [s, stage] of [[1, 'T1 Surface'], [2, 'T5 Modded Metals'], [3, 'T8 Monolium'], [4, null], [5, 'T2 Depths']]) {
     const R = { ...randomSettings(seeded(700 + s), ['x'], { style: ['cross', 'grid', 'spine', 'ring', 'pavilion'][s - 1] }), floorStyle: 'pads', padSize: 'auto', progress: stage };
     const { lays } = floorLays(R);
     const m = build(lays, R, palette, lays.map(() => []));
@@ -112,7 +112,7 @@ test('machine outlines: each fits its pad and headroom, is no later than My prog
     assert.deepEqual(m.vox, before, 'the build itself is unchanged');
     if (g.length) {
       assert.ok(shown.vox.some((v, i) => v !== m.vox[i]), 'the shown copy has the outlines');
-      const a = schematicNBT(m), b = schematicNBT({ ...m });
+      const a = structureNBT(m), b = structureNBT({ ...m });
       assert.deepEqual(a, b, 'the export is the same as without outlines');
     }
   }

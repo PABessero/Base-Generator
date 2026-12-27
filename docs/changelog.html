@@ -1,0 +1,373 @@
+<!doctype html>
+<!-- made from the .md files by tools/docs.mjs: change those, then npm run docs -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Changelog</title><style>:root{color-scheme:light dark}body{margin:0;background:light-dark(#f4f4f2,#1d2027);color:light-dark(#1b1b1b,#dde1e8);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main,nav{max-width:860px;margin:0 auto;padding:0 20px}main{padding-bottom:60px}nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:16px}a{color:light-dark(#0b6b78,#7fd6e2)}nav a[aria-current]{color:inherit;font-weight:600;text-decoration:none}
+h1,h2,h3{line-height:1.2;scroll-margin-top:12px}h2{margin-top:2em}table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid light-dark(#bbb,#3d4350);padding:5px 10px;text-align:left;vertical-align:top}
+code{background:light-dark(#e4e4e0,#2a2e38);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}img{max-width:100%;height:auto}hr{border:0;border-top:1px solid light-dark(#bbb,#3d4350);margin:2em 0}li{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="index.html">Planner</a><a href="guide.html">Guide</a><a href="colours.html">Colours</a><a href="changelog.html" aria-current="page">What's new</a><a href="credits.html">Credits</a></nav>
+<main>
+<h1 id="changelog">Changelog</h1>
+<p>All changes to the OneBlock base planner, newest first. It began as a copy of the GTNH base planner at version 1.36.1.</p>
+<h2 id="version-numbers">Version numbers</h2>
+<p>The planner uses <a href="https://semver.org/">semantic versioning</a>: MAJOR.MINOR.PATCH. The planner&#39;s &quot;public interface&quot; is its share links, project files and settings.</p>
+<ul>
+<li><strong>PATCH</strong> (1.0.1): fixes. A fix may change how an existing plan builds, where it was wrong before.</li>
+<li><strong>MINOR</strong> (1.1.0): new options, designs, layout styles or tools that leave existing plans as they were: new settings start switched off for old share links and project files.</li>
+<li><strong>MAJOR</strong> (2.0.0): a change that breaks existing plans on purpose, such as old share links or project files no longer loading, or building a clearly different base by default.</li>
+</ul>
+<p>The version shows at the foot of the planner page.</p>
+<h2 id="100--2026-12-27">1.0.0 — 2026-12-27</h2>
+<p>The first version for <strong>Project OneBlock</strong> 0.1.7 (Minecraft 1.21.1), from the GTNH base planner 1.36.1.</p>
+<ul>
+<li><strong>Blocks:</strong> about 21,700 blocks and their textures from the pack, in place of GTNH&#39;s. All 23 themes use blocks from the pack.</li>
+<li><strong>Tiers:</strong> My progress is the OneBlock tier you&#39;ve unlocked, T0 to T15, worked out from the pack&#39;s recipes and each tier&#39;s drops.</li>
+<li><strong>Slopes and glowing blocks</strong> are FramedBlocks pieces, in place of ArchitectureCraft&#39;s. Every sloped shape can glow.</li>
+<li><strong>Export:</strong> an <code>.nbt</code> file for Create&#39;s Schematic Table and Schematicannon, a <code>.schem</code> file for WorldEdit, and 1.21.1 setblock commands. The page warns when a file is over the 256 KB a server takes.</li>
+<li><strong>Light:</strong> mobs spawn only in full darkness since Minecraft 1.18, so far fewer lights are needed. Slopes and stairs stop light where they do in the game.</li>
+<li><strong>World height:</strong> Y -64 to 319.</li>
+<li><strong>Floating bases:</strong> the themes use no gravel or sand, and a note names blocks you choose that would fall into the void.</li>
+<li><strong>Machine pads</strong> fit Immersive Engineering and Mekanism multiblocks.</li>
+<li>Links to the in-game GTNH mod are gone, since it doesn&#39;t run in this pack.</li>
+<li>Share links and project files of the GTNH planner don&#39;t fit this one: their blocks are other blocks.</li>
+</ul>
+<hr>
+<h1 id="before-the-fork-the-gtnh-base-planner">Before the fork: the GTNH base planner</h1>
+<p>Kept from the original, for its features. What it says of blocks, tiers and <code>.schematic</code> files is about GTNH.</p>
+<h3 id="gtnh-1361--2026-12-21">GTNH 1.36.1 — 2026-12-21</h3>
+<ul>
+<li>Free view: no more shimmer and moiré when zoomed out. Far blocks show the average of their texture, and a block&#39;s edge no longer picks up the colours of another block&#39;s texture. Up close it looks as before.</li>
+</ul>
+<h3 id="gtnh-1360--2026-12-21">GTNH 1.36.0 — 2026-12-21</h3>
+<ul>
+<li>Pyramid faces: <strong>bands</strong> of the Accent block every 3, 5 or 8 courses, <strong>corner ridges</strong> in the frame block, and a <strong>capstone</strong> glowing or in gold, glass or the accent block, 3, 5 or 7 across.</li>
+<li><strong>Light slot</strong>: a glazed slot over a pyramid&#39;s front doorway, open through to the core, with a lamp in the core&#39;s far wall.</li>
+<li><strong>Sarcophagus</strong> in a tomb&#39;s burial chamber or a pyramid&#39;s core, and a <strong>serdab</strong>: a closed cell with a statue looking out through a slit.</li>
+<li>Necropolis: the main pyramid <strong>at the back of the plot</strong>, <strong>obelisks in threes</strong> along the avenue, and <strong>Mostly decoration</strong>, where only the main pyramid has rooms and the other buildings are solid landmarks.</li>
+<li>Randomize picks all of these. They start switched off.</li>
+</ul>
+<h3 id="gtnh-1350--2026-12-21">GTNH 1.35.0 — 2026-12-21</h3>
+<ul>
+<li><strong>Tomb world</strong> pyramid plan: steep dark faces with glowing channels up the corner ridges and round each floor, a blade on every corner, a deep portal at the front and a glowing crystal on top.</li>
+<li><strong>Decay</strong>, a new pyramid option: patches of worn blocks on the faces and outside walls, and a slope missing here and there on the steep plans, picked from the seed. The new <strong>Worn blocks</strong> part sets the block.</li>
+<li><strong>Tomb world</strong> (black metal and obsidian with green light) and <strong>Jungle temple</strong> (limestone, mazestone, mossy stone brick, jungle wood and gold) themes.</li>
+<li>The Blocks list shows the Tower roofs part on pyramids and necropolises, whose faces and capstone use it, and its gradient.</li>
+<li>Randomize picks the new plan, Decay and the themes; a tomb world mostly wears its own theme, with crypt levels under it.</li>
+</ul>
+<h3 id="gtnh-1340--2026-12-21">GTNH 1.34.0 — 2026-12-21</h3>
+<ul>
+<li><strong>Ziggurat</strong> pyramid plan: buttressed terraces, a triple stair to a gate on the first terrace, and a shrine on top.</li>
+<li><strong>Nubian</strong> pyramid plan: faces twice as steep, so more floors fit on a small plot, and a chapel behind a pylon at the front.</li>
+<li><strong>A triple stair</strong>, a new choice for Outside stairs on any pyramid with terraces: one flight straight out from the front and one along the wall from either side, meeting under a gate.</li>
+<li><strong>Top</strong>, a new pyramid setting: a capstone, a landing platform with a ladder up to it, a temple room, or a temple room with a roof comb, on any pyramid plan. Old plans keep the top they had.</li>
+<li>A ceiling gradient that runs out from the middle of each room, or floor by floor, now follows the room under the ceiling; with floors above, it followed the floor above.</li>
+<li>Randomize picks the new plans, stairs and tops. It no longer asks for a Grand Gallery in a necropolis, where its flights seldom fit.</li>
+</ul>
+<h3 id="gtnh-1330--2026-12-21">GTNH 1.33.0 — 2026-12-21</h3>
+<ul>
+<li><strong>Randomize picks pyramids, tombs and necropolises</strong>, each about as often as any other style, with their plans and options, and often in the Desert tomb theme. Mirrored bases get no tombs, which can&#39;t be mirrored.</li>
+<li>Randomize now and then adds the pyramid features to any layout: corbelled ceilings, wall niches, obelisks, talud-tablero, roof combs, ridge lines, the panelled wall, the causeway and crypt levels.</li>
+<li>Tombs with stair halls have stairs on every level; some had a ladder.</li>
+<li>Satellite pyramids are built smaller, down to 9 across, where the full size doesn&#39;t fit. A necropolis whose pyramid has outside stairs often had none.</li>
+<li>A mirrored necropolis matches left and right with round rooms, any doorway width and a mortuary temple of several rooms.</li>
+<li>On a pyramid with stairs up each side and a talus, the talus no longer stops open at the passages under the stairs.</li>
+<li>Machine pads keep their walkway clear of the inner corner in L-shaped rooms, where a pad could touch or run into the wall.</li>
+<li>The Rooms list no longer offers room sizes on pyramids, tombs and necropolises, where they never did anything.</li>
+</ul>
+<h3 id="gtnh-1320--2026-12-21">GTNH 1.32.0 — 2026-12-21</h3>
+<ul>
+<li><strong>Crypt levels below ground</strong> (Floors), up to 4, for every layout style but the Tomb: under the building, or under its basement, long galleries with rows of small crypts either side, for single machines or storage, with a flight of stairs down to each level. Off by default.</li>
+<li>The earth fill works with crypt levels too.</li>
+<li>Pillars standing on the ground beside a building with a basement no longer count as slopes that stop short, and in districts a dark stair step is now lit from the floor beside it.</li>
+<li>A castle with a moat and a basement no longer has its basement stairs buried in earth.</li>
+</ul>
+<h3 id="gtnh-1310--2026-12-21">GTNH 1.31.0 — 2026-12-21</h3>
+<ul>
+<li><strong>Causeway between two buildings</strong> (Details) for the district layout styles other than castles and the Necropolis: a paved way raised a block, with a wall and lamps along each side, from one building&#39;s outside doorway to another&#39;s. Where it crosses a street the walls stop and steps go up on both sides. Off by default.</li>
+</ul>
+<h3 id="gtnh-1300--2026-12-21">GTNH 1.30.0 — 2026-12-21</h3>
+<ul>
+<li><strong>Panelled wall with false doors</strong> (Details, Roof and defences, with the perimeter wall) for every layout style with one: a buttress every 4 blocks, every other one lit, and a false door every 16 blocks along each side. Off by default.</li>
+<li>A perimeter wall with its gate on the east side no longer has a second set of gate posts on the west wall.</li>
+<li>Bases build about 30% faster, block for block the same as before.</li>
+<li>The 3D view draws faster, most of all on large bases, and rooms no longer show faintly through the seams between roof blocks.</li>
+<li>The cut and layer sliders redraw at most once a frame, so they keep up better on large bases.</li>
+</ul>
+<h3 id="gtnh-1290--2026-12-20">GTNH 1.29.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Glowing ridge lines</strong> (Lighting) for every layout style: each outside corner of a building glows from the ground to the roof, and the top of every outside wall glows along the roof edge, glowbrushed in their own blocks. Off by default.</li>
+</ul>
+<h3 id="gtnh-1280--2026-12-20">GTNH 1.28.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Roof comb on the core room</strong> (Details, Roof and defences) for every layout style: a pierced three-tier crest with glowing top courses on the flat roof of each building&#39;s core room (or its largest rooms), along the room&#39;s longer side. Off by default; a temple keeps its own Roof comb.</li>
+</ul>
+<h3 id="gtnh-1270--2026-12-20">GTNH 1.27.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Talud-tablero plinth</strong> (Details, Roof and defences) for every layout style, in place of the talus: along the outside of the ground floor&#39;s outer walls, a sloped course under a framed panel, 4 high, ending in posts at doorways and corners. Off by default.</li>
+<li>A pair of obelisks before a door stands further out where an upper floor overhangs the doorway.</li>
+</ul>
+<h3 id="gtnh-1260--2026-12-20">GTNH 1.26.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Obelisks</strong> (Details, Roof and defences) for every layout style: one alone in the middle of each plaza, lawn, yard and open courtyard, three together in a row (the middle one taller), or a pair before each outside door (the plot grows to fit them). A mirrored plan&#39;s obelisks mirror with it. Off by default.</li>
+</ul>
+<h3 id="gtnh-1250--2026-12-20">GTNH 1.25.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Lit niches in corridor walls</strong> (Lighting) for every layout style: a lamp set into the corridor walls under a frame block, every 4 blocks along a straight wall, never beside a doorway or in a window, light bar or band. Off by default.</li>
+</ul>
+<h3 id="gtnh-1240--2026-12-20">GTNH 1.24.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Corbelled corridor ceilings</strong> (Details, Floors and walls) for every layout style: along the walls of each corridor 4 or more high, the top steps in twice on upside-down stairs. Off by default.</li>
+</ul>
+<h3 id="gtnh-1230--2026-12-20">GTNH 1.23.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Necropolis</strong> layout style: a pyramid (with the Pyramid settings) with a mortuary temple before it, a causeway (walled, or a plain path) to a valley temple at the plot&#39;s south edge, <strong>satellite pyramids</strong> (0 to 3) under pyramid roofs, a <strong>sacred lake</strong>, <strong>mastaba rows</strong> of one-room huts, an <strong>avenue</strong> of statues or obelisks, and an <strong>enclosure wall</strong> (single or double, panelled, with false doors), the valley temple its gate. Parts that don&#39;t fit are left out with a note. Not in Randomize yet.</li>
+</ul>
+<h3 id="gtnh-1220--2026-12-20">GTNH 1.22.0 — 2026-12-20</h3>
+<ul>
+<li><strong>A stair up each side</strong> for step pyramids and temples (Outside stairs), as on El Castillo, each ground floor doorway behind one kept open by a passage under the foot of the stair. With <strong>Mirror both axes</strong> on, a step pyramid with an outside stair or a temple gets a stair up each side, so the stairs are mirrored too; mirrored front to back, up the front and the back. Inside stairs are unchanged.</li>
+</ul>
+<h3 id="gtnh-1210--2026-12-20">GTNH 1.21.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Temple</strong> pyramid plan: a step pyramid with talud-tablero along the foot of each floor&#39;s walls (a sloped course under a framed panel), a stair up the front with a glowing serpent head at the foot of each balustrade, and the top floor one temple room. New <strong>Roof comb</strong> setting for a temple: a pierced, three-tier crest on the temple room&#39;s roof (which then stays flat, even with Pyramid roofs on). Off by default; Random still picks only a true or a step pyramid.</li>
+<li>A perimeter wall round a pyramid with a stair up the front or an entrance passage stands 6 out from its foot (the plot grows), so you can walk round it and up the stair.</li>
+</ul>
+<h3 id="gtnh-1200--2026-12-20">GTNH 1.20.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Tomb</strong> layout style: a building on the surface (a mastaba, a pylon gateway, a rock-cut front in a mound, or a pyramid) over 1 to 4 levels dug into the ground, with earth all round. Each level has a stair hall, a passage with side chambers (or rows of crypts with <strong>Crypt halls</strong>) and a pillared hall; the deepest ends in an antechamber and the burial chamber. <strong>Going down</strong> by <strong>descending corridors</strong> (each level further along the plot, with a way back up from the burial chamber) or <strong>stair halls</strong> (levels stacked under the building). <strong>Plan shape</strong>: straight, bent, or a cross-shaped burial chamber. <strong>Well shafts</strong> across the passages. Not in Randomize yet.</li>
+</ul>
+<h3 id="gtnh-1190--2026-12-20">GTNH 1.19.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Pyramid extras</strong> (all off until set): <strong>A stair up the front</strong> of a step pyramid; an <strong>Entrance passage</strong>; the <strong>Grand Gallery</strong>, a great stair through a true pyramid&#39;s floors; <strong>Tomb details</strong> (corbelled corridors, lit niches, false doors); a <strong>Hidden chamber</strong> under the core; <strong>Shafts</strong> and <strong>Relieving chambers</strong> in a true pyramid.</li>
+<li><strong>Randomize</strong> no longer puts bartizans on bases that aren&#39;t castles, where they mostly looked out of place. Castles still get them, and you can still tick Bartizans by hand on any building.</li>
+</ul>
+<h3 id="gtnh-1180--2026-12-20">GTNH 1.18.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Pyramid</strong> layout style: each floor stands in from the one below. A <strong>true pyramid</strong> has smooth 45° faces (stepped with &quot;Pyramid faces: stepped&quot;, or with ArchitectureCraft shapes off) rising from the ground floor&#39;s walls to a glowing capstone, with a lit, walkable space under the faces round each floor. A <strong>step pyramid</strong> has open terraces round each floor; <strong>Terrace depth</strong> sets how far each floor steps in. Pick the plan, or leave it on Random to pick it from the seed.</li>
+<li><strong>Pyramid chambers</strong>: a core in the middle, a corridor round it, passages out to the middle of each side and chambers (or halls and galleries) in the four quarters. <strong>Floor plan</strong> gives every floor these chambers or another room style (Spine, Campus grid, Cross). Each floor above the ground has doorways out onto the space under the faces or the terrace below.</li>
+<li><strong>Desert tomb</strong> theme: sandstone walls with scribbled bands, gold trim and a gold capstone.</li>
+<li>Randomize does not pick the Pyramid style or the Desert tomb theme yet.</li>
+</ul>
+<h3 id="gtnh-1170--2026-12-20">GTNH 1.17.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Room sizes</strong> (Rooms list): give a room its own width × length inside, or pick <strong>Fit a machine</strong> for a multiblock; walls move until the room is that size, and where they can&#39;t give enough the plot grows to fit (up to 400 blocks, though the Width and Length boxes stop at 256 and Randomize keeps to 300), on mirrored plans too. A room&#39;s mirror images share its size. On an upper floor, the ground floor grows under a sized room that needs it. In a district, each building can be given a size too, and the district grows to fit.</li>
+<li><strong>All rooms</strong> (top of the Rooms list): one size for every room at once. Smaller rooms grow to it as far as the plot allows, larger rooms keep their size, and the notes say which rooms couldn&#39;t reach it. Its padlock keeps it through Randomize.</li>
+<li><strong>Room sizes:</strong> when the plot is already at its 400-block limit, a sized room may take the place of a room next to it; the Rooms list and the notes say which room was removed.</li>
+<li><strong>Room sizes:</strong> a sized room grows evenly on both sides where it can, so it stays in line with its doorways and passages and they keep their full width.</li>
+<li><strong>Room sizes:</strong> a sized room that comes out smaller than set is now listed in the notes under the figures, with what it got and why.</li>
+<li>Fix: an outside entrance on a round room no longer lands on a one-block step of its curved wall, where it came out 1 or 2 blocks wide and off to one side; it goes on a straight stretch of wall wide enough for it.</li>
+<li><strong>Odd room sizes</strong>: a wall moved to make a room odd no longer takes away a room&#39;s doorway or cuts a corridor in two, which could leave a room unreachable.</li>
+</ul>
+<h3 id="gtnh-1160--2026-12-20">GTNH 1.16.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Pyramid roofs</strong> (Details, under Roof and defences; None until set): a square pyramid roof on every tower that isn&#39;t round (a castle&#39;s square and eight-sided towers, stair towers) and on a core room that isn&#39;t round, wherever nothing stands above it. <strong>Smooth</strong> is ArchitectureCraft slopes with hip corners; <strong>Stepped</strong> is steps of full blocks. It uses the Tower roofs block. Round towers, and rooms with a floor above them, are as before.</li>
+<li>Randomize gives pyramid roofs to about one castle in four and one other base in ten (picked from the base&#39;s seed, so its other picks are as before). Lock the setting to keep your choice.</li>
+</ul>
+<h3 id="gtnh-1150--2026-12-20">GTNH 1.15.0 — 2026-12-20</h3>
+<ul>
+<li><strong>Use the planner in game.</strong> The planner now links to the GTNH Base Planner mod, which runs this whole planner inside GT New Horizons, places the base in your world and hands it to Schematica or WorldEdit: in About, at the foot of the page and in the Export dialog. On your first visit a window tells you about it; once you close it, it doesn&#39;t come back.</li>
+</ul>
+<h3 id="gtnh-1141--2026-12-17">GTNH 1.14.1 — 2026-12-17</h3>
+<ul>
+<li>Randomize turns on Odd room sizes for about one base in five (picked from the base&#39;s seed, so its other picks are as before). Lock the setting to keep it on or off.</li>
+<li>Fix: on a mirrored plan, a wall shared by two rooms now belongs to the same room as its mirror image (the larger room), so gradients and per-room wall colours mirror too. Plans that aren&#39;t mirrored are unchanged.</li>
+</ul>
+<h3 id="gtnh-1140--2026-12-17">GTNH 1.14.0 — 2026-12-17</h3>
+<ul>
+<li><strong>Odd room sizes</strong> (Plan, under Shape; off until ticked): every room&#39;s floor comes out an odd number of blocks across, both ways, so it has a middle row and column. No other setting changes: an even footprint is made odd (a block bigger), and walls move a block where a room needs it, with corridors keeping their width. Where a wall can&#39;t move, the room gives up a block and the wall stays put, a block thicker. Works with every layout style, upper floors and mirrored plans.</li>
+</ul>
+<h3 id="gtnh-1131--2026-12-17">GTNH 1.13.1 — 2026-12-17</h3>
+<ul>
+<li>Fix: the Randomize message shows in the top left corner of the 3D view, inside it, so it no longer covers the buttons above the view.</li>
+</ul>
+<h3 id="gtnh-1130--2026-12-17">GTNH 1.13.0 — 2026-12-17</h3>
+<ul>
+<li><strong>The 3D view fits and centres the build.</strong> Until you zoom, each new plan (from Randomize or a size change) fills the view and sits in its middle, instead of snapping to a whole zoom step that could leave much of the view empty. Once you use − or +, your zoom stays through new plans; the new ⤢ button goes back to fitting.</li>
+<li><strong>Blocks panel rebuilt around a picture of the build.</strong> A cutaway of your base, drawn in its own blocks, sits above the parts: click a wall, floor, pillar or light in it (or its numbered pin) to choose that part, then <strong>Change block…</strong>, or double-click to go straight to the picker. Parts are sorted into groups (Walls, Floors and ceilings, Lights and glass, Stairs and basement, Slopes and supports, Outdoors, Castle) that fold away and still show their colours. Gradients are added from the part they belong to. The theme shows as one card with its colours; <strong>Change theme…</strong> opens a window of every theme with a strip of its blocks. <strong>Hide picture</strong> folds the cutaway away.</li>
+<li><strong>New layout and GregTech factory look.</strong> The long sidebar is replaced by an icon rail (Plan, Floors, Blocks, Details, Lighting, Rooms, Materials, About) that opens one section at a time, with groups you can fold. A finder at the top of the panel jumps to any setting. Castle options and per-floor plans open in movable windows, and placement and downloads moved into an Export dialog. Randomize options sit in a menu beside the Randomize button. On phones the rail is a bar along the bottom and each section opens as a sheet. The look is dark slate with steel frames, hazard stripes and a pixel font for headings (light mode is a grey machine GUI). Every setting from the old sidebar is still there; plans, share links and project files are unchanged.</li>
+<li><strong>Fixes and phone polish for the new layout.</strong> Room names in the Rooms list have room again (the name box was squeezed to a few letters, in the old layout too). The corridor and rooms labels keep their padlock when they switch to road width and buildings. The Plan summary says buildings for district styles. On phones every rail button fits, and padlocks, group headers, checkboxes and the menu button are bigger to tap. Long dropdown text ends in an ellipsis, and block rows in the Blocks panel are more compact. Windows move down out of the way of the Randomize message instead of hiding it.</li>
+</ul>
+<h3 id="gtnh-1121--2026-12-17">GTNH 1.12.1 — 2026-12-17</h3>
+<ul>
+<li>Grass blocks (and mycelium, podzol, farmland and dirt paths) show their top texture on top in the layer, 3D and free views, not the side texture with its strip of dirt. Their sides are unchanged.</li>
+</ul>
+<h3 id="gtnh-1120--2026-12-17">GTNH 1.12.0 — 2026-12-17</h3>
+<ul>
+<li><strong>Water</strong> (Details, off until ticked): still water, 2 deep and flush with the ground, in a coping of the base block: a pool in each plaza and in a walled yard, with a fountain (a column with a lamp on top) in a large one; on a large lawn a canal with a footbridge across the middle, on a smaller one a pond; and a pool filling each open courtyard of the ground floor. Every water block is held in on each side and below, and none comes within 2 of the plot&#39;s edge, so nothing spills when the schematic is pasted. With water the schematic goes 2 blocks below the ground.</li>
+<li><strong>Fill the moat with water</strong> (Castle, with a moat): 2 deep, below the kerb, held in by the banks. The note to fill the moat yourself shows only when it is left dry.</li>
+<li>Randomize gives water to about a quarter of the bases with open ground or a courtyard, and fills about two moats in three.</li>
+<li>The castle plan&#39;s shared features are all done (CASTLE-PLAN.md).</li>
+</ul>
+<h3 id="gtnh-1110--2026-12-17">GTNH 1.11.0 — 2026-12-17</h3>
+<ul>
+<li><strong>Grand entrance</strong> (Details, off until ticked; not on districts): a pylon 3 × 3 either side of each outside doorway, 3 blocks above the wall, with a lamp on its front and a finial on top, and a lintel across the front between them. Where an upper floor overhangs the doorway, it is left out there. On a castle only the main doors get them: the keep&#39;s or great hall&#39;s, the outermost gate and a concentric castle&#39;s inner gate, never in the moat.</li>
+<li><strong>Perimeter wall</strong> (Details, off until ticked; not on castles): a wall 4 high along the plot&#39;s edge, with taller posts at the corners and every 8 blocks (each with a lamp), and one gate with taller gate posts and a lintel over it when it is 9 or less wide. On a single building the plot grows to make room, the open ground inside becomes a paved yard, and a walk runs from the gate to the entrance. On a district the gate is where a road (or else a path) meets the plot&#39;s edge, and street lamps in the gate are taken away.</li>
+<li><strong>Bent approach</strong> (with the perimeter wall, on single buildings): the gate is moved along the wall away from the entrance, so the walk turns before it reaches the door.</li>
+<li>Randomize gives about one building or castle in six a grand entrance, one base in ten a perimeter wall, and half of those walls a bent approach.</li>
+</ul>
+<h3 id="gtnh-1101--2026-12-17">GTNH 1.10.1 — 2026-12-17</h3>
+<ul>
+<li>Fix: auto-lighting now lights roofs and terraces too (the open tops of the building, the roofs of lower parts, tower tops and wall-walks), where mobs could spawn before. Like the floors, a roof gets glowbrushed blocks on a diagonal grid 12 apart first, then its darkest spots are filled in; on a mirrored plan each roof light is mirrored. Glass, slopes and the tops of parapets, merlons and bartizans are left alone. Existing plans with auto-lighting on get these roof lights.</li>
+<li>Fix: light is now worked out for the air just above the top of the building, so the highest roof is checked and lit, and light can pass over a parapet.</li>
+<li>The ratchet&#39;s dark-roof figure now counts the highest roofs too (they were left out before, about two thirds of all roof). Over its 90 bases, dark roof spots go from 54,370 to 317 (the tops of parapets and merlons); auto-lighting adds about 2,700 more lights for them.</li>
+</ul>
+<h3 id="gtnh-1100--2026-12-17">GTNH 1.10.0 — 2026-12-17</h3>
+<ul>
+<li><strong>Eight-sided rooms</strong> (two new choices under Room shape: Eight-sided, and a mix of eight-sided and rectangular): each room 7 or more across has its corners cut off at 45°. Older plans keep their room shape.</li>
+<li><strong>Lamps in roof parapets</strong> (a new switch under Lighting, off by default): a lamp in the parapet, or in the merlons with battlements, every light spacing, so roofs and terraces are lit from their edge.</li>
+<li>Randomize gives about one base in eight eight-sided rooms and one in three lamps in its parapets.</li>
+<li>Fix: where the top of an outside wall steps down beside a lower one, its 45° cut no longer ends open to the air; that piece is a plain block. This removes 5 of the 16 slope seams on the ratchet&#39;s random bases, and changes those plans where it was wrong.</li>
+<li>Fix: machine pads in an eight-sided room (a castle&#39;s eight-sided towers too) keep clear of its cut corners, with the walkway round them.</li>
+<li>The ratchet has a new figure: dark spots on roofs and terraces, where mobs can spawn (auto-lighting doesn&#39;t light roofs).</li>
+</ul>
+<h3 id="gtnh-190--2026-12-17">GTNH 1.9.0 — 2026-12-17</h3>
+<ul>
+<li><strong>Machicolations, bartizans and talus on every building</strong> (each off by default, so older plans build as before). The three castle details moved from the Castle group to Details, and now work on any style. Machicolations make the parapet jut out on corbels all round the roof. Bartizans put a turret on each square outside corner of the roof. The talus puts a sloped foot along the outer walls. A building that comes right up to the plot&#39;s edge gets 1 or 2 blocks of open ground added round it to make room. Castles build as before.</li>
+<li>Randomize gives about one building in eight machicolations, one in eight bartizans and one in six a talus.</li>
+<li>Fix: with shapes off and a gradient over the whole outside, a talus&#39;s stair blocks stay stairs instead of turning into full blocks.</li>
+</ul>
+<h3 id="gtnh-180--2026-12-17">GTNH 1.8.0 — 2026-12-17</h3>
+<ul>
+<li><strong>Stair towers</strong> (a new setting, off by default, so older plans build as before): on cross, ring, spine and campus grid buildings of 2 floors or more, the stairs move out into one, two or four towers that stand out from the outer walls, each with a spiral stair and a doorway into the building on every floor. The rooms keep their floor for machines. With stair towers, floors don&#39;t overhang.</li>
+<li>Randomize gives about one in four of those buildings stair towers.</li>
+</ul>
+<h3 id="gtnh-171--2026-12-17">GTNH 1.7.1 — 2026-12-17</h3>
+<ul>
+<li>Fix: auto-lighting no longer stops after 400 lights, so the largest bases (big castles, rings, warehouses, towns and villages, about one random base in 16) no longer end with dark spots. The most any random base needs is about 750.</li>
+<li>Auto-lighting lights open outdoor ground on a diagonal grid 12 apart first, then fills what is left: about 14% fewer lights on the ratchet&#39;s bases. The hidden outdoor lights of an existing plan with outdoor ground move to the grid.</li>
+</ul>
+<h3 id="gtnh-170--2026-12-16">GTNH 1.7.0 — 2026-12-16</h3>
+<ul>
+<li>Two new castle plans (pick them under Castle plan; &quot;Picked from the seed&quot; still picks a keep or a quadrangle, so older plans build as before):<ul>
+<li><strong>Concentric</strong>: two rings of walls. The lower outer ring runs round an outer ward of lawn; the inner ring has its own gatehouse in line with the outer one, and a keep or ranges of rooms inside. Needs a plot about 96 × 96 or more.</li>
+<li><strong>Two wards</strong>: a cross wall with waist towers and a Middle Gate splits the bailey across the plot&#39;s long side. The gate leads into a working ward with a great hall; the keep stands in the far ward. Needs a plot 84 or more long.</li>
+<li>On a plot too small for the plan, the castle is a keep and bailey, and the planner says why.</li>
+</ul>
+</li>
+<li>Randomize now and then picks Concentric for a big castle and Two wards for a long one.</li>
+<li>Fix: a castle no longer shows the note that the atrium needs floor 2 to have its own plan (a castle has no atrium).</li>
+</ul>
+<h3 id="gtnh-160--2026-12-16">GTNH 1.6.0 — 2026-12-16</h3>
+<ul>
+<li>Castle towers and details, each off (or Auto) until set, so older plans build as before:<ul>
+<li><strong>Eight-sided</strong> castle towers.</li>
+<li><strong>Tower roofs</strong>: pointed roofs on every tower, square and eight-sided ones too, or battlements on every tower.</li>
+<li><strong>Flanking towers</strong> set into long walls.</li>
+<li><strong>Machicolations</strong>: overhanging battlements on corbels on the towers and gatehouse.</li>
+<li><strong>Bartizans</strong>: small corner turrets on square towers.</li>
+<li><strong>Talus</strong>: a sloped foot along the outer walls.</li>
+</ul>
+</li>
+<li><strong>Arrow slits</strong> and <strong>Cross slits</strong> for Exterior windows, in any style.</li>
+<li>Randomize gives some castles these details.</li>
+</ul>
+<h3 id="gtnh-150--2026-12-16">GTNH 1.5.0 — 2026-12-16</h3>
+<ul>
+<li>Castle gate and moat options, each off until ticked so older plans build as before:<ul>
+<li><strong>Gatehouse</strong>: a stepped arch over the gate, a half-raised portcullis in the outer doorway, and murder holes in the gate passage&#39;s ceiling.</li>
+<li><strong>Barbican</strong>: a walled passage in front of the gate.</li>
+<li><strong>Dry moat</strong> round the castle, with a lit bed and stone banks. Fill it with water yourself once the castle is built.</li>
+<li><strong>Drawbridge</strong> over the moat, with chains to the gate. Without it, an earth causeway crosses the moat.</li>
+</ul>
+</li>
+<li>New block parts for the portcullis and the drawbridge&#39;s deck, beams and chains.</li>
+<li>Randomize gives some castles these parts.</li>
+</ul>
+<h3 id="gtnh-140--2026-12-16">GTNH 1.4.0 — 2026-12-16</h3>
+<ul>
+<li>New layout style <strong>Castle</strong>: a curtain wall round a bailey, with corner towers, a gate between two gate towers and, in the Keep and bailey plan, a keep in the yard; the Quadrangle plan puts the ranges round an open courtyard. Wide walls hold rooms, narrow ones a wall passage; the towers open onto the wall-walk. Towers can be round, square or mixed.</li>
+<li>New <strong>Battlements</strong> setting under Heights: crenellations on roof edges, lit by lamps in the merlons. Castles have them by default; other styles only when chosen, so old plans don&#39;t change.</li>
+<li>New <strong>Castle</strong> theme: Twilight Forest castle brick.</li>
+<li>Randomize builds a castle about one time in 13, and adds battlements to other styles now and then.</li>
+</ul>
+<h3 id="gtnh-131--2026-12-16">GTNH 1.3.1 — 2026-12-16</h3>
+<ul>
+<li>Wall light bars stop under the top band, so the neon trim (or the top accent band) runs unbroken along the wall. The lower accent band still runs behind the bars.</li>
+<li>Service floors have no light bars: from outside they are a plain band of wall between the floors.</li>
+</ul>
+<h3 id="gtnh-130--2026-12-16">GTNH 1.3.0 — 2026-12-16</h3>
+<ul>
+<li>Randomize gives buildings of 3 floors or more one of the massing styles about half the time. Other random picks are unchanged.</li>
+</ul>
+<h3 id="gtnh-120--2026-12-16">GTNH 1.2.0 — 2026-12-16</h3>
+<ul>
+<li><strong>Massing</strong> for buildings of 2 floors or more: <strong>Stepped terraces</strong>, <strong>Hero tower</strong> or <strong>Skyline</strong>. The core rises all the floors and the rest less, so a base reads as several volumes with roof terraces. Off by default; old share links build as before.</li>
+<li><strong>Machines</strong> in the 3D and Free views: outlines of real GregTech multiblocks on machine pads, sized to fit and no later than My progress. Shown only, never exported.</li>
+<li>Fix: a round room with a spire roof now has a roof over the straight passage into it, too (it was open to the sky).</li>
+<li>Fix: when two floors could not be joined at all, the planner now tries other variations of the upper floor, as it already did for floors joined only by a ladder.</li>
+</ul>
+<h3 id="gtnh-110--2026-12-16">GTNH 1.1.0 — 2026-12-16</h3>
+<ul>
+<li><strong>Machine pads</strong> floor design: square pads sized for GregTech multiblocks, framed by a border for hatches and pipes, with walkways between. <strong>Machine pad size</strong>: 3 to 15, or Auto from your My progress stage.</li>
+<li>Multiblock sizes for the whole pack measured from the game (<code>data/gtnh-2.9.2-multiblocks.json</code>).</li>
+</ul>
+<h3 id="gtnh-100--2026-12-16">GTNH 1.0.0 — 2026-12-16</h3>
+<p>The first numbered release: everything in the planner up to today. The dated entries further down came before version numbers.</p>
+<h2 id="2026-12-16">2026-12-16</h2>
+<ul>
+<li>Sloped shapes follow wall and tower-wall gradients: roof edges, chamfers and angled corners take the gradient step for their own height, so outsides have no strips of the old colour.</li>
+<li>Angled room corners carry the walls&#39; skirting, accent bands and neon trim round the corner, as the 45° outside corners already did.</li>
+</ul>
+<h2 id="2026-12-15">2026-12-15</h2>
+<ul>
+<li>Block list reads every block&#39;s texture and details from the game, so every block in the pack can be picked.</li>
+<li>Colour finder in the block picker, and a gradient maker for each part of the build (walls, tower walls, floors, ceilings, domes, spires).</li>
+<li>Palette generator beside the theme presets: a full set of blocks from one colour.</li>
+<li>Illustrated how-to for colours, palettes and gradients (COLOURS.md), linked from the planner.</li>
+<li>Wall gradients can run over the whole outside of the building instead of repeating per floor.</li>
+<li>Progression tiers: each block&#39;s tier (Stone Age to UHV+) worked out from the pack&#39;s recipes.</li>
+<li><strong>My progress:</strong> pick your stage; blocks past it are greyed in the picker, themes show their tier, <strong>Adapt to my tier</strong> swaps in blocks you can make, an &quot;I can make it&quot; filter, and the randomizer, warnings and CSV export follow your stage.</li>
+<li>Tier fixes: stripped logs are Stone Age, and planks need their own log.</li>
+</ul>
+<h2 id="2026-12-11">2026-12-11</h2>
+<ul>
+<li>Mirrored districts: round rooms no longer empty buildings that cross the mirror line.</li>
+<li><strong>No light sources</strong> switch for bases with no lights at all.</li>
+<li>Wall light bars spread evenly along each wall panel.</li>
+</ul>
+<h2 id="2026-12-10">2026-12-10</h2>
+<ul>
+<li><strong>Fill around the basement with earth.</strong></li>
+<li><strong>Facing:</strong> turn the exported build, slopes, stairs and ladders included.</li>
+<li>Easier README with a quick start, and the full guide in GUIDE.md; CHECKS.md reorganised to be easy to scan.</li>
+<li>Phone layout: pinned view, section chips, one section open at a time.</li>
+<li>Faster auto-lighting, Randomize and spiral stair search, with the same results.</li>
+<li>Free view: a Lighting switch shades the build by block light.</li>
+<li>Tests run on every push, with a ratchet that stops quality figures getting worse.</li>
+</ul>
+<h2 id="2026-12-09">2026-12-09</h2>
+<ul>
+<li><strong>Symmetric</strong> toggle next to Randomize, later split into Mirror one axis and Mirror both axes; mirroring for wizard towers and for Warehouse, Industrial, Cityscape and Town square districts.</li>
+<li>Default footprint of 64×64 on first open.</li>
+<li>Chunk counts in the stats bar, and a Chunk borders toggle in the layer view.</li>
+<li>GitHub source link, a schematic button by the export, and a credits footer.</li>
+<li>Sloped edges made continuous, with a soft seam check; <strong>Allow slope seams</strong> lets Randomize keep bases with breaks.</li>
+<li>Square room corners capped with the bevelled inner corner.</li>
+<li>Thickened Glass for outside windows and courtyard glass in every theme.</li>
+<li>Cut outside corners run flush through floor slabs and carry the wall stripes round them; the base line runs round them on service floors.</li>
+<li>Room floor designs laid in a final pass, with lights on an even grid.</li>
+<li>Outdoor ground lights in districts hidden as glowbrushed blocks; option to leave out light poles. Poles stand only on curbs, evenly spaced and mirrored. No more centre lines on roads.</li>
+<li>Glowpainted lights in domes.</li>
+<li><strong>Wizard towers</strong> layout with spire roofs on circular rooms, and hanging turrets on upper floors.</li>
+<li>Fixed stairs blocking doorways in round rooms and spirals cut off upstairs.</li>
+<li>New classic and magical themes replace Stone and quartz and Reactor; mossy blocks dropped from theme defaults.</li>
+<li><strong>Free view</strong> tab: the build in 3D, turned to any angle.</li>
+<li>Overhang pillars spaced evenly along each edge and mirrored with the floors; no half-built plinths under cut corners.</li>
+</ul>
+<h2 id="2026-12-08">2026-12-08</h2>
+<ul>
+<li>The browser base planner: layout generator, block picker, lighting check and schematic export.</li>
+<li>Optional service basement and service floors for cables and pipes.</li>
+<li>Multiple floors, each with its own plan, always joined by railed staircases.</li>
+<li>Atriums, overhangs on pillars, usable upper rooms and ArchitectureCraft slopes; roof edges and outside corners cut into the building, capped with the bevelled outer corner.</li>
+<li>Doorway width applies to every doorway.</li>
+<li><strong>Pavilions</strong> layout: separate rooms joined by hallways, as glass skybridges, and floating skybridges.</li>
+<li>Reordered settings panel and a checked randomizer that can keep locked settings.</li>
+<li>Light and dark mode switch.</li>
+<li>Circular rooms with flat or domed roofs; room shape set per floor.</li>
+<li>Schematics load in WorldEdit as well as Schematica.</li>
+<li>ArchitectureCraft shapes drawn from the mod&#39;s own models, and real block textures in the preview, with credits.</li>
+<li>Nine themed block palettes.</li>
+<li>Support pillars under overhangs dressed as columns: plinth, capital, sloped flares, lamp band and a themed cap, with a pillar spacing slider.</li>
+<li>CHECKS.md: a plain-language list of every check and test.</li>
+<li>District layouts: warehouse, industrial, city, village, town and suburb.</li>
+</ul>
+</main></body></html>

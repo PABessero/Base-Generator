@@ -4,7 +4,7 @@
 // A catalogue row here is { id, meta, label, color: 'rrggbb', flags, light, tile, tier } (see blocks.json).
 
 // catalogue flags (blocks.json "flags")
-export const F = { transparent: 1, approx: 2, partial: 4, fakeglow: 8, tileEntity: 16, sides: 32 };
+export const F = { transparent: 1, approx: 2, partial: 4, fakeglow: 8, tileEntity: 16, sides: 32, falls: 64, noFrame: 128 };
 
 const lin = c => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 const gam = c => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
@@ -43,7 +43,8 @@ export const FILTERS = [
   { key: 'te', label: 'No tile entities', hint: 'No machines, chests and other blocks with a tile entity', on: true, ok: r => !(r.flags & F.tileEntity) },
   { key: 'same', label: 'Same on all sides', hint: 'No logs, pillars, grass or other blocks whose sides look different', on: false, ok: r => !(r.flags & F.sides) },
   { key: 'known', label: 'Real colours only', hint: 'Leave out the few blocks whose colour is only a guess', on: true, ok: r => !(r.flags & F.approx) && r.tile >= 0 },
-  { key: 'build', label: 'Building blocks', hint: 'Only building and decorative blocks: concrete, stone and brick, wood, Chisel, Ztones, lab blocks, casings, vanilla and Et Futurum', on: false, ok: r => (r.group !== OTHER || /^(minecraft|etfuturum):/.test(r.id)) && !/album|carpet|paperwall/i.test(`${r.id} ${r.label}`) },
+  { key: 'build', label: 'Building blocks', hint: 'Only building and decorative blocks: concrete, stone and brick, wood, metal, Chisel, Chipped, Rechiseled, Xtones and vanilla', on: false, ok: r => (r.group !== OTHER || /^minecraft:/.test(r.id)) && !/carpet|leaves/i.test(`${r.id} ${r.label}`) },
+  { key: 'falls', label: 'No falling blocks', hint: 'No sand, gravel or concrete powder: in a OneBlock world they drop into the void', on: true, ok: r => !(r.flags & F.falls) },
   { key: 'tier', label: 'I can make it', hint: 'Only blocks you can make at your progress (My progress, in Blocks)', on: true, ok: r => canMake(r) },
   { key: 'plain', label: 'No ores or novelty', hint: 'No ores, rainbow, futura and other flashy blocks', on: true, ok: r => !NOVELTY.test(`${r.id} ${r.label}`) },
 ];
@@ -54,15 +55,24 @@ export const setProgress = i => { PROGRESS = Number.isInteger(i) ? i : -1; };
 export const progress = () => PROGRESS;
 export const canMake = r => PROGRESS < 0 || !r || (r.tier ?? 0) <= PROGRESS;
 // the catalogue's catch-all group, the index of 'Other' in blocks.json "groups" (rows carry the index)
-let OTHER = 9;
+let OTHER = 11;
 export const setOtherGroup = i => { OTHER = i; };
-const NOVELTY = /\bore\b|_ore|ore[A-Z]|blockores|rainbow|futura|valentine|hazard|warning|sign|creative|infinity|chaos|lava|portal/i;
+const NOVELTY = /\bore\b|_ore\b|raw_\w+_block|rainbow|futura|hazard|caution|warning|sign\b|creative|infinity|chaos|lava|portal|llama|happy|coin_|creeper|skeleton|spawner|infested|_nest\b|beehive|reinforced_|compressed:|_[1-9]x\b|debug/i;
 export const defaultFilters = () => Object.fromEntries(FILTERS.map(f => [f.key, f.on]));
 // the rows that pass every filter switched on
 export function passes(r, on) {
   for (const f of FILTERS) if (on[f.key] && !f.ok(r)) return false;
   return true;
 }
+// A block's family: the variants of one material. A block's mod sets it apart, then its name without the colour, and for
+// the chisel mods (chisel:<pattern>/<material>, chipped:<pattern>_<material>...) the material, whatever the pattern.
+const COLOURS = /(^|[:_/])(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)(?=_|$)/;
+const MATERIAL = /(concrete|terracotta|wool|planks|deepslate|cobblestone|blackstone|sandstone|stone_bricks|bricks|andesite|diorite|granite|quartz|prismarine|purpur|end_stone|basalt|tuff|calcite|glowstone|stone|obsidian|netherrack|copper|iron|gold|glass|dirt|ice|log)(?!.*(concrete|terracotta|wool|planks|deepslate|cobblestone|blackstone|sandstone|stone|bricks|andesite|diorite|granite|quartz|prismarine|purpur|basalt|tuff|calcite|glowstone|obsidian|netherrack|copper|iron|gold|glass|dirt|ice|log))/;
+export const family1 = r => r._fam || (r._fam = (() => {
+  const [ns, path] = r.id.split(':');
+  if (/^(minecraft|chisel|chipped|rechiseled|create_chipped|rechiseled_chipped|chisel_chipped_integration|xtonesreworked)$/.test(ns)) { const m = path.match(MATERIAL); if (m) return m[1]; }
+  return `${ns}:${path.replace(COLOURS, '$1')}`;
+})());
 const labOf = r => r._lab || (r._lab = hexLab(r.color));
 export const sameBlock = (a, b) => !!a && !!b && a.id === b.id && (a.meta | 0) === (b.meta | 0);
 
@@ -83,13 +93,13 @@ export function nearest(colour, rows, k = 60, on = defaultFilters()) {
 // gets the nearest row passing the filters that no other step has taken: the closest matches are settled
 // first, across all steps, so one poor step can't take another's best block. A step with no block close
 // enough (within about one step of colour) repeats its neighbour, so the bands just get wider and the
-// gradient never jumps back. family: keep to the stops' own families (the same id). contrast(row), where
+// gradient never jumps back. family: keep to the stops' own families (family1). contrast(row), where
 // given, is how busy a block's texture is (0 flat to about 0.2); steps then keep near the stops' busyness,
 // so a calm gradient stays calm. Returns n rows.
 export function gradient(stops, n, rows, { on = defaultFilters(), family = false, contrast = null } = {}) {
   n = Math.max(stops.length, n | 0);
-  const fam = new Set(stops.map(s => s.id));
-  const pool = rows.filter(r => passes(r, on) && (!family || fam.has(r.id)));
+  const fam = new Set(stops.map(family1));
+  const pool = rows.filter(r => passes(r, on) && (!family || fam.has(family1(r))));
   const at = stops.map((_, i) => Math.round(i * (n - 1) / (stops.length - 1)));
   const out = new Array(n).fill(null);
   stops.forEach((s, i) => { out[at[i]] = s; });
@@ -113,7 +123,7 @@ export function gradient(stops, n, rows, { on = defaultFilters(), family = false
       let d = dist(w.lab, labOf(r));
       if (d > w.max) continue;
       if (cs) d += 0.5 * Math.abs((contrast(r) || 0) - w.c);
-      if (fam.has(r.id)) d -= 0.005;              // a slight lean to the stops' own families
+      if (fam.has(family1(r))) d -= 0.005;              // a slight lean to the stops' own families
       best.push({ w, r, d });
     }
     best.sort((a, b) => a.d - b.d);
@@ -235,14 +245,14 @@ export function makePalette(hex, rows, { scheme = 'shades', contrast = 'medium',
     const key = role.key;
     if (roles && !roles.includes(key)) continue;
     if (pins[key]) { out[key] = pins[key]; taken.set(`${pins[key].id}:${pins[key].meta | 0}`, want[key]); continue; }
-    const fam = out.wall ? out.wall.id : null;
+    const fam = out.wall ? family1(out.wall) : null;
     const cands = [];
     for (const r of key === 'stairs' ? stairs : pool) {
       let d = dist(want[key], labOf(r));
       if (d > 0.25) continue;
       const k = `${r.id}:${r.meta | 0}`;
       if (taken.has(k) && dist(taken.get(k), want[key]) > 0.03) d += 0.03;
-      if (fam && r.id === fam) d -= 0.02;
+      if (fam && family1(r) === fam) d -= 0.02;
       if (busy && calm.has(key)) d += 0.3 * (busy(r) || 0);
       cands.push({ r, d });
     }
@@ -275,8 +285,9 @@ export function blockKind(r) {
   const m = String(r.label).match(/\b(stairs|slab|fence|pane|wall|bars|carpet|door|trapdoor|button)\b/i);
   return [m ? m[1].toLowerCase() : r.flags & F.partial ? 'partial' : 'full', r.flags & F.transparent ? 'glass' : '', r.light ? 'lit' : ''].join('|');
 }
+const THIN = /^(bars|pane|fence)\|/;
 // blocks that aren't really blocks to build with: invisible, liquid, unbreakable or admin-only
-const TECHNICAL = /^(minecraft:(air|fire|portal|end_portal|end_portal_frame|water|lava|flowing_\w+|bedrock|command_block|mob_spawner|monster_egg|piston_\w+|lit_\w+)|etfuturum:(light|barrier|bubble_column|structure_\w+|lit_\w+))$/;
+const TECHNICAL = /^minecraft:(air|fire|water|lava|bedrock|barrier|light|structure_\w+|jigsaw|\w*command_block|spawner|trial_spawner|vault|infested_\w+|piston_\w+|end_portal\w*|reinforced_deepslate|budding_amethyst)$/;
 // natural blocks (moss, sand, leaves, coral, wool ...) stand in only for natural blocks
 const NATURAL = /\b(moss|sand|gravel|dirt|leaves|coral|wool|sponge|grass|mycelium|podzol|snow|ice|hay|mushroom)\b/i;
 // A block the player can make to stand in for `row`: the nearest in colour of the same kind. Plain building
@@ -290,6 +301,8 @@ export function standIn(row, rows) {
   const tries = [
     r => blockKind(r) === kind && build(r) && plain(r) && (natural || !NATURAL.test(r.label)) && !(r.flags & F.approx) && r.tile >= 0 && !(r.flags & F.tileEntity) === !(row.flags & F.tileEntity),
     r => blockKind(r) === kind && build(r) && r.tile >= 0,
+    // (nothing like bars can be made at the very start: another thin block that joins up, such as a pane, comes nearest)
+    r => THIN.test(kind) && THIN.test(blockKind(r)) && blockKind(r).split('|')[2] === kind.split('|')[2] && build(r) && plain(r) && r.tile >= 0,
     r => blockKind(r).split('|').slice(1).join() === kind.split('|').slice(1).join() && build(r) && r.tile >= 0,
   ];
   for (const ok of tries) {

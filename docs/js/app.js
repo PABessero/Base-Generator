@@ -8,7 +8,7 @@ import { drawLayer, drawIso, loadAtlas, useTextures, atlasInfo } from './render.
 import { buildMesh, createFreeView } from './free.js';
 import { machineList, placeGhosts, withGhosts } from './ghosts.js';
 import { turnModel, turnPoint, turnedSize } from './turn.js';
-import { schematicNBT, setblockCommands } from './schematic.js';
+import { structureNBT, spongeNBT, setblockCommands, blockState, stateText, CREATE_LIMIT } from './schematic.js';
 import { shareCode, readShare } from './codec.js';
 import { presets as themePresets, DEFAULT, adoptSettings, presetTier as tierOfPreset } from './themes.js';
 import { catalogFrom, blockInfo, blockKey, roomKey, makeFloors as floorsOf, buildGradients as gradientsOf, compute as computeBuild, lightUp as lightUpBuild, randomBase, ACCENT_SEQ } from './pipeline.js';
@@ -20,7 +20,7 @@ import { resultNotes, lightLevels, roomsOf } from './results.js';
 import { formState, oddHintText, LIGHT_SWITCHES, NUMS, SELS, CHKS, LOCKABLE, setSetting, toggleLocks as lockToggle } from './settings.js';
 
 const $ = id => document.getElementById(id);
-const STORE = 'gtnh-planner-v1';
+const STORE = 'oneblock-planner-v1';
 
 // ---------------------------------------------------------------- catalogue
 let CAT = null, BYKEY = new Map();
@@ -45,9 +45,9 @@ const presets = () => themePresets(CAT);
 // Blocks of later tiers stay in the lists, greyed out, so the player can still choose them.
 const progIdx = () => S.progress ? CAT.tiers.indexOf(S.progress) : -1;
 const tierName = i => CAT.tiers[i] || '?';
-// ArchitectureCraft shapes and glowing blocks are cut on the Architect's Sawbench, so they need its tier too
+// framed pieces need the Framing Saw, and glowing ones glowstone dust, so they need those tiers too
 const sawTier = () => sawOf(CAT);
-// the tier a material row needs: its block's, and the Sawbench's for a shape or a glowing block
+// the tier a material row needs: its block's, the Framing Saw's for a slope, and the glowstone's for a glowing block
 const needTier = p => needOf(CAT, p);
 // the latest tier among a theme's blocks (themes.js)
 const presetTier = name => tierOfPreset(CAT, name);
@@ -58,12 +58,12 @@ const aboveTier = () => aboveOf(S, CAT);
 // ---------------------------------------------------------------- presets
 let S = DEFAULT();
 let LAY = null, LAYS = [], MODEL = null, STATS = null;
-const view = { tab: '3d', rot: 0, cut: 99, scale: 0, level: 1, light: false, freeLight: localStorage.getItem('gtnh-freelight') === '1', labels: true, seams: false, tex: localStorage.getItem('gtnh-tex') !== '0', chunks: localStorage.getItem('gtnh-chunks') === '1', ghosts: localStorage.getItem('gtnh-ghosts') === '1',
+const view = { tab: '3d', rot: 0, cut: 99, scale: 0, level: 1, light: false, freeLight: localStorage.getItem('oneblock-freelight') === '1', labels: true, seams: false, tex: localStorage.getItem('oneblock-tex') !== '0', chunks: localStorage.getItem('oneblock-chunks') === '1', ghosts: localStorage.getItem('oneblock-ghosts') === '1',
   focus: null };   // focus: the room whose size is being typed, { f, name } (outlined in the plan view); building:
                    // true for a district building's size (all its rooms)
 
 // ---------------------------------------------------------------- persistence
-// gzip, for the .schematic download (schematic.js gives the bytes before gzip)
+// gzip, for the schematic downloads (schematic.js gives the bytes before gzip)
 async function gzip(bytes) {
   const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
   return new Uint8Array(await new Response(s).arrayBuffer());
@@ -254,7 +254,7 @@ function randomize() {
   const before = JSON.parse(JSON.stringify(S));
   $('busy').classList.add('on');
   setTimeout(() => {
-    // the Randomize loop itself is pipeline.js randomBase, shared with the in-game mod
+    // the Randomize loop itself is pipeline.js randomBase
     const { S: next, result: found, tried, last } = randomBase(before, CAT, Math.random);
     const seamOnly = isSeamWarning;
     if (!found) {
@@ -314,9 +314,9 @@ function bindControls() {
   const setTheme = t => {
     document.documentElement.style.colorScheme = t === 'auto' ? '' : t;
     themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
-    try { t === 'auto' ? localStorage.removeItem('gtnh-theme') : localStorage.setItem('gtnh-theme', t); } catch (e) { /* storage blocked */ }
+    try { t === 'auto' ? localStorage.removeItem('oneblock-theme') : localStorage.setItem('oneblock-theme', t); } catch (e) { /* storage blocked */ }
   };
-  let saved = 'auto'; try { saved = localStorage.getItem('gtnh-theme') || 'auto'; } catch (e) { /* storage blocked */ }
+  let saved = 'auto'; try { saved = localStorage.getItem('oneblock-theme') || 'auto'; } catch (e) { /* storage blocked */ }
   setTheme(saved);
   themeBtns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
   $('bRandom').addEventListener('click', randomize);
@@ -351,14 +351,14 @@ function bindControls() {
   cv.addEventListener('mousemove', e => { const k = cellAt(e); cv.title = k ? ROLE[k].label : ''; cv.style.cursor = k ? 'pointer' : 'default'; });
   const cutShown = on => {
     $('cutBox').hidden = !on; $('bCut').textContent = on ? 'Hide picture' : 'Show picture';
-    $('bCut').setAttribute('aria-expanded', String(on)); localStorage.setItem('gtnh-cut', on ? '1' : '0');
+    $('bCut').setAttribute('aria-expanded', String(on)); localStorage.setItem('oneblock-cut', on ? '1' : '0');
   };
-  cutShown(localStorage.getItem('gtnh-cut') !== '0');
+  cutShown(localStorage.getItem('oneblock-cut') !== '0');
   $('bCut').addEventListener('click', () => { cutShown($('cutBox').hidden); renderRoles(); });
   // My progress
   const sel = $('progress');
   sel.add(new Option('Not set: every block', ''));
-  for (const t of CAT.tiers) sel.add(new Option(t, t));
+  for (const t of CAT.tiers) if (/^T\d/.test(t)) sel.add(new Option(t, t));
   sel.addEventListener('change', () => { S.progress = sel.value || null; syncProgress(); renderRoles(); changed(); });   // rooms' colours keep to it too
   $('bAdapt').addEventListener('click', () => {
     undoStack.push(JSON.parse(JSON.stringify(S))); if (undoStack.length > 20) undoStack.shift();
@@ -380,7 +380,7 @@ function markPreset() {
   $('presets').querySelectorAll('.chip').forEach(c => {
     c.setAttribute('aria-pressed', String(c.dataset.name === S.preset));
     const t = presetTier(c.dataset.name);
-    c.querySelector('.tier').textContent = tierName(t); c.dataset.tier = t;
+    const tag = c.querySelector('.tier'); tag.textContent = tierName(t).replace(/^(T\d+) .*/, '$1'); tag.title = tierName(t); c.dataset.tier = t;
     c.classList.toggle('above', p >= 0 && t > p);
     c.title = p >= 0 && t > p ? `Needs ${tierName(t)}: some of its blocks are past your progress (${S.progress})` : `Every block can be made by ${tierName(t)}`;
   });
@@ -443,7 +443,7 @@ function paintWaiting() {
 const roleShown = r => shownFor(S, r);
 // the Blocks panel's parts: a cutaway of the build, the chosen part, and every part in groups
 const ROLE = Object.fromEntries(ROLES.map(r => [r.key, r]));
-let selPart = localStorage.getItem('gtnh-part') || 'wall';
+let selPart = localStorage.getItem('oneblock-part') || 'wall';
 const partOpen = new Set();                    // groups the user opened besides the chosen part's
 const gradsOf = k => GRADIENT_PARTS.filter(p => p.role === k && partShown(p));
 // the cutaway: rows of part keys from the roof down ('' is air, 'soil' the ground under a plain base)
@@ -528,7 +528,7 @@ function drawCut() {
   return nums;
 }
 function pickPart(k, open = true) {
-  selPart = k; localStorage.setItem('gtnh-part', k);
+  selPart = k; localStorage.setItem('oneblock-part', k);
   renderRoles();
   if (open) $('roles').querySelector(`.ptile[data-part="${k}"]`)?.scrollIntoView({ block: 'nearest' });
 }
@@ -673,7 +673,7 @@ function renderRooms() {
           i.addEventListener('blur', () => { view.focus = null; drawView(); });
         }
         const fit = document.createElement('select');
-        fit.className = 'rszfit'; fit.title = 'Fit a machine: a size that holds the multiblock with room for hatches and walkways';
+        fit.className = 'rszfit'; fit.title = 'Fit a machine: a size that holds the multiblock with room for ports and walkways';
         fit.setAttribute('aria-label', `Fit a machine in ${s.name}`);
         fit.append(new Option('Fit a machine…', ''));
         for (const m of FIT_MACHINES) fit.append(new Option(fitLabel(m), String(m[0])));
@@ -854,12 +854,12 @@ function listPicker() {
     const t = document.createElement('span');
     t.innerHTML = '<b></b><small></small>';
     t.querySelector('b').textContent = r.label;
-    t.querySelector('small').textContent = `${r.id}:${r.meta}`;
+    t.querySelector('small').textContent = r.id;
     const tags = document.createElement('span');
     const tg = (txt, cls = '') => { const e = document.createElement('span'); e.className = 'tag ' + cls; e.textContent = txt; tags.append(e); };
     for (const [txt, cls] of blockTags(CAT, r, d)) tg(txt, cls);
     b.append(sw, t, tags);
-    b.addEventListener('click', () => choose({ id: r.id, meta: r.meta, glow: $('pkGlow').checked && !r.light && !(r.flags & 1) }));
+    b.addEventListener('click', () => choose({ id: r.id, meta: r.meta, glow: $('pkGlow').checked && !r.light && !(r.flags & (1 | 128)) }));
     list.append(b);
   }
   if (total > pick.limit) {
@@ -883,10 +883,10 @@ function bindPicker() {
   $('pkClose').addEventListener('click', () => $('picker').close());
   $('pkUse').addEventListener('click', () => {
     const v = $('pkCustom').value.trim();
-    const m = v.match(/^(.+?):(.+?)(?::(\d+))?$/);
-    if (!m) { $('pkCustom').setCustomValidity('Use mod:block or mod:block:meta'); $('pkCustom').reportValidity(); return; }
+    const m = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(v);
+    if (!m) { $('pkCustom').setCustomValidity("Use mod:block, as in the game's advanced tooltips"); $('pkCustom').reportValidity(); return; }
     $('pkCustom').setCustomValidity('');
-    choose({ id: `${m[1]}:${m[2]}`, meta: +(m[3] || 0), glow: $('pkGlow').checked });
+    choose({ id: v, meta: 0, glow: $('pkGlow').checked });
   });
 }
 
@@ -1314,14 +1314,14 @@ function layerName(y) {
 function renderResults() {
   const m = MODEL, st = STATS;
   $('cornerNote').hidden = !m.floorY;
-  $('cornerNote').textContent = m.floorY ? `With the ${m.tomb ? 'tomb\'s levels below ground' : m.crypts?.length ? `${S.basement ? 'basement and ' : ''}crypt levels` : S.basement ? 'basement' : m.moat ? 'moat' : 'pools'}, the schematic's bottom corner is ${m.floorY} blocks lower, at Y ${worldY(0)}. Place it there in Schematica. WorldEdit's //paste allows for this already.` : '';
+  $('cornerNote').textContent = m.floorY ? `With the ${m.tomb ? 'tomb\'s levels below ground' : m.crypts?.length ? `${S.basement ? 'basement and ' : ''}crypt levels` : S.basement ? 'basement' : m.moat ? 'moat' : 'pools'}, the schematic's bottom corner is ${m.floorY} blocks lower, at Y ${worldY(0)}. Create's schematic shows it as an outline you can move: sink it that far into the ground. WorldEdit's //paste allows for this already.` : '';
   const total = m.counts.reduce((a, b, i) => a + (i ? b : 0), 0);
   const allRooms = LAYS.reduce((n, l) => n + roomsOf(l), 0);
   const fig = (n, l, tip, cls) => `<div${cls ? ` class="${cls}"` : ''}${tip ? ` title="${tip}"` : ''}><span class="fig-n">${n}</span><small>${l}</small></div>`;
   const ch = chunkSpan(placed(), S.origin[0], S.origin[2]), [pw, pl] = turnedSize(m.W, m.L, S.facing & 3);
   $('figs').innerHTML = fig(`${pw} × ${pl} <span class="fig-sub">(${ch.x} × ${ch.z})</span>`, 'footprint (in chunks)', `${ch.x} × ${ch.z} chunks along X and Z at its placement`, 'fig-wide') + fig(m.H, 'layers tall') + (m.storeys.length > 1 ? fig(m.storeys.length, 'floors') : '') + fig(allRooms, 'rooms') + fig(total.toLocaleString(), 'blocks') +
     fig(ch.total, ch.total === 1 ? 'chunk' : 'chunks', ch.total < ch.x * ch.z ? `${ch.x * ch.z - ch.total} of the ${ch.x * ch.z} chunks it spans hold none of its blocks` : 'Minecraft chunks (16 × 16) the build sits in, at its placement') +
-    fig(st.min, 'darkest floor light') + fig(st.dark.toLocaleString(), 'floor spots at light 7 or less', '', st.dark ? 'bad' : '');
+    fig(st.min, 'darkest floor light') + fig(st.dark.toLocaleString(), 'floor spots dark enough for mobs', '', st.dark ? 'bad' : '');
   setBadge('light', st.dark ? (st.dark > 99 ? '99+' : String(st.dark)) : '');
   const w = resultNotes(S, CAT, { plan: { lays: LAYS }, model: m, stats: st });
   $('warn').innerHTML = w.map(t => `<div>${t.replace(/</g, '&lt;')}</div>`).join('');
@@ -1337,7 +1337,7 @@ function renderResults() {
     const td = document.createElement('td');
     td.append(swatch(p));
     const lb = document.createElement('span'); lb.textContent = p.label; td.append(lb);
-    const code = document.createElement('div'); code.innerHTML = `<code></code>`; code.querySelector('code').textContent = acId(p) !== p.id ? `${acId(p)} · ${p.id}:${p.meta}` : `${p.id}:${p.meta}`;
+    const code = document.createElement('div'); code.innerHTML = `<code></code>`; code.querySelector('code').textContent = acId(p) !== p.id ? `${acId(p)} · ${p.id}` : p.id;
     td.append(code);
     tr.append(td);
     tr.insertAdjacentHTML('beforeend', `<td class="n">${n.toLocaleString()}</td><td class="n">${(n / 64).toFixed(1)}</td>`);
@@ -1382,22 +1382,22 @@ function bindView() {
     $(id).checked = view.ghosts;
     $(id).addEventListener('change', () => {
       view.ghosts = $(id).checked; $('ghosts').checked = $('ghosts2').checked = view.ghosts;
-      try { localStorage.setItem('gtnh-ghosts', view.ghosts ? '1' : '0'); } catch (e) { /* ignore */ }
+      try { localStorage.setItem('oneblock-ghosts', view.ghosts ? '1' : '0'); } catch (e) { /* ignore */ }
       if (view.ghosts && !MACHINES) loadMachines().then(drawView); else drawView();
     });
   }
   if (view.ghosts) loadMachines().then(() => MODEL && drawView());
-  $('freeLight').addEventListener('change', () => { view.freeLight = $('freeLight').checked; try { localStorage.setItem('gtnh-freelight', view.freeLight ? '1' : '0'); } catch (e) { /* ignore */ } drawView(); });
+  $('freeLight').addEventListener('change', () => { view.freeLight = $('freeLight').checked; try { localStorage.setItem('oneblock-freelight', view.freeLight ? '1' : '0'); } catch (e) { /* ignore */ } drawView(); });
   $('showLabels').addEventListener('change', () => { view.labels = $('showLabels').checked; drawView(); });
   $('showSeams').addEventListener('change', () => { view.seams = $('showSeams').checked; drawView(); });
   $('showChunks').checked = view.chunks;
   $('showChunks').addEventListener('change', () => {
     view.chunks = $('showChunks').checked; drawView();
-    try { localStorage.setItem('gtnh-chunks', view.chunks ? '1' : '0'); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem('oneblock-chunks', view.chunks ? '1' : '0'); } catch (e) { /* storage blocked */ }
   });
   for (const id of ['showTex', 'showTex2', 'showTex3']) $(id).addEventListener('change', () => {
     view.tex = $(id).checked; $('showTex').checked = $('showTex2').checked = $('showTex3').checked = view.tex;
-    try { localStorage.setItem('gtnh-tex', view.tex ? '1' : '0'); } catch (e) { /* ignore */ }
+    try { localStorage.setItem('oneblock-tex', view.tex ? '1' : '0'); } catch (e) { /* ignore */ }
     useTextures(view.tex); drawView();
   });
   const plan = $('plan');
@@ -1418,7 +1418,7 @@ function bindView() {
     const lv = MODEL.light[x + MODEL.W * (z + MODEL.L * y)];
     const room = s >= 0 ? sl.spaces[s].name + (MODEL.storeys.length > 1 && y >= MODEL.floorY ? ` (floor ${storeyAt(y).k + 1})` : '') : '';
     const [wx, wz] = worldXZ(x, z);
-    $('read').textContent = `X ${wx}  Y ${worldY(y)}  Z ${wz} · chunk ${Math.floor(wx / 16)}, ${Math.floor(wz / 16)} · ${p ? p.label + ` (${p.glow ? 'ArchitectureCraft:shapeSE' : p.id + ':' + p.meta})` : `air, light ${lv}`}${room ? ' · ' + room : ''}`;
+    $('read').textContent = `X ${wx}  Y ${worldY(y)}  Z ${wz} · chunk ${Math.floor(wx / 16)}, ${Math.floor(wz / 16)} · ${p ? p.label + ` (${stateText(blockState(p))}${acId(p) !== p.id ? ` as ${p.id}` : ''})` : `air, light ${lv}`}${room ? ' · ' + room : ''}`;
   };
   plan.addEventListener('pointermove', readAt);
   plan.addEventListener('pointerdown', readAt);
@@ -1448,18 +1448,26 @@ function download(name, data, type) {
   a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-const fileBase = () => `gtnh_${S.style}_${MODEL.W}x${MODEL.L}_${LAYS.reduce((n, l) => n + l.spaces.filter(s => s.kind !== 'corridor' && s.area > 0).length, 0)}rooms${MODEL.storeys.length > 1 ? `_${MODEL.storeys.length}floors` : ''}`;
+const fileBase = () => `oneblock_${S.style}_${MODEL.W}x${MODEL.L}_${LAYS.reduce((n, l) => n + l.spaces.filter(s => s.kind !== 'corridor' && s.area > 0).length, 0)}rooms${MODEL.storeys.length > 1 ? `_${MODEL.storeys.length}floors` : ''}`;
 function bindExport() {
   const schem = async () => {
-    try { download(fileBase() + '.schematic', await gzip(schematicNBT(placed())), 'application/octet-stream'); }
-    catch (e) { alert(e.message); }
+    try {
+      const data = await gzip(structureNBT(placed())), kb = Math.ceil((data.size ?? data.length) / 1024);
+      download(fileBase() + '.nbt', data, 'application/octet-stream');
+      // Create refuses larger files on a server, by default
+      $('sizeNote').hidden = kb * 1024 <= CREATE_LIMIT;
+      $('sizeNote').textContent = `This file is ${kb} KB, and the pack's servers take schematics up to ${CREATE_LIMIT / 1024} KB. In single player or on your own server, raise maxTotalSchematicSize in serverconfig/create-server.toml; otherwise build a smaller base, or fewer floors.`;
+    } catch (e) { alert(e.message); }
   };
   $('bSchem').addEventListener('click', schem);
+  $('bSponge').addEventListener('click', async () => {
+    try { download(fileBase() + '.schem', await gzip(spongeNBT(placed())), 'application/octet-stream'); } catch (e) { alert(e.message); }
+  });
   $('bCmds').addEventListener('click', () => download(fileBase() + '_setblock.txt', setblockCommands(placed(), S.origin[0], worldY(0), S.origin[2]).join('\n') + '\n', 'text/plain'));
   $('bCsv').addEventListener('click', () => {
-    const rows = [['Block', 'Id', 'Meta', 'Count', 'Stacks', 'Tier', 'Note']];
+    const rows = [['Block', 'Item', 'Count', 'Stacks', 'Tier', 'Note']];
     for (const [p, n] of materials(MODEL))
-      rows.push([p.label, acId(p), acId(p) !== p.id ? 0 : p.meta, n, (n / 64).toFixed(1), tierName(needTier(p)), howTo(p)]);
+      rows.push([p.label, acId(p), n, (n / 64).toFixed(1), tierName(needTier(p)), howTo(p)]);
     download(fileBase() + '_materials.csv', rows.map(r => r.map(c => /[",\n]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : c).join(',')).join('\n') + '\n', 'text/csv');
   });
   $('bSave').addEventListener('click', () => download(fileBase() + '.json', JSON.stringify(S, null, 1), 'application/json'));

@@ -42,7 +42,7 @@ for (const [name, o] of [['ring', { style: 'ring', width: 121, length: 145 }], [
     clean(r);
     assert.ok(out.length > 0, 'some corridor is corbelled');
     for (const c of out) {
-      // (auto lighting may glowbrush a floor block the corbels shade)
+      // (auto lighting may make a floor block glow the corbels shade)
       if (c.was && c.now && c.now.glow && c.was.id === c.now.id && !c.was.glow) continue;
       assert.equal(c.was, null, 'only into air');
       const stairs = /stairs/i.test(c.now.id);
@@ -169,14 +169,14 @@ test('roof combs: a note when no building has a flat roof for one', () => {
 });
 
 for (const [name, o] of [['a cross, mirrored both ways', { style: 'cross', symmetric: true, width: 121, length: 121 }], ['a castle', { style: 'castle', width: 136, length: 120 }], ['a town', { style: 'town', width: 104, length: 104 }], ['stepped massing, shapes off', { style: 'grid', massing: 'stepped', floors: 3, shapes: false, width: 116, length: 140 }]]) {
-  test(`glowing ridge lines (${name}): outside corners and roof edges glowbrushed in their own blocks, mirrored with the plan, passing every check`, () => {
+  test(`glowing ridge lines (${name}): outside corners and roof edges glowing in their own blocks, mirrored with the plan, passing every check`, () => {
     const r = added(base(o), { ridgeLines: true }), { out, b, S } = r, { W, L } = b.model;
     assert.ok(!r.grew);
     clean(r);
     assert.equal(b.model.seams.length, r.a.model.seams.length);
-    // (auto lighting, with more light about, may glowbrush fewer floor blocks: a glow taken away)
+    // (auto lighting, with more light about, may make fewer floor blocks glow: a glow taken away)
     for (const c of out) {
-      assert.ok(c.was && c.now && c.now.glow !== c.was.glow, `glowbrushed at ${c.x},${c.y},${c.z}`);
+      assert.ok(c.was && c.now && c.now.glow !== c.was.glow, `glowing at ${c.x},${c.y},${c.z}`);
       assert.equal(c.now.id, c.was.id); assert.equal(c.now.meta | 0, c.was.meta | 0); assert.equal(c.now.shape, c.was.shape);
     }
     const lit = out.filter(c => c.now.glow);

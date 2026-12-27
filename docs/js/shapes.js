@@ -1,4 +1,5 @@
-// ArchitectureCraft shaped blocks: ids, orientation and geometry.
+// Sloped blocks: shape numbers, orientation and geometry. The numbers and turns are ArchitectureCraft's, which the
+// original planner builds its slopes with; framed.js gives the FramedBlocks piece for each one.
 //
 // A shape is stored as a tile entity {Shape, BaseName, BaseData, side, turn}. ArchitectureCraft turns
 // the shape's local model by turnRotations[turn] (about Y) and then sideRotations[side]; both tables
@@ -14,12 +15,7 @@ export const SHAPE = {
   bevelOuter: 18,     // Bevelled Outer Corner: a tetrahedron, where two edge slopes meet a cut corner
   bevelInner: 19,     // Bevelled Inner Corner: a cube with one corner cut off on the diagonal
   slab: 90,
-  roofGlow: 112,      // Roof Tile (Glow)
-  squareGlow: 113,    // Square (Glow): a full cube that gives light 15
-  slabGlow: 114,
 };
-// glowing versions (block ArchitectureCraft:shapeSE); shapes without one stay unlit
-export const GLOW_OF = { [SHAPE.roof]: SHAPE.roofGlow, [SHAPE.slab]: SHAPE.slabGlow };
 export const SHAPE_NAME = { 0: 'slope', 1: 'slope outer corner', 2: 'slope inner corner', 15: 'round pillar', 18: 'bevelled outer corner', 19: 'bevelled inner corner', 90: 'slab' };
 
 // solid part of each shape in its own frame, coordinates centred on the block (-0.5..0.5).

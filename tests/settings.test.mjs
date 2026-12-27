@@ -1,5 +1,4 @@
-// docs/js/settings.js holds the page's settings controls as data (MOD-PLAN.md §2.2), for the page and the in-game
-// mod. These tests read the controls back out of index.html and check the table says the same, so neither can
+// docs/js/settings.js holds the page's settings controls as data, for the page. These tests read the controls back out of index.html and check the table says the same, so neither can
 // change without the other; and that every setting a plan holds has a control or a place it is set.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -88,7 +87,7 @@ test('form gives each control for a plan with the rules applied and the plan\'s 
   const { STYLES } = await import('../docs/js/layout.js');
   for (const style of Object.keys(STYLES)) for (const floors of [1, 3]) {
     const S = { ...DEFAULT(), style, floors, noLights: floors > 1 };
-    const f = form(S, ['Stone Age', 'Steam']), st = formState(S);
+    const f = form(S, ['T0 Beginnings', 'T1 Surface', 'No recipe found']), st = formState(S);
     const items = [...f.panels.flatMap(p => p.groups.flatMap(g => g.items)), ...Object.values(f.windows).flatMap(w => w.items)];
     assert.equal(items.length, all.length);
     for (const i of items) {
@@ -100,7 +99,7 @@ test('form gives each control for a plan with the rules applied and the plan\'s 
     }
     const sel = k => items.find(i => i.key === k);
     assert.deepEqual(sel('style').options.map(o => o[0]), Object.keys(STYLES));
-    assert.deepEqual(sel('progress').options.map(o => o[0]), ['', 'Stone Age', 'Steam']);
+    assert.deepEqual(sel('progress').options.map(o => o[0]), ['', 'T0 Beginnings', 'T1 Surface']);
     assert.equal(sel('atrium').max, floors);
     assert.equal(sel('rooms').label, STYLES[style].district ? 'Number of buildings (about)' : 'Number of rooms (including the core or main hall)');
     assert.equal(f.panels[0].groups.find(g => g.id === 'castleF').hidden, style !== 'castle');

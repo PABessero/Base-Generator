@@ -35,15 +35,15 @@ export const DESIGN_KEYS = FLOOR_DESIGNS.map(d => d.key);
 // the designs a 'mixed' building deals out to its rooms
 const MIX = ['tiles', 'checker', 'chess', 'cross', 'medallion', 'rings', 'diamond', 'weave', 'border', 'bosses', 'lattice', 'brackets', 'plaid', 'dots', 'chevron', 'bond', 'spiral', 'star', 'rosette', 'banded'];
 
-// Machine pads: square pads sized for GregTech multiblocks, each framed by a one-block service border
-// (hatches, cables and pipes), with walkways between them and round the walls.
-// PADS: the pad sides offered. 3, 5, 7, 9, 11 and 15 fit 88% of the pack's 329 multiblocks (the sizes their
-// tooltips declare; data/gtnh-2.9.2-multiblocks.json).
+// Machine pads: square pads for multiblock machines, each framed by a one-block service border (ports, cables and
+// pipes), with walkways between them and round the walls.
+// PADS: the pad sides offered. 3 and 5 fit nearly all of Immersive Engineering's machines (docs/multiblocks.json); the
+// larger ones suit the machines whose size the player chooses (Mekanism's tanks and reactors, Extreme Reactors).
 export const PADS = [3, 5, 7, 9, 11, 15];
-// The pad side that suits each stage of My progress: the side three in four of the multiblocks first made
-// at that stage fit (from the same data; ZPM and later capped at 15). No progress set: 7, which fits two
-// thirds of the pack.
-export const STAGE_PAD = { 'Stone Age': 5, Steam: 7, LV: 5, MV: 5, HV: 7, EV: 9, IV: 9, LuV: 11, ZPM: 15, UV: 15, 'UHV+': 15 };
+// The pad side that suits each tier of My progress (a name from blocks.json "tiers"): Immersive Engineering's 3 and 5
+// wide machines first, Mekanism's from Modded Metals on. No progress set: 7.
+export const STAGE_PAD = { 'T0 Beginnings': 5, 'T1 Surface': 5, 'T2 Depths': 5, 'T3 Nether': 5, 'T4 Gemstones': 7, 'T5 Modded Metals': 7, 'T6 The End': 7, 'T7 Ancient': 9,
+  'T8 Monolium': 9, 'T9 Unununium': 11, 'T10 Storm': 11, 'T11 Singularium': 11, 'T12 Chaos': 15, 'T13 Ether': 15, 'T14 Stellar': 15, 'T15 Monolith': 15 };
 export const padFor = (size, progress) => PADS.includes(+size) ? +size : (STAGE_PAD[progress] || 7);
 // Walkways at least WALK wide between pads, and at least EDGE between the pads and the walls.
 export const WALK = 3, EDGE = 2;

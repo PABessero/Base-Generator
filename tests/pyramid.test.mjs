@@ -44,7 +44,7 @@ const CASES = [
   ['step pyramid, spine floors', { pyramidPlan: 'step', pyramidRooms: 'spine', terraceDepth: 5, floors: 4, width: 72, length: 88 }],
   ['true pyramid, cross floors, mirrored both ways', { pyramidPlan: 'true', pyramidRooms: 'cross', symmetric: true, width: 88, length: 88 }],
   ['true pyramid, odd room sizes', { pyramidPlan: 'true', oddRooms: true, width: 72, length: 72 }],
-  ['true pyramid, ArchitectureCraft shapes off', { pyramidPlan: 'true', shapes: false }],
+  ['true pyramid, sloped shapes off', { pyramidPlan: 'true', shapes: false }],
 ];
 
 for (const [name, o] of CASES) {

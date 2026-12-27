@@ -27,14 +27,15 @@ for (const [name, o] of [['smooth', {}], ['stepped', { pyramidFaces: 'stepped' }
     assert.equal(inset, Math.max(3, Math.ceil(rise / 2)));
     const top = (x, z) => { let y = b.H - 1; while (y > 0 && !b.P(x, y, z)) y--; return y; };
     // a channel round the faces at each floor, and the ridges, in the glowing bar block; dark between them
-    const z = zm - 8, glows = c => !!b.P(box.x0 + c, top(box.x0 + c, z), z)?.glow;
+    const shines = p => !!p && !!(p.glow || p.light);   // (the theme's bar block gives light by itself)
+    const z = zm - 8, glows = c => shines(b.P(box.x0 + c, top(box.x0 + c, z), z));
     for (let c = 1; c < 3 * inset; c++) assert.equal(glows(c), c % inset === 0, `${c} in from the edge`);
     // (a corner piece has no glowing cut: it is the same block, over the glowing one of its course)
     let lit = 0;
-    for (let c = 1; c < 3 * inset; c++) { const x = box.x0 + c, zz = box.z0 + c, y = top(x, zz); assert.equal(b.P(x, y, zz).id, b.S.palette.bar.id, `ridge ${c} in`); if (b.P(x, y, zz).glow || b.P(x, y - 1, zz)?.glow) lit++; }
+    for (let c = 1; c < 3 * inset; c++) { const x = box.x0 + c, zz = box.z0 + c, y = top(x, zz); assert.equal(b.P(x, y, zz).id, b.S.palette.bar.id, `ridge ${c} in`); if (shines(b.P(x, y, zz)) || shines(b.P(x, y - 1, zz))) lit++; }
     assert.ok(lit >= 1.5 * inset, `${lit} lit`);
     // the crystal: glowing full blocks on a dark neck narrower than its middle
-    const count = y => { let n = 0, g = 0; for (let zz = box.z0; zz <= box.z1; zz++) for (let x = box.x0; x <= box.x1; x++) { const p = b.P(x, y, zz); if (p) { n++; if (p.glow && p.shape == null) g++; } } return [n, g]; };
+    const count = y => { let n = 0, g = 0; for (let zz = box.z0; zz <= box.z1; zz++) for (let x = box.x0; x <= box.x1; x++) { const p = b.P(x, y, zz); if (p) { n++; if (shines(p) && p.shape == null) g++; } } return [n, g]; };
     const layers = Array.from({ length: 8 }, (_, i) => count(b.H - 8 + i));
     assert.equal(layers[0][1], 0, 'the neck is dark');
     for (const [n, g] of layers.slice(1)) assert.ok(n && n === g, 'the crystal glows');
@@ -49,7 +50,7 @@ for (const [name, o] of [['smooth', {}], ['stepped', { pyramidFaces: 'stepped' }
     assert.equal(wide(box.z1 + 4), wide(box.z1 + 1) + 6);
     for (let d = -1; d <= 4; d++) for (const y of [1, 2]) assert.ok(!b.P(xm, y0 + y, box.z1 + d), `clear ${d} out`);
     let edge = 0;
-    for (let x = xm - 12; x <= xm + 12; x++) for (let y = y0; y < y0 + 14; y++) if (b.P(x, y, box.z1 + 4)?.glow) edge++;
+    for (let x = xm - 12; x <= xm + 12; x++) for (let y = y0; y < y0 + 14; y++) if (shines(b.P(x, y, box.z1 + 4))) edge++;
     assert.ok(edge >= 12);
     if (sides === 4) for (const [x, zz] of [[xm, box.z0 - 4], [box.x0 - 4, zm], [box.x1 + 4, zm]]) assert.ok(b.P(x, y0, zz) && !b.P(x, y0 + 1, zz), 'a portal on every side');
   });
@@ -93,12 +94,12 @@ test('Decay: worn blocks and missing slopes on the faces and outside walls only,
   assert.ok(x.m.vox.every((v, i) => v === y.m.vox[i]));
 });
 
-test('Tomb world and Jungle temple themes: every block in the catalogue, made by MV; the settings and parts show where they apply', () => {
+test('Tomb world and Jungle temple themes: every block in the catalogue, made by the Modded Metals tier; the settings and parts show where they apply', () => {
   for (const n of ['Tomb world', 'Jungle temple']) {
     const t = presets(cat)[n];
     for (const [k, b] of Object.entries(t)) assert.ok(cat.byKey.has(`${b.id}|${b.meta | 0}`), `${n} ${k}: ${b.id}:${b.meta}`);
     for (const r of ROLES) if (!r.spire) assert.ok(t[r.key], `${n} has ${r.key}`);
-    assert.ok(presetTier(cat, n) <= 3);
+    assert.ok(presetTier(cat, n) <= 5);
   }
   const st = s => formState({ ...DEFAULT(), floors: 3, style: 'pyramid', pyramidPlan: 'tombworld', ...s }).hidden;
   for (const k of ['terraceDepthF', 'pyramidStairsF', 'pyramidGalleryC', 'pyramidEntranceC']) assert.equal(st()[k], true, k);

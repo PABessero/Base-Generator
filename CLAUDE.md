@@ -1,7 +1,12 @@
 # Notes for working on this repo
 
+A fork of DruidicData/Base-Generator (GTNH) for the modpack Project OneBlock: Minecraft 1.21.1, NeoForge.
+
 - After changing any file in `docs/js/` or `docs/index.html`, run `node tools/stamp.mjs`; a test fails otherwise.
-- Run `npm test` before committing.
+- After changing `GUIDE.md`, `COLOURS.md`, `CHANGELOG.md` or the credits in `README.md`, run `npm run docs`; a test fails otherwise.
+- Run `npm test` before committing (`npm ci` once first).
+- Blocks have no metadata in the catalogue. Only stairs, ladders and logs keep a direction in `meta`, in the engine's old
+  1.7.10 form; `docs/js/schematic.js` turns it into 1.21 block states on export.
 - With every user-facing change, add a brief line to `CHANGELOG.md` (newest first). Releases follow semantic versioning as
   CHANGELOG.md's "Version numbers" section defines it: when releasing, add a `## X.Y.Z — YYYY-MM-DD` heading and set the
   same version in `package.json` and the footer of `docs/index.html` (`id="version"`); `tests/version.test.mjs` checks they agree.

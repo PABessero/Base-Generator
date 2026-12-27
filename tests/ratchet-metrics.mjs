@@ -2,7 +2,7 @@
 // random bases from the randomizer, built the way the app builds them. The set is seeded, so the figures only
 // change when the code does. Each figure says which way is better.
 import { floorLays, floorPlan } from '../docs/js/plans.js';
-import { build, computeLight, fixDarkSpots, lightStats } from '../docs/js/build.js';
+import { build, computeLight, fixDarkSpots, lightStats, SAFE_LIGHT } from '../docs/js/build.js';
 import { randomSettings } from '../docs/js/randomize.js';
 import { problems } from '../docs/js/check.js';
 import { OUT, FLOOR, WALL, DOOR, COURT, STYLES, roomsSizable } from '../docs/js/layout.js';
@@ -12,15 +12,15 @@ import { presets as themePresets } from '../docs/js/themes.js';
 
 const mk = (id, meta, extra = {}) => ({ id, meta, color: '888888', flags: 0, light: 0, ...extra });
 const palette = {
-  wall: mk('etfuturum:concrete', 0), base: mk('etfuturum:concrete', 7), pillar: mk('etfuturum:concrete', 7),
-  skirting: mk('etfuturum:concrete', 7), accent: mk('etfuturum:concrete', 9), frame: mk('etfuturum:concrete', 15),
-  floor: mk('etfuturum:concrete', 8), aisle: mk('chisel:laboratoryblock', 7), ceiling: mk('chisel:laboratoryblock', 5),
-  light: mk('chisel:froglight', 0, { light: 15 }), bar: mk('chisel:neonite', 6, { glow: true }),
-  glass: mk('ExtraUtilities:decorativeBlock2', 0, { flags: 1 }), window: mk('etfuturum:tinted_glass', 0, { flags: 1 }),
-  subFloor: mk('etfuturum:concrete', 8), subWall: mk('etfuturum:concrete', 7), stairs: mk('minecraft:quartz_stairs', 0),
-  rail: mk('ExtraUtilities:decorativeBlock2', 0, { flags: 1 }), slope: mk('etfuturum:concrete', 7), trim: mk('chisel:neonite', 5, { glow: true }),
-  support: mk('etfuturum:concrete', 15), supportCap: mk('chisel:laboratoryblock', 11),
-  path: mk('minecraft:grass_path', 0, { flags: 4 }), grass: mk('minecraft:grass', 0, { flags: 4 }),
+  wall: mk('minecraft:white_concrete', 0), base: mk('minecraft:gray_concrete', 0), pillar: mk('minecraft:gray_concrete', 0),
+  skirting: mk('minecraft:gray_concrete', 0), accent: mk('minecraft:cyan_concrete', 0), frame: mk('minecraft:black_concrete', 0),
+  floor: mk('minecraft:light_gray_concrete', 0), aisle: mk('chisel:large_tile/white_concrete', 0), ceiling: mk('chisel:tiles_medium/white_concrete', 0),
+  light: mk('luminax:white_luminax_block', 0, { light: 15 }), bar: mk('luminax:cyan_luminax_block', 0, { glow: true }),
+  glass: mk('connectedglass:borderless_glass', 0, { flags: 1 }), window: mk('minecraft:tinted_glass', 0, { flags: 1 }),
+  subFloor: mk('minecraft:light_gray_concrete', 0), subWall: mk('minecraft:gray_concrete', 0), stairs: mk('minecraft:quartz_stairs', 0),
+  rail: mk('connectedglass:borderless_glass', 0, { flags: 1 }), slope: mk('minecraft:gray_concrete', 0), trim: mk('luminax:green_luminax_block', 0, { glow: true }),
+  support: mk('minecraft:black_concrete', 0), supportCap: mk('chisel:panel/light_gray_concrete', 0),
+  path: mk('minecraft:dirt_path', 0, { flags: 4 }), grass: mk('minecraft:grass_block', 0, { flags: 4 }),
 };
 
 // the figures, in the order they are reported: better is 'lower' or 'higher'
@@ -31,13 +31,13 @@ export const FIGURES = {
   autoLights: { better: 'lower', what: 'lights auto-lighting has to add (fewer: the planned lights cover more)' },
   uncovered: { better: 'lower', what: 'overhanging floor cells more than the spacing less one from a pillar or the floor below' },
   plainPillars: { better: 'lower', what: 'pillars left as plain cut columns, with no base or capital' },
-  darkRoof: { better: 'lower', what: 'spots on roofs and terraces (the top of a full block, open to the sky, over the building) at light 7 or less, where mobs can spawn' },
-  adaptMisses: { better: 'lower', what: 'theme blocks past a stage (Stone Age to EV) that Adapt to my tier finds no stand-in of the same kind for' },
+  darkRoof: { better: 'lower', what: 'spots on roofs and terraces (the top of a full block, open to the sky, over the building) in full darkness, where mobs can spawn' },
+  adaptMisses: { better: 'lower', what: 'theme blocks past a stage (T0 to T5) that Adapt to my tier finds no stand-in of the same kind for' },
   sizeMisses: { better: 'lower', what: 'blocks between the sizes set on rooms and the sizes they get, over 40 single-building ground floors with 2 rooms each given a size up to 4 blocks off' },
   growMisses: { better: 'lower', what: 'blocks between the sizes set on rooms and the sizes they get, over 20 single-building and 10 district ground floors with one room each given a size 20 to 60 blocks bigger, each way, than it was laid out at, so the plot has to grow' },
 };
 
-// Adapt to my tier over every theme at each stage from Stone Age to EV: the blocks past the stage that get
+// Adapt to my tier over every theme at each stage from T0 to T5: the blocks past the stage that get
 // no stand-in, or only one of another shape. Counted once per theme, stage and block.
 function adaptMisses() {
   const root = new URL('../', import.meta.url);
@@ -49,7 +49,7 @@ function adaptMisses() {
   setOtherGroup(cat.groups.indexOf('Other'));
   let n = 0;
   try {
-    for (let t = 0; t <= cat.tiers.indexOf('EV'); t++) {
+    for (let t = 0; t <= 5; t++) {
       setProgress(t);
       for (const pal of Object.values(presets)) {
         const seen = new Set();
@@ -114,7 +114,7 @@ function uncoveredCells(lays, model, gap) {
 }
 
 // spots on the roofs and terraces where mobs can spawn: the top of a full block (not glass or a slope)
-// with nothing above it, over a cell any floor builds on, above the ground floor, at light 7 or less. The
+// with nothing above it, over a cell any floor builds on, above the ground floor, in full darkness. The
 // model stops at its highest block; the light above that is in model.light too (LIGHT_HEADROOM), so the
 // highest roofs count.
 // A tomb's only roof is its building's on the surface: the open ground over its buried levels is not one.
@@ -130,7 +130,7 @@ export function darkRoof(lays, model) {
     if (y < y0 || c + WL * (y + 1) >= light.length) continue;
     const p = pal[vox[c + WL * y]];
     if (!p || (p.flags & 1) || p.shape != null) continue;
-    if (light[c + WL * (y + 1)] <= 7) n++;
+    if (light[c + WL * (y + 1)] < SAFE_LIGHT) n++;
   }
   return n;
 }

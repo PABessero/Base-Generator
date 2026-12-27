@@ -1,13 +1,13 @@
 # Colours, palettes and gradients: quick how-to
 
-Four tools in the **4 · Blocks** section help you choose the blocks of your base:
+Four tools in the **Blocks** section help you choose the blocks of your base:
 
 | Tool | Use it to |
 |---|---|
 | **Colour finder** | find a block close to a colour you have in mind |
 | **Palette generator** | recolour a whole theme from one colour |
 | **Gradients** | blend a part of the build (walls, floors, ceilings, domes, spires) from one block to another |
-| **My progress** | keep to blocks you can make at the stage you've reached (Stone Age, Steam, LV …) |
+| **My progress** | keep to blocks you can make at the OneBlock tier you've unlocked |
 
 <img src="docs/img/howto/before.jpg" width="49%" alt="A base in the Deep bunker theme"> <img src="docs/img/howto/after.jpg" width="49%" alt="The same base after a blue complementary palette with a wall gradient">
 
@@ -30,9 +30,9 @@ Four tools in the **4 · Blocks** section help you choose the blocks of your bas
 
 ## 2. Make a palette for the whole theme
 
-1. Click a theme preset, then click **Palette generator…** at the end of the preset row.
+1. Choose a theme with **Change theme…**, then click **Palette generator…**.
 
-   <img src="docs/img/howto/presets.png" width="300" alt="Theme presets with the Palette generator button">
+   <img src="docs/img/howto/presets.png" width="300" alt="The theme with the Palette generator button">
 
 2. Under **Start from**, pick a colour or type a hex code. You can also click **Use the walls' colour**, or **Start from a block…** to keep a block you like on the walls.
 3. Choose a **Scheme**:
@@ -63,11 +63,7 @@ Lights, light bars, glass, railings, trim and the ground keep the theme's blocks
 
 ## 3. Add or fine-tune a gradient
 
-1. Under **Gradients** in the Blocks section, click a part.
-
-   <img src="docs/img/howto/gradients.png" width="320" alt="The Gradients list">
-
-   Walls, Floors and Ceilings are always listed. Tower walls, Domes and Tower roofs appear only when the plan has round rooms with that kind of roof.
+1. In **Blocks**, pick a part under **Parts** and click **Add gradient…**. Walls, Floors and Ceilings always take one; Tower walls, Domes and Tower roofs show only when the plan has round rooms with that kind of roof.
 2. **Blend between:** the start block is the part's current block. Click the start or end block to change it; the picker opens by colour. **+ Middle block** adds up to two blocks in between.
 3. **Steps:** choose 2–16 steps. The planner fills them with the closest blocks and never uses a block twice. Click a step to choose its block yourself.
 4. **Runs:** choose the direction, for example up each storey, up the whole build, one step per floor, out from the middle of each room, or west to east.
@@ -86,33 +82,33 @@ A gradient changes the plain blocks of its part. On walls and tower walls, the s
 
 ## 4. Blocks for your progress
 
-1. In **4 · Blocks**, set **My progress** to the stage you've reached: Stone Age, Steam, LV, MV and so on up to UV, then UHV+ for everything after.
-2. Each theme now shows the stage its blocks need. Themes past yours are dotted, with their stage in red.
+1. In **Blocks**, set **My progress** to the OneBlock tier you've unlocked, from T0 Beginnings to T15 Monolith.
+2. Each theme now shows the tier its blocks need. Themes past yours are dotted, with their tier in red.
 
-   <img src="docs/img/howto/progress.png" width="300" alt="My progress set to LV, with each theme's stage beside its name">
+   <img src="docs/img/howto/progress.png" width="300" alt="My progress set to T1, with each theme's tier beside its name">
 
-3. Choose a theme as usual. If some of its blocks are past your stage, **Adapt to my tier** appears below the themes. Click it to swap each of those blocks for the nearest in colour that you can make, of the same kind: stairs for stairs, glass for glass, a light for a light. The note under the themes lists every swap, and **Undo** puts them back.
-4. In the block picker, blocks you can't make yet stay in the list, greyed out and tagged **needs EV** (or whichever stage). You can still choose them. Hover over a block to see how it's made.
+3. Choose a theme as usual. If some of its blocks are past your tier, **Adapt to my tier** appears below the themes. Click it to swap each of those blocks for the nearest in colour that you can make, of the same kind: stairs for stairs, glass for glass, a light for a light. The note under the themes lists every swap, and **Undo** puts them back.
+4. In the block picker, blocks you can't make yet stay in the list, greyed out and tagged with the tier they need. You can still choose them. Hover over a block to see how it's made.
 
-   <img src="docs/img/howto/picker-tiers.png" width="520" alt="The block picker with purpur blocks greyed out and tagged needs EV and needs MV">
+   <img src="docs/img/howto/picker-tiers.png" width="520" alt="The block picker with later blocks greyed out and tagged with their tier">
 
 5. Searching by colour, the gradient maker and the palette generator have an **I can make it** filter, on by default, so they pick only blocks you can make.
 
 With a progress set:
-- **Randomize** picks only themes you can build. If none fits (at Stone Age, say), it adapts the theme it picks.
-- The results list any blocks in the build that are past your stage, and say when sloped shapes and glowing blocks need the Architect's Sawbench (LV).
-- The materials list and its CSV show each block's stage.
+- **Randomize** picks only themes you can build. If none fits (at T0, say), it adapts the theme it picks.
+- The results list any blocks in the build that are past your tier, and say when sloped and glowing blocks need a Framing Saw or glowstone dust you can't have yet.
+- The materials list and its CSV show each block's tier.
 
 Leave **My progress** at *Not set* to see every block as before.
 
-### How the stages are worked out
-Each block's stage comes from the pack's own recipes: the cheapest way to make it, limited by the machines, voltage and ingredients each recipe needs. Steam machines count as Steam, and things found in the world count from the dimension they're found in (the Nether at Steam, the End at EV). Magic mods are placed at the stage they're usually reached: Thaumcraft, Botania and Witchery at LV. About one block in six has no recipe the planner could read; their stage is a guess, and hovering over them says so. After UV hardly any new building blocks appear (42 of about 2,800), so UHV and later are one stage, UHV+.
+### How the tiers are worked out
+Each block's tier is the earliest one with a way to get it: dropped by a tier's OneBlock, or made from things you can have by then, in machines you can have by then, with the pack's own recipes. It is the earliest possible tier, because it doesn't count amounts, power or quests. Mob drops and what grows or weathers count too. About one block in ten has no way the planner could find; those say *No recipe found*. Hover over a block to see how it is made.
 
 ---
 
 ## Good to know
 - Palettes and gradients are saved in projects and share links.
-- **Randomize** picks a new theme and clears the gradients. Lock the theme (the padlock beside *Preset and blocks*) to keep both your blocks and your gradients.
+- **Randomize** picks a new theme and clears the gradients. Lock the theme (the padlock beside *Theme*) to keep both your blocks and your gradients.
 - The generator remembers your last colour, scheme and choices the next time you open it.
-- **My progress** is saved in projects and share links, so someone opening your link sees the stage you planned for.
+- **My progress** is saved in projects and share links, so someone opening your link sees the tier you planned for.
 - More detail: [GUIDE.md, section 4 Blocks and themes](GUIDE.md#4-blocks-and-themes).

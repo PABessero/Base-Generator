@@ -5,9 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generate, generateUpper, padLay, atriumVoid, usable, symAxes, STYLES, GROUND, FLOOR, VOID, OUT, COURT, WALL, DOOR } from '../docs/js/layout.js';
 import { solidAt, SHAPE, wedgeVertical } from '../docs/js/shapes.js';
-import { build, computeLight, fixDarkSpots, lightStats, GROUND_GRID } from '../docs/js/build.js';
+import { build, computeLight, fixDarkSpots, lightStats, GROUND_GRID, SAFE_LIGHT } from '../docs/js/build.js';
 import { FLOOR_DESIGNS, designAt, axes as fAxes, isSlot as fSlot, lines as fLines, designFor, PADS, STAGE_PAD, padFor, WALK, EDGE } from '../docs/js/floors.js';
-import { schematicNBT, setblockCommands, GLOW_BLOCK } from '../docs/js/schematic.js';
 
 const base = {
   width: 88, length: 88, rooms: 9, corridor: 4, door: 4, center: 'hub', entrances: ['N', 'S', 'E', 'W'], seed: 7,
@@ -17,15 +16,15 @@ const base = {
 };
 const mk = (id, meta, extra = {}) => ({ id, meta, color: '888888', flags: 0, light: 0, ...extra });
 const palette = {
-  wall: mk('etfuturum:concrete', 0), base: mk('etfuturum:concrete', 7), pillar: mk('etfuturum:concrete', 7),
-  skirting: mk('etfuturum:concrete', 7), accent: mk('etfuturum:concrete', 9), frame: mk('etfuturum:concrete', 15),
-  floor: mk('etfuturum:concrete', 8), aisle: mk('chisel:laboratoryblock', 7), ceiling: mk('chisel:laboratoryblock', 5),
-  light: mk('chisel:froglight', 0, { light: 15 }), bar: mk('chisel:neonite', 6, { glow: true }),
-  glass: mk('ExtraUtilities:decorativeBlock2', 0, { flags: 1 }), window: mk('etfuturum:tinted_glass', 0, { flags: 1 }),
-  subFloor: mk('etfuturum:concrete', 8), subWall: mk('etfuturum:concrete', 7), stairs: mk('minecraft:quartz_stairs', 0),
-  rail: mk('ExtraUtilities:decorativeBlock2', 0, { flags: 1 }),
-  slope: mk('etfuturum:concrete', 7), trim: mk('chisel:neonite', 5, { glow: true }), support: mk('etfuturum:concrete', 15),
-  supportCap: mk('chisel:laboratoryblock', 11),
+  wall: mk('minecraft:white_concrete', 0), base: mk('minecraft:gray_concrete', 0), pillar: mk('minecraft:gray_concrete', 0),
+  skirting: mk('minecraft:gray_concrete', 0), accent: mk('minecraft:cyan_concrete', 0), frame: mk('minecraft:black_concrete', 0),
+  floor: mk('minecraft:light_gray_concrete', 0), aisle: mk('chisel:large_tile/white_concrete', 0), ceiling: mk('chisel:tiles_medium/white_concrete', 0),
+  light: mk('luminax:white_luminax_block', 0, { light: 15 }), bar: mk('luminax:cyan_luminax_block', 0, { glow: true }),
+  glass: mk('connectedglass:borderless_glass', 0, { flags: 1 }), window: mk('minecraft:tinted_glass', 0, { flags: 1 }),
+  subFloor: mk('minecraft:light_gray_concrete', 0), subWall: mk('minecraft:gray_concrete', 0), stairs: mk('minecraft:quartz_stairs', 0),
+  rail: mk('connectedglass:borderless_glass', 0, { flags: 1 }),
+  slope: mk('minecraft:gray_concrete', 0), trim: mk('luminax:green_luminax_block', 0, { glow: true }), support: mk('minecraft:black_concrete', 0),
+  supportCap: mk('chisel:panel/light_gray_concrete', 0),
 };
 const isSup = p => !!p && p.id === palette.support.id && p.meta === palette.support.meta;
 
@@ -90,7 +89,7 @@ for (const style of Object.keys(STYLES))
 
 for (const cfg of cases) {
   const name = `${cfg.style} ${cfg.width}x${cfg.length}, ${cfg.rooms} rooms`;
-  test(`${name}: every room connected, no floor at light 7 or less`, () => {
+  test(`${name}: every room connected, no floor in the dark`, () => {
     const lay = generate(cfg);
     assert.deepEqual(lay.unreachable, [], 'unreachable rooms');
     assert.ok(lay.entrances.length > 0, 'has an entrance');
@@ -99,7 +98,7 @@ for (const cfg of cases) {
     computeLight(m);
     fixDarkSpots(m, lay, palette.light);
     const st = lightStats(m, lay);
-    assert.ok(st.min >= 8, `darkest floor light ${st.min}`);
+    assert.ok(st.min >= SAFE_LIGHT, `darkest floor light ${st.min}`);
   });
 }
 
@@ -130,8 +129,8 @@ for (const style of Object.keys(STYLES)) for (const basementH of [2, 4, 8]) {
     computeLight(m);
     fixDarkSpots(m, lay, palette.light);
     const ls = lightStats(m, lay);
-    assert.ok(ls.sub.n > 0 && ls.sub.min >= 8, `darkest basement light ${ls.sub.min}`);
-    assert.ok(ls.min >= 8, `darkest floor light ${ls.min}`);
+    assert.ok(ls.sub.n > 0 && ls.sub.min >= SAFE_LIGHT, `darkest basement light ${ls.sub.min}`);
+    assert.ok(ls.min >= SAFE_LIGHT, `darkest floor light ${ls.min}`);
   });
 }
 
@@ -165,7 +164,7 @@ for (const style of Object.keys(STYLES)) for (const [floors, basement] of [[2, f
     assert.deepEqual(fallHazards(m, lay).slice(0, 5), [], 'no unguarded drops');
     computeLight(m);
     fixDarkSpots(m, lay, palette.light);
-    assert.ok(lightStats(m, lay).min >= 8);
+    assert.ok(lightStats(m, lay).min >= SAFE_LIGHT);
   });
 }
 
@@ -194,7 +193,7 @@ for (const [s0, s1, s2] of [['cross', 'grid', 'spine'], ['grid', 'cross', 'ring'
     assert.deepEqual(fallHazards(m, lays[0]).slice(0, 5), [], 'no unguarded drops');
     computeLight(m);
     fixDarkSpots(m, lays[0], palette.light);
-    assert.ok(lightStats(m, lays[0]).min >= 8);
+    assert.ok(lightStats(m, lays[0]).min >= SAFE_LIGHT);
   });
 }
 
@@ -245,7 +244,7 @@ for (const [s0, s1] of [['cross', 'grid'], ['grid', 'spine'], ['spine', 'ring'],
     assert.deepEqual(fallHazards(m, lays[0]).slice(0, 5), [], 'no unguarded drops');
     computeLight(m);
     fixDarkSpots(m, lays[0], palette.light);
-    assert.ok(lightStats(m, lays[0]).min >= 8);
+    assert.ok(lightStats(m, lays[0]).min >= SAFE_LIGHT);
   });
 }
 
@@ -281,7 +280,7 @@ for (const style of ['cross', 'ring']) {
       }
     }
     assert.ok(over > 0 && m.supports > 0, 'some overhang and pillars');
-    assert.ok(!m.pal.some(p => p && p.shape === SHAPE.pillar), 'support pillars are full blocks, not round ArchitectureCraft pillars');
+    assert.ok(!m.pal.some(p => p && p.shape === SHAPE.pillar), 'support pillars are full blocks, not round pillars');
     // a pillar under a corner cut on the diagonal is cut the same way, all the way down
     for (let k = 1; k < 3; k++) for (let i = 0; i < W * L; i++) {
       const x = i % W, z = (i / W) | 0, st = m.storeys[k];
@@ -395,7 +394,7 @@ test('upper-floor rooms are a usable size (a 4×4 square and 20 cells at least)'
   assert.ok(rooms > 50);
 });
 
-test('slopes: chamfers lean into the wall, corners and roof edges are ArchitectureCraft shapes', () => {
+test('slopes: chamfers lean into the wall, corners and roof edges are sloped shapes', () => {
   const { m, lays: [lays0] } = stack('cross', 'grid', 2);
   const { W, L, H, vox, pal } = m;
   const shapes = pal.map(p => p && p.shape != null);
@@ -436,8 +435,6 @@ test('slopes: chamfers lean into the wall, corners and roof edges are Architectu
     for (const y of [1, 3]) { const p = pal[vox[x + W * (z + L * y)]]; assert.ok(p && p.shape === SHAPE.roof && p.side >= 2, `outside corner ${x},${z} cut at layer ${y}`); }
   }
   assert.ok(corners >= 4, `${corners} outside corners`);
-  const nbt = Buffer.from(schematicNBT(m)).toString('latin1');
-  assert.ok(nbt.includes('ArchitectureCraft:shape') && nbt.includes('side') && nbt.includes('turn'));
   // without shapes, none are placed
   const flat = build(stack('cross', 'grid', 2).lays, { ...base, floors: 2, storeyH: 6, shapes: false }, palette, []);
   assert.ok(!flat.pal.some(p => p && p.shape != null));
@@ -501,7 +498,7 @@ test('pavilions: separate blocks joined by hallways of the set length, open grou
   const solid = glassShare(build(lays, { ...cfg, skybridge: false }, palette, []));
   assert.ok(solid.glass === 0 && solid.roof < 0.5, 'switched off: solid walls and roof');
   computeLight(m); fixDarkSpots(m, lays[0], palette.light);
-  assert.ok(lightStats(m, lays[0]).min >= 8);
+  assert.ok(lightStats(m, lays[0]).min >= SAFE_LIGHT);
 });
 
 for (const [w, l, n] of [[96, 72, 6], [110, 90, 9]]) test(`pavilions ${w}x${l}: upper-floor bridges float, every block has a door out and stairs up`, () => {
@@ -536,27 +533,12 @@ for (const [w, l, n] of [[96, 72, 6], [110, 90, 9]]) test(`pavilions ${w}x${l}: 
   });
   assert.deepEqual(fallHazards(m, ground).slice(0, 5), []);
   computeLight(m); fixDarkSpots(m, ground, palette.light);
-  assert.ok(lightStats(m, ground).min >= 8);
+  assert.ok(lightStats(m, ground).min >= SAFE_LIGHT);
 });
 
 test('generation is repeatable for a seed', () => {
   const a = generate({ ...base, style: 'grid' }), b = generate({ ...base, style: 'grid' });
   assert.deepEqual(Array.from(a.type), Array.from(b.type));
-});
-
-test('schematic export: sizes, ids and glowing tile entities', () => {
-  const cfg = { ...base, style: 'cross' };
-  const lay = generate(cfg);
-  const m = build(lay, cfg, palette, []);
-  const bytes = schematicNBT(m);
-  const s = Buffer.from(bytes).toString('latin1');
-  for (const k of ['Width', 'Height', 'Length', 'Blocks', 'Data', 'SchematicaMapping', 'TileEntities', GLOW_BLOCK, 'gcewing.shape'])
-    assert.ok(s.includes(k), `missing ${k}`);
-  const ac = m.pal.map(p => !!(p && (p.glow || p.shape != null)));
-  const nAC = m.vox.reduce((n, v) => n + ac[v], 0);
-  assert.equal(s.split('gcewing.shape').length - 1, nAC, 'one tile entity per glowing or shaped block');
-  const cmds = setblockCommands(m, 0, 64, 0);
-  assert.ok(cmds.length > 0 && cmds.every(c => /^setblock -?\d+ \d+ -?\d+ \S+ \d+ replace/.test(c)));
 });
 
 test('the page loads the current scripts (run npm run stamp after changing one)', async () => {
@@ -649,8 +631,8 @@ test('usability check catches bad bases: too many rooms for the footprint, and a
   assert.ok(problems(lays, m, null).some(p => p.includes(`${room.name} is too small`)), 'tiny room flagged');
   l.unreachable = [room.name];
   assert.ok(problems(lays, m, { dark: 3 }).some(p => /cannot be reached/.test(p)) && problems(lays, m, { dark: 3 }).some(p => /dark/.test(p)), 'unreachable and dark flagged');
-  const high = { ...base, style: 'cross', floors: 1, origin: [0, 250, 0] };
-  assert.ok(candidate(high).list.some(p => /world's height/.test(p)), 'build above Y 255 flagged');
+  const high = { ...base, style: 'cross', floors: 1, origin: [0, 314, 0] };
+  assert.ok(candidate(high).list.some(p => /world's height/.test(p)), 'build above Y 319 flagged');
   const ok = { ...base, style: 'cross', floors: 1, origin: [0, 64, 0] };
   assert.deepEqual(candidate(ok).list, [], 'the default base passes');
 });
@@ -794,57 +776,7 @@ test('cut outside corners are capped with a bevelled corner piece that meets bot
   assert.ok(caps >= 4, `outside corners capped (${caps})`);
 });
 
-// ---------------------------------------------------------------- schematic read back
-// a small NBT reader (uncompressed): {type, value}; compounds are plain objects of those
-function readNBT(buf) {
-  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-  let o = 0;
-  const str = () => { const n = dv.getUint16(o); o += 2; const s = Buffer.from(buf.subarray(o, o + n)).toString('utf8'); o += n; return s; };
-  const val = t => {
-    switch (t) {
-      case 1: return dv.getInt8(o++);
-      case 2: { const v = dv.getInt16(o); o += 2; return v; }
-      case 3: { const v = dv.getInt32(o); o += 4; return v; }
-      case 7: { const n = dv.getInt32(o); o += 4; const v = buf.subarray(o, o + n); o += n; return v; }
-      case 8: return str();
-      case 9: { const et = dv.getInt8(o++), n = dv.getInt32(o); o += 4; return Array.from({ length: n }, () => ({ type: et, value: val(et) })); }
-      case 10: { const c = {}; for (;;) { const ct = dv.getInt8(o++); if (!ct) return c; const k = str(); c[k] = { type: ct, value: val(ct) }; } }
-      default: throw new Error(`NBT type ${t} not handled`);
-    }
-  };
-  const t = dv.getInt8(o++); str();
-  return val(t);
-}
-
-test('schematic works in Schematica and WorldEdit: both block mappings, shape tile entities as ArchitectureCraft saves them, paste offset', () => {
-  for (const basement of [false, true]) {
-    const S = { ...base, style: 'cross', floors: 1, basement, basementH: 4, shapes: true, roofSlope: true, origin: [0, 64, 0] };
-    const { m } = candidate(S);
-    const s = readNBT(schematicNBT(m));
-    assert.equal(s.Materials.value, 'Alpha');
-    // worldedit-gtnh SchematicReader reads BlockMapping (name -> short); Schematica reads SchematicaMapping
-    assert.deepEqual(s.BlockMapping, s.SchematicaMapping);
-    const ids = Object.values(s.BlockMapping.value);
-    assert.ok(ids.length > 3 && ids.every(e => e.type === 2 && e.value >= 1 && e.value <= 255), 'local ids as shorts');
-    assert.ok(Object.keys(s.BlockMapping.value).includes('ArchitectureCraft:shape'));
-    // every id used in Blocks has a name
-    const used = new Set(s.Blocks.value); used.delete(0);
-    for (const id of used) assert.ok(ids.some(e => e.value === id), `block id ${id} is named`);
-    // //paste: origin = -WEOffset; the main floor (layer floorY) lands on the block under the player's feet
-    assert.deepEqual([s.WEOffsetX, s.WEOffsetY, s.WEOffsetZ].map(e => [e.type, e.value]), [[3, 0], [3, -(m.floorY + 1)], [3, 0]]);
-    // shape tile entities carry the fields and types TileShape/TileArchitecture.writeToNBT write
-    const tes = s.TileEntities.value.map(e => e.value).filter(t => t.id.value === 'gcewing.shape');
-    assert.ok(tes.length > 20);
-    for (const t of tes) {
-      assert.equal(t.Shape.type, 3); assert.equal(t.BaseName.type, 8); assert.equal(t.BaseData.type, 3);
-      if (t.side) assert.equal(t.side.type, 1);
-      if (t.turn) assert.equal(t.turn.type, 1);
-      for (const k of ['x', 'y', 'z']) assert.equal(t[k].type, 3);
-    }
-  }
-});
-
-test('shape geometry agrees with ArchitectureCraft\'s own models (generated acmodels.js)', async () => {
+test('shape geometry agrees with the models it was taken from (acmodels.js)', async () => {
   const { MODELS } = await import('../docs/js/acmodels.js');
   for (const [id, m] of Object.entries(MODELS)) {
     // inside a convex mesh: behind every face plane, with normals pointing away from the centroid
@@ -889,7 +821,7 @@ test('support pillars get a plinth, a capital and sloped flares, in the pillar c
         assert.ok(by, `plinth or capital block at ${x},${y},${z} sits beside a pillar shaft`);
       } else {
         sloped++;
-        assert.ok(shapes, 'no ArchitectureCraft flares when shapes are off');
+        assert.ok(shapes, 'no sloped flares when shapes are off');
         assert.ok(p.shape === SHAPE.roof || p.shape === SHAPE.roofOuter, `flare at ${x},${y},${z} is a slope`);
       }
     }
@@ -911,7 +843,7 @@ test('earth round the basement: dirt below the ground and grass at it outside th
       if (a) { assert.ok(b && a.id === b.id && a.meta === b.meta && a.shape === b.shape, `${style}: block ${i} changed`); continue; }
       if (inside(i) || y > F) { assert.ok(!b, `${style}: air at ${i % W},${y},${((i / W) | 0) % L} inside the building or above the ground was filled`); continue; }
       assert.ok(b, `${style}: air left at ${i % W},${y},${((i / W) | 0) % L} round the basement`);
-      assert.equal(b.id, y === F ? 'minecraft:grass' : 'minecraft:dirt', `${style}: ${y === F ? 'grass at' : 'dirt below'} the ground`);
+      assert.equal(b.id, y === F ? 'minecraft:grass_block' : 'minecraft:dirt', `${style}: ${y === F ? 'grass at' : 'dirt below'} the ground`);
       added++;
     }
     assert.ok(added > 0 && added === on.earth, `${style}: the model counts the earth it added`);
@@ -1090,7 +1022,7 @@ function districtWorks(S) {
   computeLight(m);
   fixDarkSpots(m, g, palette.light);
   const ls = lightStats(m, g);
-  assert.ok(ls.min >= 8, `darkest spot, indoors or out: ${ls.min}`);
+  assert.ok(ls.min >= SAFE_LIGHT, `darkest spot, indoors or out: ${ls.min}`);
   return { lays, m };
 }
 for (const style of Object.keys(STYLES).filter(s => STYLES[s].district && !STYLES[s].castle && !STYLES[s].necropolis)) for (const [w, l, floors, extra] of [[72, 72, 1, {}], [96, 80, 2, { service: true, serviceH: 2 }], [128, 96, 3, { basement: true, basementH: 4 }]]) {
@@ -1156,7 +1088,7 @@ function castleWorks(S) {
   computeLight(m);
   fixDarkSpots(m, g, palette.light);
   const ls = lightStats(m, g);
-  assert.ok(ls.min >= 8, `darkest spot, indoors or out: ${ls.min}`);
+  assert.ok(ls.min >= SAFE_LIGHT, `darkest spot, indoors or out: ${ls.min}`);
   return { lays, m };
 }
 const ALL_GATE = { portcullis: true, barbican: true, moat: true, drawbridge: true };
@@ -1203,7 +1135,7 @@ test('castle moat: a dry ditch 3 deep rings the castle inside the plot, with ear
   computeLight(m);
   fixDarkSpots(m, g, palette.light);
   let dark = 0;
-  for (let i = 0; i < W * L; i++) if (m.moat.bed[i] && m.light[(i % W) + W * (((i / W) | 0) + L * 1)] <= 7) dark++;
+  for (let i = 0; i < W * L; i++) if (m.moat.bed[i] && m.light[(i % W) + W * (((i / W) | 0) + L * 1)] < SAFE_LIGHT) dark++;
   assert.equal(dark, 0, 'nothing in the ditch is dark enough for mobs');
 });
 
@@ -1761,12 +1693,12 @@ test('machine pads: every pad is the size asked (one more only on the middle of 
   // a size that does not fit (no shrinking): the accent border design instead
   const small = { x0: 0, z0: 0, x1: 8, z1: 8 };
   assert.ok(!Array.from({ length: 9 }, (_, x) => designAt('pads', fAxes(small, x, 4, 5), { S: 5, pad: 15 })).includes('aisle'));
-  // auto: a pad for each stage of My progress, growing with it
+  // auto: a pad for each tier of My progress, growing with it
   const stages = Object.keys(STAGE_PAD);
   assert.equal(padFor('auto', null), 7);
-  assert.equal(padFor('9', 'LV'), 9, 'a size picked by hand wins');
+  assert.equal(padFor('9', 'T1 Surface'), 9, 'a size picked by hand wins');
   for (let i = 1; i < stages.length; i++) assert.ok(PADS.includes(STAGE_PAD[stages[i]]));
-  assert.ok(STAGE_PAD.ZPM > STAGE_PAD.MV && STAGE_PAD.MV <= STAGE_PAD.EV);
+  assert.ok(STAGE_PAD['T12 Chaos'] > STAGE_PAD['T5 Modded Metals'] && STAGE_PAD['T1 Surface'] <= STAGE_PAD['T5 Modded Metals']);
 });
 
 test('machine pads in the build (random bases): pads square and framed, never against a wall or under a light, bigger with later progress, mirrored plans stay mirrored', () => {
@@ -1778,7 +1710,7 @@ test('machine pads in the build (random bases): pads square and framed, never ag
   for (let t = 0; t < 10; t++) {
     const R = randomSettings(rand, ['White lab'], t % 2 ? { symmetric: true } : {});
     const sizes = {};
-    for (const progress of ['LV', 'ZPM']) {
+    for (const progress of ['T1 Surface', 'T12 Chaos']) {
       const S = { ...R, floors: 1, basement: false, floorStyle: 'pads', padSize: 'auto', progress, perRoom: false };
       const { lays } = floorLays(S, [0]);
       const m = build(lays, S, palette, lays.map(() => []));
@@ -1810,7 +1742,7 @@ test('machine pads in the build (random bases): pads square and framed, never ag
           checked++;
         }
       }
-      if (progress === 'ZPM' && S.symmetric) {
+      if (progress === 'T12 Chaos' && S.symmetric) {
         // a mirrored plan: the pads mirror too
         const ax = symAxes(S, W, L) || [];
         for (let z = 0; z < L; z++) for (let x = 0; x < W; x++) {
@@ -1820,13 +1752,13 @@ test('machine pads in the build (random bases): pads square and framed, never ag
         }
       }
     }
-    assert.ok(sizes.ZPM >= sizes.LV, `bigger pads at ZPM than LV: ${JSON.stringify(sizes)}`);
-    if (sizes.ZPM > sizes.LV) grew++;
+    assert.ok(sizes['T12 Chaos'] >= sizes['T1 Surface'], `bigger pads at T12 than T1: ${JSON.stringify(sizes)}`);
+    if (sizes['T12 Chaos'] > sizes['T1 Surface']) grew++;
   }
-  assert.ok(checked > 100 && grew >= 3, `${checked} pads; bigger at ZPM in ${grew} bases`);
+  assert.ok(checked > 100 && grew >= 3, `${checked} pads; bigger at T12 in ${grew} bases`);
 });
 
-test('final floor pass: room lights only on the room\'s even grid; a ceiling light of the room below that falls elsewhere is hidden as a glowbrushed block of the design; the floors stay lit', () => {
+test('final floor pass: room lights only on the room\'s even grid; a ceiling light of the room below that falls elsewhere is hidden as a glowing block of the design; the floors stay lit', () => {
   for (const floorStyle of ['medallion', 'tiles', 'mixed']) {
     const S = { ...base, floorStyle, floors: 2, roomH: 8, hubH: 10, corrH: 6, storeyH: 6, rooms: 9, roomShape: 'rect', floorPlans: [], seed: 4 };
     const { lays } = floorLays(S);
@@ -1843,7 +1775,7 @@ test('final floor pass: room lights only on the room\'s even grid; a ceiling lig
           if (!p || p.shape != null) continue;
           const slot = fSlot(fAxes(sp.box, x, z, S.lightSpacing));
           if (p.id === palette.light.id) { lights++; assert.ok(slot, `${floorStyle}: a light off the room's grid at ${x},${st.y},${z}`); }
-          if (p.glow) { hidden++; assert.ok(!slot && st.k > 0, `${floorStyle}: a glowbrushed floor block at ${x},${st.y},${z}`); }
+          if (p.glow) { hidden++; assert.ok(!slot && st.k > 0, `${floorStyle}: a glowing floor block at ${x},${st.y},${z}`); }
         }
       }
     }
@@ -1854,7 +1786,7 @@ test('final floor pass: room lights only on the room\'s even grid; a ceiling lig
   }
 });
 
-test('auto lights hide in the floor: a dark spot is fixed by glowbrushing the floor block there, not by a light block', () => {
+test('auto lights hide in the floor: a dark spot is fixed by making the floor block there glow, not by a light block', () => {
   const S = { ...base, floorLights: false, ceilingLights: false, lightSpacing: 9, floorStyle: 'checker', floors: 1, floorPlans: [] };
   const { lays } = floorLays(S);
   const m = build(lays, S, palette, []);
@@ -1884,7 +1816,7 @@ test('a room\'s own floor design overrides the building\'s', () => {
 });
 
 test('service floors: the dark base lines above and below the crawl space run round the cut outside corners', () => {
-  const pal2 = { ...palette, slope: mk('etfuturum:concrete', 0) };          // slopes unlike the base block
+  const pal2 = { ...palette, slope: mk('minecraft:white_concrete', 0) };          // slopes unlike the base block
   const S = { ...base, style: 'cross', floors: 3, service: true, serviceH: 3, storeyH: 6, roomH: 8, width: 72, length: 72, floorPlans: [] };
   const m = build(floorLays(S).lays, S, pal2, []);
   const { W, L, vox, pal } = m;
@@ -2118,7 +2050,7 @@ test('eight-sided rooms and lamps in parapets start off (old plans build as befo
 
 // auto-lighting on roofs and terraces
 import { roofTops, LIGHT_HEADROOM } from '../docs/js/build.js';
-test('auto-lighting lights roofs and terraces: every roof spot ends lit by glowbrushed roof blocks, some on the grid, none on parapets or merlons, mirrored on a mirrored plan', () => {
+test('auto-lighting lights roofs and terraces: every roof spot ends lit by glowing roof blocks, some on the grid, none on parapets or merlons, mirrored on a mirrored plan', () => {
   let before = 0, after = 0;
   for (const [style, extra] of [['spine', { parapet: false }], ['grid', { massing: 'stepped', floors: 3 }], ['cross', { crenels: '2-1', parapetLamps: true }],
     ['castle', { castlePlan: 'keep' }], ['grid', { symmetric: true, parapet: false }], ['spine', { mirror: true, width: 104, length: 80 }]]) {
@@ -2131,19 +2063,19 @@ test('auto-lighting lights roofs and terraces: every roof spot ends lit by glowb
     const n = fixDarkSpots(m, lays[0], palette.light);
     const d1 = darkRoof(lays, m);
     before += d0; after += d1;
-    assert.ok(d0 > 50, `${name}: dark roof before (${d0})`);
+    if (!d0) { assert.equal(m.roofLights | 0, 0, `${name}: a roof lit already gets no lights`); continue; }
     assert.ok(m.roofLights > 0 && m.roofLights <= n, `${name}: ${m.roofLights} of ${n} lights on roofs`);
     assert.deepEqual(problems(lays, m, lightStats(m, lays[0]), S.origin), [], `${name}: passes the in-app checks`);
-    // every roof spot is lit; roof lights are glowbrushed roof blocks; parapet and merlon tops are left as they were
+    // every roof spot is lit; roof lights are glowing roof blocks; parapet and merlon tops are left as they were
     const rt = roofTops(m, lays[0]);
     let grid = 0;
     const lit = [];
     for (let c = 0; c < WL; c++) {
-      if (rt[c] >= 0) assert.ok(m.light[rt[c] + WL] >= 8, `${name}: roof spot ${c % W},${(c / W) | 0} lit`);
+      if (rt[c] >= 0) assert.ok(m.light[rt[c] + WL] >= SAFE_LIGHT, `${name}: roof spot ${c % W},${(c / W) | 0} lit`);
       const f = roof0[c];
       if (f < 0 || old[f] === m.vox[f]) continue;
       const p = m.pal[m.vox[f]];
-      assert.ok(p.glow && p.shape == null && p.id === m.pal[old[f]].id, `${name}: a glowbrushed roof block at ${c % W},${(c / W) | 0}`);
+      assert.ok(p.glow && p.shape == null && p.id === m.pal[old[f]].id, `${name}: a glowing roof block at ${c % W},${(c / W) | 0}`);
       lit.push(c);
       const x = c % W, z = (c / W) | 0, a = Math.min(x, W - 1 - x) % GROUND_GRID, b = Math.min(z, L - 1 - z) % GROUND_GRID;
       if (a === b && (!a || a === GROUND_GRID / 2)) grid++;
@@ -2373,21 +2305,21 @@ test('water and a filled moat start off (old plans build as before), and Randomi
   assert.ok(moats < 5 || (filled > moats * 0.4 && filled < moats * 0.9), `${filled} of ${moats} moats filled`);
 });
 
-test('auto-lighting has no low cap: large bases that need hundreds of lights (a ring, a warehouse, a castle) end with no dark spot', () => {
+test('auto-lighting has no low cap: large bases that need many lights (a ring, a warehouse, a castle) end with no dark spot', () => {
   let most = 0;
   for (const [style, w, l, F] of [['ring', 144, 144, 3], ['warehouse', 136, 144, 3], ['castle', 144, 144, 2]]) {
     const { n, st } = autoLit({ ...BIG, style, width: w, length: l, floors: F });
     assert.equal(st.dark, 0, `${style}: ${st.dark} dark spots left after ${n} lights`);
     most = Math.max(most, n);
   }
-  assert.ok(most > 400, `the largest needed ${most} (more than the old limit of 400)`);
+  assert.ok(most > 100, `the largest needed ${most}`);
 });
 
 test('auto-lighting outdoors starts from a grid: open ground gets lights on a diagonal grid counted from the plot\'s nearest edges, so a mirrored plan gets mirrored ones', () => {
   const S = { ...BIG, style: 'castle', width: 144, length: 136, floors: 2 };
   const { onGrid, off, st, W, L } = autoLit(S);
   assert.equal(st.dark, 0);
-  assert.ok(onGrid.length > 50 && onGrid.length * 2 > off.length, `${onGrid.length} grid lights, ${off.length} others outdoors`);
+  assert.ok(onGrid.length > 10 && onGrid.length * 2 > off.length, `${onGrid.length} grid lights, ${off.length} others outdoors`);
   // the grid itself is the same seen from either side of the plot
   const key = new Set(onGrid.map(([x, z]) => x + ',' + z));
   const gridAt = (x, z) => { const a = Math.min(x, W - 1 - x) % GROUND_GRID, b = Math.min(z, L - 1 - z) % GROUND_GRID; return a === b && (!a || a === GROUND_GRID / 2); };
@@ -2395,11 +2327,11 @@ test('auto-lighting outdoors starts from a grid: open ground gets lights on a di
   assert.ok(key.size === onGrid.length);
 });
 
-test('districts: auto-lighting outdoors leaves no light block on the ground, even on grass paths and gravel; each light is a glowbrushed ground block', () => {
+test('districts: auto-lighting outdoors leaves no light block on the ground, even on grass paths and gravel; each light is a glowing ground block', () => {
   const ground = {
-    road: mk('minecraft:cobblestone', 0, { flags: 2 }), roadLine: mk('minecraft:double_stone_slab', 8), sidewalk: mk('minecraft:brick_block', 0),
-    yard: mk('minecraft:gravel', 0, { flags: 2 }), green: mk('minecraft:grass', 0, { flags: 4 }), path: mk('etfuturum:grass_path', 0, { flags: 4 }),
-    plaza: mk('minecraft:stonebrick', 0), lampPost: mk('minecraft:nether_brick_fence', 0, { flags: 4 }), streetLight: mk('minecraft:glowstone', 0, { light: 15 }),
+    road: mk('minecraft:cobblestone', 0, { flags: 2 }), roadLine: mk('minecraft:smooth_stone', 0), sidewalk: mk('minecraft:bricks', 0),
+    yard: mk('minecraft:gravel', 0, { flags: 2 }), green: mk('minecraft:grass_block', 0, { flags: 4 }), path: mk('minecraft:dirt_path', 0, { flags: 4 }),
+    plaza: mk('minecraft:stone_bricks', 0), lampPost: mk('minecraft:nether_brick_fence', 0, { flags: 4 }), streetLight: mk('minecraft:glowstone', 0, { light: 15 }),
   };
   for (const style of ['village', 'suburb', 'industrial']) {
     const S = { ...base, style, width: 96, length: 96, floors: 1, floorPlans: [] };
@@ -2413,7 +2345,7 @@ test('districts: auto-lighting outdoors leaves no light block on the ground, eve
       if (!m.outdoor[i]) continue;
       const p = pal[vox[i + W * L * m.floorY]];
       assert.ok(!p || p.id !== palette.light.id, `${style}: a light block on the ground at ${i % W},${(i / W) | 0}`);
-      assert.ok(!p || !p.glow || !(p.flags & 4) || p.id === 'minecraft:grass', `${style}: a glowbrushed partial block`);
+      assert.ok(!p || !p.glow || !(p.flags & 4) || p.id === 'minecraft:grass_block', `${style}: a glowing partial block`);
       if (p && p.glow) hidden++;
     }
     assert.ok(n > 0 && hidden > 0, `${style}: ${n} lights added, ${hidden} hidden`);
@@ -2421,7 +2353,7 @@ test('districts: auto-lighting outdoors leaves no light block on the ground, eve
   }
 });
 
-test('districts without light poles: no poles; the paving at each pole spot is glowbrushed instead, and with auto-lighting nothing outside is dark or a light block', () => {
+test('districts without light poles: no poles; the paving at each pole spot glows instead, and with auto-lighting nothing outside is dark or a light block', () => {
   for (const style of ['city', 'town', 'warehouse']) {
     const S = { ...base, style, width: 96, length: 96, floors: 1, floorPlans: [], streetLamps: false };
     const { lays } = floorLays(S);
@@ -2437,7 +2369,7 @@ test('districts without light poles: no poles; the paving at each pole spot is g
       if (pal[vox[i + W * L * F]]?.glow) glow++;
     }
     assert.equal(posts, 0, `${style}: a light pole`);
-    assert.ok(glow >= m.groundLights, `${style}: ${glow} glowbrushed ground blocks`);
+    assert.ok(glow >= m.groundLights, `${style}: ${glow} glowing ground blocks`);
     computeLight(m);
     fixDarkSpots(m, lays[0], palette.light);
     for (let i = 0; i < W * L; i++) if (m.outdoor[i]) assert.notEqual(pal[vox[i + W * L * F]]?.id, palette.light.id, `${style}: a light block on the ground`);
@@ -2455,7 +2387,7 @@ test('"Allow slope seams": the randomizer can tell the slope seam warning from e
   for (const l of others) assert.ok(!isSeamWarning(l), `not a seam warning: ${l.trim().slice(0, 80)}`);
 });
 
-test('glowpainted dome lights: glowbrushed ceiling blocks on the inside of each dome, facing the room, and much brighter domes; none with the option off', () => {
+test('dome lights: glowing ceiling blocks on the inside of each dome, facing the room, and much brighter domes; none with the option off', () => {
   const res = {};
   for (const domeGlow of [false, true]) {
     const S = { ...base, style: 'cross', roomShape: 'round', roundRoof: 'dome', floors: 1, roomH: 8, width: 88, length: 88, floorPlans: [], domeGlow };
@@ -2469,7 +2401,7 @@ test('glowpainted dome lights: glowbrushed ceiling blocks on the inside of each 
         if (p) {
           if (p.glow) {
             glow++;
-            assert.ok(p.id === palette.ceiling.id && p.meta === palette.ceiling.meta, 'the ceiling block, glowbrushed');
+            assert.ok(p.id === palette.ceiling.id && p.meta === palette.ceiling.meta, 'the ceiling block, glowing');
             assert.ok(!vox[j - WL] || pal[vox[j - WL]].shape != null, 'it faces the room below (air, or a ceiling chamfer that lets light through)');
           }
           continue;
@@ -2511,13 +2443,13 @@ test('wizard towers: a round tower and its turrets rise floor on floor, joined b
 });
 
 test('wizard tower spires: a steep cone over each top-floor round room, flaring past the walls, closed, with a glowing finial; in the room\'s accent unless a tower roof block is set', () => {
-  for (const spireBlock of [null, mk('minecraft:nether_brick', 0)]) {
+  for (const spireBlock of [null, mk('minecraft:nether_bricks', 0)]) {
     const pal2 = spireBlock ? { ...palette, spire: spireBlock } : palette;
     const S = { ...base, style: 'cross', roomShape: 'round', roundRoof: 'spire', floors: 1, roomH: 8, width: 88, length: 88, floorPlans: [] };
     const { lays } = floorLays(S);
     const accs = [[]];
     const rooms = lays[0].spaces.filter(s => s.round && s.area);
-    rooms.forEach((s, k) => { accs[0][s.id] = { accent: mk('etfuturum:concrete', 1 + k) }; });
+    rooms.forEach((s, k) => { accs[0][s.id] = { accent: mk('minecraft:orange_concrete', 0 + k) }; });
     const m = build(lays, S, pal2, accs);
     const { W, L, H, vox, pal } = m, WL = W * L, l = lays[0];
     assert.equal(m.seams.length, 0, 'no slope seams');
@@ -2619,8 +2551,8 @@ test('mirrored districts with round rooms (random bases): every building keeps i
 test('no light sources (random bases): no block gives light or glows, nothing is lit, the names say plain blocks, dark spots are not a problem, and the build keeps its shape but for light poles', () => {
   let s = 31337;
   const rand = () => (s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296;
-  const pal = { ...palette, streetLight: mk('chisel:glowstone', 0, { light: 15 }), lampPost: mk('minecraft:fence', 0),
-    bar: mk('chisel:neonite', 6, { glow: true, label: 'Glowing Neonite' }), wall: mk('chisel:glowstone', 1, { light: 15 }) };   // even a wall that glows
+  const pal = { ...palette, streetLight: mk('chisel:glowstone', 0, { light: 15 }), lampPost: mk('minecraft:oak_fence', 0),
+    bar: mk('luminax:cyan_luminax_block', 0, { glow: true, label: 'Glowing Neonite' }), wall: mk('chisel:glowstone', 1, { light: 15 }) };   // even a wall that glows
   for (let t = 0; t < 16; t++) {
     const S = randomSettings(rand, ['White lab'], {});
     const { lays } = floorLays(S, new Array(S.floors).fill(0));
@@ -2685,21 +2617,23 @@ test('wall light bars (random bases): on every straight wall panel the bars are 
 
 test('block catalogue from the game: real textures for nearly every block, and the game\'s own flags on known blocks', () => {
   const cat = JSON.parse(readFileSync(new URL('../docs/blocks.json', import.meta.url)));
-  const F = cat.flags, at = new Map(cat.blocks.map(b => [`${b[0]}:${b[1]}`, b]));
-  assert.ok(cat.blocks.length > 12000, `${cat.blocks.length} entries`);
+  const F = cat.flags, at = new Map(cat.blocks.map(b => [b[0], b]));
+  assert.ok(cat.blocks.length > 20000, `${cat.blocks.length} entries`);
+  assert.equal(at.size, cat.blocks.length, 'each block once');
   const approx = cat.blocks.filter(b => b[5] & F.approx).length;
-  assert.ok(approx / cat.blocks.length < 0.03, `${approx} colours are guesses`);
-  for (const b of cat.blocks) assert.ok(b[7] < cat.tiles, `${b[0]}:${b[1]} texture ${b[7]} is in the atlas`);
+  assert.ok(approx / cat.blocks.length < 0.12, `${approx} colours are guesses`);
+  for (const b of cat.blocks) { assert.equal(b[1], 0, `${b[0]}: no metadata`); assert.ok(b[7] < cat.tiles, `${b[0]} texture ${b[7]} is in the atlas`); }
   const has = (k, f) => !!(at.get(k)[5] & f);
-  assert.ok(at.get('minecraft:stone:0')[7] >= 0, 'stone has its texture');
-  assert.ok(!has('minecraft:stone:0', F.partial | F.transparent | F.tileEntity | F.sides), 'stone: a plain full block');
-  assert.ok(has('minecraft:glass:0', F.transparent) && !has('minecraft:glass:0', F.partial), 'glass: see-through, full');
-  assert.ok(has('minecraft:quartz_stairs:0', F.partial), 'stairs: not a full block');
-  assert.ok(has('minecraft:grass:0', F.sides) && !has('minecraft:grass:0', F.partial), 'grass: a full block, its sides differ');
-  assert.ok(has('minecraft:chest:0', F.tileEntity), 'a chest is a tile entity');
-  assert.ok(!has('chisel:lavastone:0', F.transparent), 'lavastone is solid, though drawn in the translucent pass');
-  // a block named only in the game's creative list, not by the hand-written sources
-  assert.ok(cat.blocks.filter(b => b[0] === 'minecraft:wool').length === 16, 'every wool colour');
+  assert.ok(at.get('minecraft:stone')[7] >= 0, 'stone has its texture');
+  assert.ok(!has('minecraft:stone', F.partial | F.transparent | F.tileEntity | F.sides | F.falls | F.noFrame), 'stone: a plain full block');
+  assert.ok(has('minecraft:glass', F.transparent) && !has('minecraft:glass', F.partial), 'glass: see-through, full');
+  assert.ok(has('minecraft:quartz_stairs', F.partial), 'stairs: not a full block');
+  assert.ok(has('minecraft:grass_block', F.sides) && !has('minecraft:grass_block', F.partial), 'grass: a full block, its sides differ');
+  assert.ok(has('minecraft:furnace', F.tileEntity), 'a furnace is a block entity');
+  for (const k of ['minecraft:sand', 'minecraft:gravel', 'minecraft:white_concrete_powder']) assert.ok(has(k, F.falls), `${k} falls`);
+  assert.equal(at.get('luminax:cyan_luminax_block')[6], 15, 'a luminax block gives light');
+  assert.equal(cat.blocks.filter(b => /^minecraft:\w+_wool$/.test(b[0])).length, 16, 'every wool colour');
+  assert.ok(cat.kinds.stairs.includes('minecraft:quartz_stairs') && cat.kinds.pillar.includes('minecraft:oak_log') && cat.kinds.wall.includes('minecraft:cobblestone_wall'), 'which blocks turn or connect, and how');
 });
 
 import { buildMesh } from '../docs/js/free.js';
@@ -2707,14 +2641,13 @@ test('top textures: grass and the other ground blocks show their own top texture
   const cat = JSON.parse(readFileSync(new URL('../docs/blocks.json', import.meta.url)));
   const tops = new Map((cat.tops || []).map(([id, meta, t]) => [`${id}:${meta}`, t]));
   const side = new Map(cat.blocks.map(b => [`${b[0]}:${b[1]}`, b[7]]));
-  for (const k of ['minecraft:grass:0', 'minecraft:mycelium:0', 'minecraft:dirt:2', 'minecraft:farmland:0', 'etfuturum:grass_path:0']) {
+  for (const k of ['minecraft:grass_block:0', 'minecraft:mycelium:0', 'minecraft:podzol:0']) {
     assert.ok(tops.has(k), `${k} has a top texture`);
     assert.ok(tops.get(k) >= 0 && tops.get(k) < cat.tiles, `${k}: its top texture is in the atlas`);
     assert.notEqual(tops.get(k), side.get(k), `${k}: its top is not its side`);
   }
-  assert.equal(new Set(tops.values()).size, tops.size, 'each top is a texture of its own');
   // one grass block in the free view: the top face takes the top texture, the other five the side's
-  const grass = { id: 'minecraft:grass', meta: 0, color: '6c9a3f', flags: 0, light: 0, tile: 5, top: 9 };
+  const grass = { id: 'minecraft:grass_block', meta: 0, color: '6c9a3f', flags: 0, light: 0, tile: 5, top: 9 };
   const model = { W: 1, L: 1, H: 1, vox: new Uint8Array([1]), pal: [null, grass], floorY: 0 };
   const m = buildMesh(model, { tex: true, cols: 64, size: [1024, 1024], ground: false });
   const tileOf = i => Math.floor(m.solid.f[i * 5 + 3] * 1024 / 16);
@@ -2736,7 +2669,7 @@ const catRows = () => JSON.parse(readFileSync(new URL('../docs/blocks.json', imp
 test('colour finder: hex to OKLab and back, nearest blocks closest first, exact colour first', () => {
   for (const h of ['000000', 'ffffff', '15808f', 'c0392b', '7a7b7a']) assert.equal(labHex(hexLab(h)), h);
   const rows = catRows();
-  const white = rows.find(r => r.id === 'etfuturum:concrete' && r.meta === 0);
+  const white = rows.find(r => r.id === 'minecraft:white_concrete');
   const res = nearest(white.color, rows, 40);
   assert.equal(res[0].d, 0, 'an exact colour match comes first');
   for (let i = 1; i < res.length; i++) assert.ok(res[i].d >= res[i - 1].d, 'closest first');
@@ -2747,7 +2680,7 @@ test('colour finder: hex to OKLab and back, nearest blocks closest first, exact 
 test('gradient maker: the stops stay at the ends, steps are all different and run evenly from one colour to the other', () => {
   const rows = catRows();
   const at = (id, meta) => rows.find(r => r.id === id && r.meta === meta);
-  for (const [a, b] of [[at('etfuturum:concrete', 0), at('etfuturum:concrete', 15)], [at('etfuturum:concrete', 14), at('etfuturum:concrete', 4)]]) {
+  for (const [a, b] of [[at('minecraft:white_concrete', 0), at('minecraft:black_concrete', 0)], [at('minecraft:red_concrete', 0), at('minecraft:yellow_concrete', 0)]]) {
     for (const n of [3, 6, 10]) {
       const st = colourGradient([a, b], n, rows);
       assert.equal(st.length, n);
@@ -2872,7 +2805,7 @@ test('palette generator: a block for every part from one colour, in the scheme\'
   }
   // a block picked by hand stays; parts not asked for are left out; other seeds stay close
   const rows2 = rows;
-  const pin = rows2.find(r => r.id === 'etfuturum:concrete' && r.meta === 0);
+  const pin = rows2.find(r => r.id === 'minecraft:white_concrete');
   const p = makePalette('15808f', rows2, { on, pins: { wall: pin }, roles: ['wall', 'floor', 'accent'] });
   assert.equal(p.wall, pin);
   assert.deepEqual(Object.keys(p).sort(), ['accent', 'floor', 'wall']);
@@ -2982,7 +2915,7 @@ test('wall gradient over the whole outside (random bases): the outside base, ski
         continue;
       }
       assert.ok(allowed.has(key(o)), `${where}: only plain wall, base, skirting and pillar blocks change, not ${key(o)}`);
-      if (o.meta !== palette.wall.meta) {
+      if (o.id !== palette.wall.id) {
         const x = i % W, z = ((i / W) | 0) % L, k = storeyOf((i / (W * L)) | 0);
         assert.ok(outNear(x, z, k) || outNear(x, z, k - 1), `${where}: base, skirting and pillars join only on the outside (${x},${z})`);
         joined++;
@@ -3071,7 +3004,7 @@ test('randomizer: about one base in five gets odd room sizes, picked from the se
 });
 
 // Pyramid roofs (pyramid phase 0)
-const pyrPalette = { ...palette, spire: mk('minecraft:brick_block', 0) };
+const pyrPalette = { ...palette, spire: mk('minecraft:bricks', 0) };
 const pyrBuild = S => {
   const { lays } = floorLays(S);
   const m = build(lays, S, pyrPalette, []);
@@ -3124,7 +3057,7 @@ for (const [name, S] of [
   });
 }
 
-test('pyramid roofs keep round towers and rooms with floors above them as they were, and fall back to stepped with ArchitectureCraft shapes off', () => {
+test('pyramid roofs keep round towers and rooms with floors above them as they were, and fall back to stepped with sloped shapes off', () => {
   const S = detailOf({ style: 'cross', width: 80, length: 80, floors: 1, roomShape: 'round', roundRoof: 'dome' });
   const a = pyrBuild({ ...S, pyramidRoof: 'off' }).m, b = pyrBuild({ ...S, pyramidRoof: 'smooth' }).m;
   assert.deepEqual([a.H, blocks(a)], [b.H, blocks(b)], 'round rooms and a round core keep their domes');

@@ -1,0 +1,763 @@
+<!doctype html>
+<!-- made from the .md files by tools/docs.mjs: change those, then npm run docs -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneBlock Base Planner: full guide</title><style>:root{color-scheme:light dark}body{margin:0;background:light-dark(#f4f4f2,#1d2027);color:light-dark(#1b1b1b,#dde1e8);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main,nav{max-width:860px;margin:0 auto;padding:0 20px}main{padding-bottom:60px}nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:16px}a{color:light-dark(#0b6b78,#7fd6e2)}nav a[aria-current]{color:inherit;font-weight:600;text-decoration:none}
+h1,h2,h3{line-height:1.2;scroll-margin-top:12px}h2{margin-top:2em}table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid light-dark(#bbb,#3d4350);padding:5px 10px;text-align:left;vertical-align:top}
+code{background:light-dark(#e4e4e0,#2a2e38);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}img{max-width:100%;height:auto}hr{border:0;border-top:1px solid light-dark(#bbb,#3d4350);margin:2em 0}li{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="index.html">Planner</a><a href="guide.html" aria-current="page">Guide</a><a href="colours.html">Colours</a><a href="changelog.html">What's new</a><a href="credits.html">Credits</a></nav>
+<main>
+<h1 id="oneblock-base-planner-full-guide">OneBlock Base Planner: full guide</h1>
+<p>Everything the planner can do, section by section. For a quick overview, see the README.</p>
+<p><strong>Contents</strong></p>
+<ul>
+<li><a href="#the-page">The page</a></li>
+<li><a href="#randomize-mirror-and-locks">Randomize, Mirror and Locks</a></li>
+<li><a href="#1-layout">1 Layout</a></li>
+<li><a href="#2-floors">2 Floors</a></li>
+<li><a href="#overhangs-and-pillars">Overhangs and pillars</a></li>
+<li><a href="#service-basement">Service basement</a></li>
+<li><a href="#service-floors">Service floors</a></li>
+<li><a href="#3-heights-and-floor-designs">3 Heights and floor designs</a></li>
+<li><a href="#4-blocks-and-themes">4 Blocks and themes</a></li>
+<li><a href="#5-angles">5 Angles</a></li>
+<li><a href="#7-lighting">7 Lighting</a></li>
+<li><a href="#views">Views</a></li>
+<li><a href="#9-placement-and-export">9 Placement and export</a></li>
+</ul>
+<hr>
+<h2 id="the-page">The page</h2>
+<ul>
+<li><strong>Settings panel:</strong> the sections run in the order you&#39;d decide things:<ol>
+<li>Layout</li>
+<li>Floors (including the service basement and service floors)</li>
+<li>Ceiling heights</li>
+<li>Blocks</li>
+<li>Angles</li>
+<li>Details</li>
+<li>Lighting</li>
+<li>Rooms</li>
+<li>Placement and export</li>
+</ol>
+</li>
+<li>Each section header shows a short summary, so you can read the settings with the section closed.</li>
+<li>Options that don&#39;t apply are hidden. For example, the hallway settings only appear for Pavilions.</li>
+<li><strong>On a phone</strong> (or any screen under 980 px wide):<ul>
+<li>the view stays pinned at the top while the settings scroll under it, so you see each change as you make it;</li>
+<li>a strip of chips under the view jumps straight to any section, to Randomize, or to Results (⚠ marks warnings);</li>
+<li>only one section is open at a time;</li>
+<li><strong>View S / M / L</strong> sets how much of the screen the view takes, and is remembered.</li>
+</ul>
+</li>
+<li><strong>Light and dark mode:</strong> the Auto / Light / Dark switch at the top. Auto follows your device. It&#39;s kept in this browser only, not in plans or share links.</li>
+</ul>
+<hr>
+<h2 id="randomize-mirror-and-locks">Randomize, Mirror and Locks</h2>
+<h3 id="randomize">Randomize</h3>
+<p>Picks random values for every setting, within ranges that suit each other. For example, the room count suits the footprint, and doorways are never wider than corridors.</p>
+<p>Each random base is built and checked first. It&#39;s thrown away if:</p>
+<ul>
+<li>a room can&#39;t be reached;</li>
+<li>a room is too small to use, or a floor has no rooms;</li>
+<li>a floor is reached only by ladder;</li>
+<li>the build has any other warning;</li>
+<li>a floor spot is dark enough for mobs;</li>
+<li>it doesn&#39;t fit between Y -64 and Y 319 at your placement.</li>
+</ul>
+<p>It tries up to 15 times; about nine in ten pass. <strong>Undo</strong> steps back through up to 20 earlier settings.</p>
+<p>About one random base in thirteen is a castle, with its plan and towers picked from its seed, and often a gatehouse, a barbican or a moat (most moats with a drawbridge), flanking towers, machicolations, bartizans, a talus, a tower roof, arrow or cross slits, and now and then eight-sided towers. Now and then another building gets battlements; about one in eight gets eight-sided rooms, one in three lamps in its parapets, one in eight machicolations, one in eight bartizans, one in six a talus, and one in ten pyramid roofs (one castle in four).</p>
+<p>About one base in sixteen each is a pyramid, a tomb or a necropolis, with its plan and options picked too, and about two in five of those take one of the Desert tomb, Tomb world and Jungle temple themes. The pyramid features for any layout (corbelled ceilings, wall niches, obelisks, talud-tablero, roof combs, ridge lines, the panelled wall, the causeway and crypt levels) turn up now and then, more often on pyramids and tombs. Mirrored bases get pyramids and necropolises but no tombs. A necropolis needs a plot of at least 104 × 120, so a smaller locked width or length rules it out.</p>
+<h3 id="mirror">Mirror</h3>
+<p>Two switches below Randomize. Only one can be on at a time.</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mirror both axes</strong></td>
+<td>Left matches right <em>and</em> front matches back.</td>
+</tr>
+<tr>
+<td><strong>Mirror one axis</strong></td>
+<td>One way only: left to right on a wide plot, front to back on a long one. On a square plot the seed decides.</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Doorways and entrances mirror too. Doorways sit exactly mid-wall, so the room count may come out slightly different from what you set.</li>
+<li>Works with Cross, Ring, Spine, Grid, Wizard towers, and the Warehouse, Industrial, City and Town districts. Pavilions, Village and Suburb ignore it.</li>
+<li>In districts, roads, yards and lawns mirror too. A building that the mirror line would cut short becomes lawn.</li>
+<li>Wizard towers always mirror left to right with one axis, so their side turrets come in pairs.</li>
+<li><strong>Stairs are not mirrored.</strong> They go wherever they fit.</li>
+</ul>
+<h3 id="locks">Locks</h3>
+<p>Every setting Randomize changes has a padlock. A locked setting keeps its value, and the random picks around it are made to fit it.</p>
+<ul>
+<li>Some locks cover more than one setting:<ul>
+<li>the floor count locks the per-floor plans;</li>
+<li>the block preset locks every block;</li>
+<li>the per-room colour switch locks room names and colours.</li>
+</ul>
+</li>
+<li>The padlock on a section header locks the whole section. It shows an outline when only part is locked.</li>
+<li>Locks are saved with the plan. Undo doesn&#39;t change them.</li>
+</ul>
+<hr>
+<h2 id="1-layout">1 Layout</h2>
+<h3 id="single-building-styles">Single-building styles</h3>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cross</strong></td>
+<td>A central hub with four arms and corner rooms.</td>
+</tr>
+<tr>
+<td><strong>Ring</strong></td>
+<td>A core inside a ring corridor, rooms around the outside.</td>
+</tr>
+<tr>
+<td><strong>Spine</strong></td>
+<td>Rooms off a main corridor.</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>A block of rooms on crossing corridors.</td>
+</tr>
+<tr>
+<td><strong>Wizard towers</strong></td>
+<td>A round main tower, with slimmer turrets beside it (one per four rooms). See below.</td>
+</tr>
+<tr>
+<td><strong>Pavilions</strong></td>
+<td>Separate room blocks joined by hallways. See below.</td>
+</tr>
+<tr>
+<td><strong>Pyramid</strong></td>
+<td>Floors that step in as they rise, under sloped faces or round open terraces. See below.</td>
+</tr>
+<tr>
+<td><strong>Tomb</strong></td>
+<td>A building on the surface over 1 to 4 levels dug into the ground, with earth all round. See below.</td>
+</tr>
+</tbody></table>
+<p><strong>Wizard towers</strong></p>
+<ul>
+<li>Every room is circular, every floor repeats the ground floor, and spiral stairs join the floors.</li>
+<li>Picking it switches dome roofs to wizard tower spires.</li>
+<li><strong>Hanging turrets on upper floors</strong> (on by default): a smaller turret juts out from the top floor (or top two). It has no pillars underneath. A pointed corbel ending in a glowing pendant hangs below it instead.</li>
+</ul>
+<p><strong>Pyramid</strong></p>
+<ul>
+<li><strong>Pyramid plan</strong>: a <strong>true pyramid</strong> has 45° faces from the top of the ground floor&#39;s walls to a capstone; each floor stands one floor height in from the one below, so the faces just clear its walls. A <strong>step pyramid</strong> has an open terrace round each floor, <strong>Terrace depth</strong> blocks deep. A <strong>temple</strong> is a step pyramid with a <strong>talud-tablero</strong> along the foot of each floor&#39;s walls (a sloped course under a framed panel), a stair up the front with a glowing serpent head at the foot of each balustrade, and the top floor one <strong>temple room</strong>, its doorway on the south side. A <strong>ziggurat</strong> is a step pyramid with shallow buttresses along its walls, a <strong>triple stair</strong> (below) and the top floor one room, the <strong>shrine</strong>. A <strong>Nubian</strong> pyramid has faces twice as steep as a true pyramid&#39;s: each floor stands only half a floor height in from the one below, so more floors fit on a small plot; at its front doorway (at each doorway with Mirror both axes) is a small chapel behind a <strong>pylon</strong>, two broad towers with the gate between them. A <strong>tomb-world</strong> pyramid is as steep, with glowing channels up its corner ridges and round its faces at each floor, a blade on each corner, a deep <strong>portal</strong> at its front doorway (at each doorway with Mirror both axes) and a glowing crystal on a short neck for a capstone; add <strong>Crypt levels</strong> to put most of it below ground. <strong>Picked from the seed</strong> picks a true or a step pyramid.</li>
+<li><strong>Top</strong> (two floors or more): <strong>As the plan has it</strong> is a capstone on a true, Nubian or tomb-world pyramid, a temple room on a temple or ziggurat, and a flat roof on a step pyramid. <strong>Capstone</strong> puts a small pyramid over the top floor of a pyramid with terraces. <strong>Landing platform</strong> makes the top floor&#39;s roof a flat pad with a ring, a cross and corner lamps, and a ladder up to it from the top floor. <strong>Temple room</strong> makes the top floor one room with its doorway to the front; on a true, Nubian or tomb-world pyramid the faces stop below it, so it stands in the open on a terrace. <strong>Temple room with a roof comb</strong> adds the crest.</li>
+<li><strong>Pyramid faces</strong> (true pyramid): smooth slopes (FramedBlocks) or stepped blocks. The top three courses are the capstone, in the theme&#39;s glowing bar block.</li>
+<li><strong>Floor plan</strong>: <strong>Pyramid chambers</strong> (a core, a corridor round it, passages to each side and chambers in the four quarters) or another room style. A floor too small for its style becomes one chamber.</li>
+<li>The space under a true pyramid&#39;s faces is walkable and lit, with a doorway out to it in the middle of each side of each floor. The floors stop before one would be too small for a flight of stairs.</li>
+<li><strong>Bands on the faces</strong>: a course of the <strong>Accent</strong> block every 3, 5 or 8 courses. <strong>Corner ridges</strong>: the faces&#39; corners in the frame block. <strong>Capstone</strong> and <strong>Capstone size</strong>: the glowing bar block, gold, glass or the accent block, 3, 5 or 7 across (a tomb-world pyramid has its crystal and glowing ridges instead).</li>
+<li><strong>Decay</strong> (any pyramid): patches of the faces and outside walls in the <strong>Worn blocks</strong> part (Blocks), picked from the seed, and on the steep Nubian and tomb-world faces a slope missing here and there, always with a full block behind it. Nothing you walk on is touched.</li>
+<li><strong>Roof comb</strong> (temple): a pierced crest along the middle of the temple room&#39;s roof, in three tiers, each narrower than the one below, with glowing tops. The temple room keeps a flat roof for it, even with Pyramid roofs on.</li>
+<li>No service floors, massing, overhangs or stair towers on a pyramid. The <strong>Desert tomb</strong>, <strong>Tomb world</strong> and <strong>Jungle temple</strong> themes suit it. The faces and capstone use the <strong>Tower roofs</strong> and wall light bar blocks.
+<strong>Tomb</strong></li>
+<li>Floor 1 is the deepest level and the top floor the building on the surface. Each level has a <strong>stair hall</strong> where the stairs come down, a <strong>passage</strong> with side chambers off it and a <strong>pillared hall</strong>; the deepest ends in an <strong>antechamber</strong> and the <strong>burial chamber</strong>. Earth fills round and over the levels, so the schematic meets the terrain; use the Cut slider or Layers to see inside. Floors, odd room sizes, the basement and service floors don&#39;t apply.</li>
+<li><strong>Levels below ground</strong>: 1 to 4. <strong>Going down</strong>: <strong>descending corridors</strong> run each level on from the one above, further along the plot&#39;s longer side, down a flight at the end of its hall, with a <strong>way back</strong> (a spiral stair in a shaft) from the burial chamber up to a hut on the surface; on a short plot fewer levels fit. <strong>Stair halls</strong> stack the levels under the building, joined by flights in one stair hall.</li>
+<li><strong>Surface entrance</strong>: a <strong>mastaba</strong> (a hall with a sloped foot), a <strong>pylon gateway</strong> (two tall pylons either side of the front), a <strong>rock-cut front</strong> (the hall set into a mound of earth, its front open) or a <strong>pyramid</strong> (the hall under a pyramid roof).</li>
+<li><strong>Plan shape</strong>: straight, <strong>bent</strong> (each level&#39;s passage steps aside and back), or a <strong>cross-shaped</strong> burial chamber.</li>
+<li><strong>Well shafts</strong>: a pit 4 deep across each passage but the deepest, with a walkway over it. <strong>Crypt halls</strong>: each passage a gallery of small identical crypts. <strong>Tomb details</strong> (also for pyramids): corbelled passages and false doors; tomb passages always have lit niches. <strong>Sarcophagus</strong> (also for pyramids): a stone chest in the burial chamber, or in a pyramid&#39;s highest core with room for it. <strong>Serdab</strong> (also for pyramids): a closed cell against a wall of the largest chamber, with a statue looking out through a slit.</li>
+</ul>
+<p><strong>Pyramid extras</strong></p>
+<ul>
+<li><strong>Light slot</strong>: a glazed slot over the front doorway, in line with openings through the walls behind it, so light falls along the passage onto a lamp in the core&#39;s far wall. Not with a stair up the front, or on a temple, ziggurat or Nubian pyramid.</li>
+<li><strong>Outside stairs</strong> (step pyramid, temple and ziggurat): <strong>A stair up the front</strong> runs one straight stair up the middle of the south side, over each terrace, to the top floor, with a balustrade either side and lamps along it. It walls up any doorway it passes over. <strong>A stair up each side</strong> runs one up the middle of every face, as on El Castillo; each ground floor doorway behind one is kept open by a passage under the foot of the stair, along the wall, out to both sides of it. With <strong>Mirror both axes</strong> on, a step pyramid with an outside stair or a temple has a stair up each side, so the whole building is mirrored; mirrored front to back, it has stairs up the front and back. A temple always has at least the stair up the front. <strong>A triple stair</strong> (a ziggurat&#39;s, unless you set another) has one flight straight out from the front and one along the wall from either side, meeting under a gate on the first terrace, with one stair on up from there. Its terraces are at least two blocks deeper than a floor is high, whatever the Terrace depth, and the ground floor&#39;s front doorway is walled up behind it. With Mirror both axes on it is one straight stair up each side instead.</li>
+<li><strong>Entrance passage</strong>: a short corbelled passage, three blocks deep, out from the ground floor&#39;s south doorway (or its first outside doorway), lit, with two plug blocks hung in its roof.</li>
+<li><strong>Grand Gallery</strong> (true pyramid): a flight up the middle of each floor&#39;s south passage, out through its ceiling into the space under the faces and through an opening in the next floor&#39;s south wall, like the great stair of the Great Pyramid. It needs a passage running in from the middle of each floor&#39;s south wall; a warning says how many flights it could not fit.</li>
+<li><strong>Tomb details</strong>: corbelled ceilings along the corridors, lit niches set into their walls, and framed false doors on long outside walls of the rooms.</li>
+<li><strong>Hidden chamber</strong> (not with a basement): a sealed, lit chamber dug under the core, reached by a stair or ladder down from it.</li>
+<li><strong>Shafts</strong> (true and Nubian pyramids, not under a temple room): narrow lit channels out from the top floor&#39;s north and south walls towards the faces. <strong>Relieving chambers</strong> (true and Nubian pyramids with a capstone): stacked low gaps and beams over the top floor&#39;s core, under a pointed roof, hidden in the masonry.</li>
+</ul>
+<p><strong>Pavilions</strong></p>
+<ul>
+<li>The hallways branch out from the core without loops, so the ground between blocks always opens to the outside.</li>
+<li>Hallways are glass skybridges by default (a switch makes them ordinary hallways).</li>
+<li><strong>Floating bridges</strong> (2+ floors): no hallways on the ground floor. Each pavilion has its own door and stairs, and the bridges join them higher up.</li>
+</ul>
+<h3 id="districts">Districts</h3>
+<p>Several buildings with streets and open ground between them. Each building has its own front door. Here the room count means &quot;roughly how many buildings&quot;, and the corridor width sets the road width.</p>
+<table>
+<thead>
+<tr>
+<th>District</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Warehouse</strong></td>
+<td>Long warehouses on service yards, each with an office and a loading door.</td>
+</tr>
+<tr>
+<td><strong>Industrial</strong></td>
+<td>A wide main road with spur roads to factory halls, workshops and storage yards.</td>
+</tr>
+<tr>
+<td><strong>City</strong></td>
+<td>A street grid: towers, apartments, shops, parking lots, parks and plazas.</td>
+</tr>
+<tr>
+<td><strong>Village</strong></td>
+<td>A village green with a well and a hall, and cottages along winding paths.</td>
+</tr>
+<tr>
+<td><strong>Town</strong></td>
+<td>A market hall on a paved square, with shops round it.</td>
+</tr>
+<tr>
+<td><strong>Suburb</strong></td>
+<td>A main road with cul-de-sacs, houses with lawns and driveways, and a community centre.</td>
+</tr>
+<tr>
+<td><strong>Necropolis</strong></td>
+<td>A pyramid with its temples, satellite pyramids, mastabas and a sacred lake round it. See below.</td>
+</tr>
+</tbody></table>
+<ul>
+<li>The outdoor ground is paved in its own blocks: road, sidewalk, yard, grass, path and plaza.</li>
+<li><strong>Light poles</strong> stand on the curbs, evenly spaced about six apart, and flank doors. The Village has no roads, so it has no poles. Turn off &quot;Light poles in districts&quot; to hide all outdoor light in the ground instead.</li>
+<li>With 2+ floors each building rises on its own, with its own stairs. Narrow ones get a 3×3 spiral stair.</li>
+</ul>
+<p><strong>Necropolis</strong></p>
+<ul>
+<li>The main pyramid stands on the middle line, north of the plot&#39;s middle, half as wide as the plot&#39;s shorter side. It takes the <strong>Pyramid</strong> settings (plan, floor plan, outside stairs and extras) and the <strong>Outside entrances</strong>; only the pyramid has floors above the ground.</li>
+<li>Before its south face a <strong>mortuary temple</strong>, with doorways north and south, and a <strong>causeway</strong> from it to the <strong>valley temple</strong> at the plot&#39;s south edge, the way in. <strong>Walled causeway</strong>: a wall 3 high along each side, with lamps inside; off, a plain path.</li>
+<li><strong>Satellite pyramids</strong> (0 to 3): one-room squares under a pyramid roof, in a row east of the pyramid (west too if the east has no room). Mirrored side to side, each has a twin on the west.</li>
+<li><strong>Enclosure wall</strong>: none, single or double. A panelled wall 5 high a block in from the edge, a buttress every 4 blocks and a false door every 16 on its outside face; the valley temple stands in it as the gate.</li>
+<li><strong>Main pyramid</strong>: north of the plot&#39;s middle, or <strong>at the back of the plot</strong> with a longer causeway before it and the lake beside that. <strong>Mostly decoration</strong>: only the main pyramid has rooms; the satellites, mastabas and temples are solid, and the way in runs straight through the two temples.</li>
+<li><strong>Avenue</strong>: statues or obelisks every 4 blocks along both sides of the causeway, or <strong>obelisks in threes</strong> with the middle one taller. <strong>Sacred lake</strong>: a pool 2 deep behind the pyramid (beside the causeway when there is no room behind). <strong>Mastaba rows</strong>: one-room huts in rows wherever there is room, nearest the pyramid first, 40 at most.</li>
+<li>When something doesn&#39;t fit, it is left out with a note saying so: make the plot longer or wider. <strong>Mirror one axis</strong> mirrors it side to side; <strong>Mirror both axes</strong> mirrors the pyramid both ways and the rest side to side.</li>
+</ul>
+<h3 id="castle">Castle</h3>
+<p>A curtain wall round a bailey (the castle&#39;s courtyard), after real castles such as Harlech, Beaumaris and Bodiam.</p>
+<ul>
+<li><strong>Towers</strong> on every corner, and a <strong>gatehouse</strong> in the middle of the front (south) wall: a gate passage between two gate towers, with a doorway out and one into the bailey. On a narrow plot the gate goes straight through the wall without gate towers.</li>
+<li><strong>Castle plan</strong>:<ul>
+<li><strong>Keep and bailey</strong>: a keep stands in the bailey, joined to the gate by a path. The wall holds a passage, or rooms where it is 6 or more wide.</li>
+<li><strong>Quadrangle</strong>: no keep. Ranges of rooms (7 to 11 wide) run all round inside the wall, with doors into the courtyard, and a paved square in the middle.</li>
+<li><strong>Concentric</strong> (after Beaumaris and Harlech): two rings of walls, one inside the other. The outer ring is lower, with towers about as high as the inner wall and a plain wall passage; an outer ward of lawn, about 8 wide, runs between them. The inner ring has its own gatehouse in line with the outer one, and a keep or ranges of rooms inside (picked by the seed). Gate parts, the barbican and the moat go on the outer ring. It needs a plot of about 96 × 96 (more with a moat or barbican); on a smaller one you get a keep and bailey.</li>
+<li><strong>Two wards</strong> (after Caernarfon): a cross wall splits the bailey in two across the plot&#39;s long side, with waist towers where it meets the outer wall and a <strong>Middle Gate</strong> through it. The gate leads into the working ward, which has a great hall (with a kitchen and stores) against one wall; the keep stands in the far ward. On a long north–south plot the cross wall runs east–west and the middle gate lines up with the gate; on a wide plot it runs north–south and the gate is in the west ward&#39;s front wall. It needs a plot 84 or more long and 48 wide; on a smaller one you get a keep and bailey.</li>
+<li><strong>Picked from the seed</strong> chooses a keep and bailey or a quadrangle. Randomize also picks Concentric now and then on a big plot, and Two wards on a long one.</li>
+</ul>
+</li>
+<li><strong>Castle towers</strong>: round, square, or round corners with square gate towers. Round towers take the &quot;Roof of circular rooms&quot; setting, so they can have spires.</li>
+<li><strong>Floors</strong>: the keep rises all of them. The towers rise one fewer (all of them in a quadrangle), and the wall one fewer again. Each tower has its own stairs, and on the floor above the wall it has a doorway out onto the <strong>wall-walk</strong>, the wall&#39;s roof behind its battlements.</li>
+<li><strong>Gate and moat</strong> (each off until ticked):<ul>
+<li><strong>Gatehouse</strong>: the gate&#39;s doorways get a stepped arch. The outer one has a portcullis of bars, shown half raised with 3 clear blocks under it. Where the gatehouse has a floor above the gate passage, murder holes (bars) run down the passage&#39;s ceiling.</li>
+<li><strong>Barbican</strong>: a walled passage, one floor high, in front of the gate. The way in goes through it, and its battlemented roof is reached from the gatehouse. On a short plot the castle moves back to make room.</li>
+<li><strong>Moat</strong>: a ditch 3 deep and 3 or 4 wide all round the castle, one block in from the plot&#39;s edge, with stone banks and lights in its bed. <strong>Fill the moat with water</strong> fills it 2 deep, its top block left open below the kerb; the bank on the plot&#39;s edge holds it in, so nothing spills when you paste it, and the lights in the bed shine up through it. Without that the moat is left dry for you to fill once the castle is built. With a moat the schematic goes 3 blocks below the ground, with earth under the rest of the plot, so pasting it leaves no pit; place it 3 lower (WorldEdit&#39;s //paste allows for this).</li>
+<li><strong>Drawbridge</strong>: a lowered deck of boards on beams across the moat in front of the gate, with chains up to the gate&#39;s wall. Without it, a causeway of earth crosses the moat.</li>
+<li>The blocks for the portcullis, the drawbridge&#39;s deck, beams and chains show under Blocks when these are on. Every theme starts them as iron bars, spruce boards and logs, and chains.</li>
+</ul>
+</li>
+<li><strong>Towers and details</strong> (each off, or Auto, until set):<ul>
+<li><strong>Castle towers</strong> can also be <strong>eight-sided</strong>: square towers with their corners cut off at 45°.</li>
+<li><strong>Tower roofs</strong>: <strong>Auto</strong> leaves round towers to the &quot;Roof of circular rooms&quot; setting and gives the others battlements. <strong>Pointed</strong> puts a tall pointed roof on every tower, square and eight-sided ones too, in the &quot;Tower roofs&quot; block. <strong>Battlements</strong> gives every tower a flat battlemented top.</li>
+<li><strong>Pyramid roofs</strong> (under Details) put a pyramid on every square and eight-sided tower in place of a pointed roof or battlements; round towers keep theirs.</li>
+<li><strong>Flanking towers</strong>: a long wall gets a tower set into it (two on a very long one), standing out from the wall as far as the corner towers, so archers could shoot along it.</li>
+<li><strong>Machicolations</strong>: on the towers and gatehouse, the battlements stand one block out from the wall on a row of corbels.</li>
+<li><strong>Bartizans</strong>: a small turret with a pointed cap and arrow slits on each outside corner of a square tower&#39;s top.</li>
+<li><strong>Talus</strong>: a sloped foot, one block high, along the outside of the outer walls (not round the bailey), leaving doorways clear. With shapes off it is a row of stairs.</li>
+<li>These three are under Details, and work on every other building too (see there).</li>
+<li><strong>Grand entrance</strong> (under Details): pylons with lamps and a lintel at the castle&#39;s main doors only: the keep&#39;s or great hall&#39;s door, the outermost gate (the barbican&#39;s outer door, or the gate passage&#39;s) and a concentric castle&#39;s inner gate, where there is room and not in the moat. A castle where none of those has room gets them on the gate&#39;s inner side, facing the bailey.</li>
+<li><strong>Arrow slits</strong> and <strong>Cross slits</strong> are two more choices for Exterior windows, in every style: one block wide and 3 tall, the cross with a crossbar at the middle.</li>
+</ul>
+</li>
+<li>A castle has no service floors, overhangs or atrium. Its upper floors follow from its plan, so it has no per-floor plans.</li>
+<li>Any theme works. The <strong>Castle</strong> theme gives Twilight Forest castle brick, dark oak and lanterns.</li>
+</ul>
+<h3 id="other-layout-settings">Other layout settings</h3>
+<ul>
+<li>Footprint (width × length), room count, corridor width, doorway width, which sides get entrances.</li>
+<li>A core room or an open courtyard at the centre.</li>
+<li><strong>Seed:</strong> the same seed always gives the same plan. Shuffle it for a new variation.</li>
+<li>Leftover gaps become courtyards, glass-roofed or open.</li>
+</ul>
+<h3 id="room-shape">Room shape</h3>
+<ul>
+<li>Rectangular, circular, a mix, or a circular core only; or <strong>eight-sided</strong>, or a mix of eight-sided and rectangular.</li>
+<li>An eight-sided room is its rectangle with the corners cut off at 45°, each cut about 0.29 of the shorter side, so the eight sides come out near equal (a long room&#39;s two long sides stay longer). With shapes on, the cut walls are smooth 45° slopes. Eight-sided rooms have flat roofs, not domes.</li>
+<li>A long room becomes a stadium shape (straight sides, round ends).</li>
+<li>Only rooms at least 7 wide are made round.</li>
+<li>Each upper floor can have its own room shape. A round floor works best over a rectangular one.</li>
+</ul>
+<h3 id="odd-room-sizes">Odd room sizes</h3>
+<ul>
+<li>Off by default. When ticked, every room&#39;s floor is an odd number of blocks across, both ways, so it has a middle row and column: room to centre a multiblock&#39;s controller, a doorway or a floor design.</li>
+<li>Your other settings stay as they are. Instead:<ul>
+<li>an even footprint width or length is made odd, a block bigger (a block smaller at the largest size). The Plan summary shows the size it builds;</li>
+<li>walls move a block where a room needs it: the wall between two rooms moves (one grows a block, the other loses one), a corridor keeps its width and moves whole, and an outside wall moves out a block where there&#39;s room;</li>
+<li>where a wall can&#39;t move (the plot&#39;s edge, a road, or on an upper floor the walls below), the room gives up a block and the wall stays where it was, a block thicker.</li>
+</ul>
+</li>
+<li>Mirrored plans stay mirrored. Works with every layout style, upper floors, an atrium, massing and castles.</li>
+<li>In the rare case a room is still even, a warning says how many; try another seed or a slightly different footprint.</li>
+<li>Randomize turns it on for about one base in five. Lock it to keep it on or off.</li>
+</ul>
+<h3 id="room-sizes">Room sizes</h3>
+<p>In the Rooms list, each room has two boxes for its size inside the walls, <strong>width × length</strong> in blocks. Blank means as laid out (the box shows that size in grey); fill in one or both.</p>
+<ul>
+<li><strong>All rooms</strong> (top of the Rooms list): one size for every room at once. Every room is at least that size, on every floor; larger rooms keep theirs, and a room&#39;s own size wins. Rooms that can&#39;t reach it grow as far as they can, and the row and the notes under the figures say how many and which. Its padlock keeps the size when you Randomize; unlocked, Randomize clears it.</li>
+<li>Walls move until the room is that size: the blocks come from the rooms next to it, a corridor keeps its width, and a mirrored plan stays mirrored. The room keeps its name, colours and floor design.</li>
+<li>Walls never move so far that a room loses its doorway or a corridor is cut in two (this also applies to Odd room sizes).</li>
+<li><strong>Fit a machine</strong> fills in a size for a multiblock (3 × 3 up to 15 × 15): room for the machine, a one-block border for hatches and cables, and a walkway 3 wide round it, as Machine pads lays them.</li>
+<li><strong>↺</strong> puts the room back to the size it was laid out at.</li>
+<li>While you type a size, the room is outlined in the plan view.</li>
+<li>With Odd room sizes on, an even size is built a block larger, and the room says so.</li>
+<li>Where the rooms round it can&#39;t give enough, the plot grows: the plan is stretched along a line through the room, so the rooms and corridors that line crosses get longer and every other room keeps its size. The Plan summary shows the footprint it grew to. The plot never grows past 400 blocks, though the Width and Length boxes stop at 256; a room that still can&#39;t fit says what it got.</li>
+<li>The notes under the figures list any sized room that came out smaller than set, and say whether the plot is at its limit.</li>
+<li>If the plot is already at 400 blocks and a room still can&#39;t reach its size, a room next to it (one you haven&#39;t sized) may be removed to make space. The sized room&#39;s row and the notes under the figures say which room went, so you know why the room count went down; make the size smaller to get it back.</li>
+<li>Randomize keeps to 300 blocks: a room size that would grow a plot past 300 makes it try another base, and it says so when none of its tries fits.</li>
+<li>On a mirrored plan the plot grows on both sides of the mirror line. A room&#39;s mirror images take its size, and their rows say so; if you size two mirror images differently, the first room&#39;s size wins.</li>
+<li>On an upper floor, a room that needs more room than the floor below gives makes the ground floor grow under it; most then get their size, and a row says when one couldn&#39;t.</li>
+<li>In a district, each building of two rooms or more has its own row above its rooms: give it a width × length inside, wall to wall. It gets deeper or shallower as one, moving its back wall onto lawn or yard (or the district grows), and its largest room takes up a change in length. Rooms in a district can be sized too, and the district grows to fit; roads keep their width.</li>
+<li>Castle towers and stair towers keep their fixed sizes.</li>
+</ul>
+<h3 id="roofs-of-round-rooms">Roofs of round rooms</h3>
+<table>
+<thead>
+<tr>
+<th>Roof</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Flat</td>
+<td>A plain ceiling.</td>
+</tr>
+<tr>
+<td><strong>Dome</strong></td>
+<td>A hemisphere with a glass oculus, at most 20 tall. Only on round rooms with nothing above.</td>
+</tr>
+<tr>
+<td><strong>Wizard tower spire</strong></td>
+<td>A tall curved cone with a brim and a glowing finial. Built from the <strong>Tower roofs</strong> block, or each room&#39;s accent colour if that&#39;s unset.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="2-floors">2 Floors</h2>
+<ul>
+<li>1 to 8 floors. Each upper floor can have its own plan (style, room count, variation) or repeat the floor below.</li>
+<li>Outside doors are on the ground floor only.</li>
+<li>An upper floor smaller than the one below leaves a <strong>roof terrace</strong> with a parapet.</li>
+<li>Upper-floor rooms stay usable: slivers are dropped, and rooms smaller than 4 × 4 or 20 blocks join a neighbour.</li>
+<li>Floors below the top share one clear height. The top floor uses the room, core and corridor heights.</li>
+</ul>
+<p><strong>Stairs between floors</strong></p>
+<ul>
+<li>At least one two-wide staircase joins each pair of floors.</li>
+<li>If none fits, the planner tries other variations, then a 3×3 spiral, then a ladder (and tells you).</li>
+<li>Each flight has its own stairwell. Its open side is railed, the opening above is railed, and the space under it is filled in.</li>
+</ul>
+<p><strong>Atrium (optional):</strong> an open octagonal well over the core, rising through the floors you choose. Each floor gets a railed gallery round it, and a skylight covers the top.</p>
+<p><strong>Massing (optional, 2 floors or more, single-building styles):</strong> shapes the building&#39;s height so it reads as several volumes instead of one box. The core (or, if the core is small, the largest room) rises all the floors and steps back near the top. The rest rise less, with roof terraces where a part is lower than its neighbour:</p>
+<ul>
+<li><strong>Stepped terraces</strong>: the floors step back in even terraces from the core to the edges, like a ziggurat.</li>
+<li><strong>Hero tower</strong>: a tall core over a low podium (about a third of its height), with deeper setbacks at the top.</li>
+<li><strong>Skyline</strong>: the biggest rooms rise nearly as high as the core, mid-sized rooms about halfway, small rooms stay one floor.</li>
+</ul>
+<p>Every raised part is joined to the core through parts at least as tall, so each floor is one building with stairs to all of it. Smaller volumes get fewer, bigger rooms so a flight of stairs fits. With an atrium, the well stops a floor below where only the core rises on. Floors still set the full height: massing only takes height away. Randomize gives buildings of 3 floors or more a massing style about half the time.</p>
+<p><strong>Stair towers (optional, 2 floors or more; cross, ring, spine and campus grid):</strong> the stairs move out of the building into towers that stand out from its outer walls, so the rooms keep their floor for machines and a long wall gets a rhythm. Choose <strong>One</strong>, <strong>Two</strong> or <strong>Four</strong>.</p>
+<ul>
+<li>Each tower is 7 × 7 inside, standing out 8 blocks from a straight stretch of outer wall at least 9 long, clear of the building&#39;s own doorways. A doorway 3 wide joins it to the room or passage behind on every floor.</li>
+<li>A spiral stair in the middle of each tower joins every floor it stands on, carried straight on up, with floor all round it (the tower&#39;s corners stay square). The rooms then have no stairs of their own; a floor the towers don&#39;t reach is joined inside as usual, and a basement keeps its own stairs.</li>
+<li>A tower rises as high as the wall behind it: a massing setback stops it. On the top floor it is as tall as the space behind its doorway.</li>
+<li>The towers are spread out: the first in the middle of the longest stretch of wall, each next as far from the others as it can be. A mirrored plan gets them in mirrored sets.</li>
+<li>They stand outside the footprint, so the schematic is 16 wider and longer. With stair towers the floors don&#39;t overhang. If no tower fits, the planner says so and the stairs stay inside.</li>
+<li>Randomize gives about one in four of these buildings 1, 2 or 4 stair towers.</li>
+</ul>
+<hr>
+<h2 id="overhangs-and-pillars">Overhangs and pillars</h2>
+<p>Upper floors may reach up to 6 blocks past the ground floor&#39;s outline. Pillars carry the overhang to the ground.</p>
+<p><strong>Where pillars go</strong></p>
+<ul>
+<li>At each sharp outer corner of the overhang (a 45° cut corner counts as one).</li>
+<li>Along each outer wall, evenly spaced as near the <strong>pillar spacing</strong> (4–16, default 8) as fits.</li>
+<li>Under wider spans, so no part of the overhang is far from a pillar.</li>
+<li>Pillars mirror wherever the floors mirror, and are never closer than half the spacing.</li>
+</ul>
+<p><strong>How they look</strong></p>
+<ul>
+<li>Each pillar gets a wider <strong>plinth</strong> and <strong>capital</strong>, in the pillar cap block, but only if they fit whole under the floor above.</li>
+<li>If they don&#39;t fit, the pillar moves up to 2 blocks inwards. Failing that, it stays a plain column. <strong>No plinth is ever half built.</strong></li>
+<li>With sloped shapes on, pillars 6+ tall get sloped plinths and capitals, and pillars 7+ tall get a glowing band.</li>
+<li>Each theme picks matching shaft and cap blocks.</li>
+</ul>
+<hr>
+<h2 id="service-basement">Service basement</h2>
+<p>An open level under the whole building for cables, pipes and ducts.</p>
+<ul>
+<li>Clear height 2–16 blocks. The main floor is its ceiling.</li>
+<li>Solid outer walls with lights, and pillars only under wall junctions, so long runs stay clear.</li>
+<li>Walkways run under the corridors. A two-wide staircase leads down from the ground floor.</li>
+<li>It has its own floor, wall and pillar blocks.</li>
+<li><strong>Fill around the basement with earth</strong> (off by default): fills the plot outside the building with dirt below ground level and grass at it, so the paste meets your terrain without a pit. Only air outside the building is filled.</li>
+</ul>
+<p><strong>Crypt levels below ground</strong> (0 to 4; none until you add them; every layout style but the Tomb, which has its own levels): levels 5 high under the ground floor, or under the basement if there is one. Long galleries run between rows of small crypts, 3 by 3 each with a framed doorway and a lamp in the back wall, for single machines or storage; more crypts line the outer walls. A two-wide staircase leads down to each level. Separate buildings (in a town, say) each get their own where a room has space for the stairs; the others get none, and the page says so when fewer levels fit than you asked for. The earth fill goes round them, and under the buildings without them. A pyramid&#39;s hidden chamber gives way to them.</p>
+<hr>
+<h2 id="service-floors">Service floors</h2>
+<p>A crawl space between each pair of floors (2+ floors), for cables and pipes.</p>
+<ul>
+<li>Clear height 2–6 blocks.</li>
+<li>From outside it looks like the building&#39;s own walls, without light bars: a plain band between the floors.</li>
+<li>Lights in its floor light both the crawl space and the room below.</li>
+<li>A ladder runs up into it, and the stairs pass straight through.</li>
+<li>The Layers view calls these &quot;service floor between floors 1 and 2&quot;, and so on.</li>
+</ul>
+<hr>
+<h2 id="3-heights-and-floor-designs">3 Heights and floor designs</h2>
+<ul>
+<li>Ceiling heights for rooms, the hub and corridors, plus doorway height.</li>
+<li><strong>24 floor designs</strong>, after common Minecraft floor patterns: checkerboards, borders, stripes, chevrons, a compass star, a rosette, basket weave and more. &quot;Mixed&quot; gives each room its own, and each room can pick its own in the Rooms list.</li>
+<li><strong>Machine pads</strong> lays out square pads for multiblocks: each pad in the second tone, framed by a one-block accent border for hatches, cables and pipes, with walkways at least 3 wide between pads and 2 at the walls. Lights go only in the walkways. <strong>Machine pad size</strong> offers 3, 5, 7, 9, 11 or 15 or <strong>Auto</strong>: a size that grows with your <strong>My progress</strong> tier (5 up to T3, 7 up to T6, 9 up to T8, 11 up to T11, 15 after; 7 with none set), smaller where a room is too small. Rooms too small for a pad get an accent border.</li>
+<li>Each design is centred on its room.</li>
+<li>Room lights sit on an even grid. A light that can&#39;t go on the grid is hidden in the design as a glowing block instead, so the pattern isn&#39;t broken.</li>
+<li><strong>Details:</strong> windows, pillars, accent bands, roof parapet and courtyard roof lights.</li>
+<li><strong>Corbelled corridor ceilings</strong> (off until ticked; any style): along the walls of every corridor 4 or more blocks high, the top of the corridor steps in twice, first a row of upside-down stairs, then a row of base blocks with upside-down stairs beside them. Corners are filled solid. Over stairs the headroom stays clear. Pyramids and tombs also get them with Tomb details.</li>
+<li><strong>Battlements</strong>: merlons (raised blocks) along the parapet with gaps (crenels) between them: 1 and 1, 2 and 1, or 3 and 2. Every third merlon holds a lamp, which lights the roof behind it. Battlements stand on a square roof edge, in place of the 45° cut. <strong>On castles only</strong> (the default) gives castles 1 and 1 and leaves every other building with its plain parapet.</li>
+<li><strong>Machicolations</strong>, <strong>Bartizans</strong> and <strong>Talus</strong> (each off until ticked): on a castle they work as under Castle above. On any other building (Randomize gives other buildings machicolations and a talus now and then, but bartizans only on castles; tick them by hand to have them anywhere):<ul>
+<li><strong>Machicolations</strong>: all round the outside of the roof (and of each terrace where a floor above is smaller), the parapet stands one block out from the wall on a row of corbels, in place of the 45° cut. It needs no Roof parapet ticked.</li>
+<li><strong>Bartizans</strong>: a small turret with a pointed cap and arrow slits on each square outside corner of the roof, where two straight walls 4 or more long meet. The steps of a circular room&#39;s wall get none.</li>
+<li><strong>Talus</strong>: a sloped foot, one block high, along the outside of the outer walls, leaving doorways clear. Not inside courtyards.</li>
+</ul>
+</li>
+<li><strong>Talud-tablero plinth</strong> (off until ticked; any style, castles too): along the outside of the ground floor&#39;s outer walls, a band 4 high as on the terraces of Teotihuacan: a sloped course (the talud), a moulding course of the frame block, the wall itself showing as the panel (the tablero), and a frame cornice. It stands in front of windows and light bars; each run ends in a full post a cell before a doorway or a corner, so no slope ends open. It takes the talus&#39;s place when both are ticked, and the plot grows by a block where the building reaches its edge. Not round courtyards or a castle&#39;s bailey.<ul>
+<li>Where the building comes right up to the plot&#39;s edge, the plot grows by 2 blocks each side (1 without bartizans) to make room for them, so the footprint is that much bigger.</li>
+</ul>
+</li>
+<li><strong>Pyramid roofs</strong> (None until set): a square pyramid roof, rising one block for each block in, on every tower that isn&#39;t round (a castle&#39;s square and eight-sided towers, and stair towers) and on a core room that isn&#39;t round, wherever nothing is built above it. <strong>Smooth</strong> builds it from framed slopes, with hip pieces at the corners (stepped while shapes are off). <strong>Stepped</strong> builds it as steps of full blocks, like a step pyramid. A ridge, or a piece that wouldn&#39;t meet its neighbours cleanly, is a full block. The room inside is open up into the roof, with a ledge of ceiling along its walls, and an odd-sized top gets a finial with a glowing tip. The roof is the &quot;Tower roofs&quot; block, or each room&#39;s accent colour while that is unset. It takes the place of a pointed roof, battlements, a parapet or bartizans on that room.</li>
+<li><strong>Grand entrance</strong> (off until ticked; not on districts, but on castles: see Castle above): a pylon 3 × 3 either side of each outside doorway, rising 3 blocks above the wall, with a lamp on its front and a finial on top, and a lintel across the front. The plot grows by up to 4 blocks each side to make room. Where an upper floor overhangs a doorway, that doorway gets none.</li>
+<li><strong>Roof comb on the core room</strong> (off until ticked; any style): a pierced crest, as on a Maya temple, on the flat roof of each building&#39;s core room, on the highest floor it reaches with nothing built over it (or, with no core room, on each of its largest rooms). Three tiers along the room&#39;s longer side, each 2 shorter at each end than the one below, every other block of each tier&#39;s middle course open, each tier&#39;s top course glowing (the light bar block). Over a room an even number of blocks across it is two blocks thick, so a mirrored plan stays mirrored. Not over round rooms or pyramid roofs; a temple&#39;s temple room has its own Roof comb setting under Pyramid.</li>
+<li><strong>Obelisks</strong> (None until set; any style): a plinth of the base block, a shaft of the pillar block and a glowing tip (the light bar block), 7 high.<ul>
+<li><strong>One alone</strong>: in the middle of each open stretch of plaza, lawn or yard and of each open courtyard. Where the middle falls between two blocks, a pair stands either side of it instead, so a mirrored plan stays mirrored.</li>
+<li><strong>Three together</strong>: three in a row, 3 apart, along the stretch&#39;s longer side, the middle one 9 high.</li>
+<li><strong>A pair before each door</strong>: one either side of each outside doorway, 2 out from the wall (further where an upper floor overhangs the doorway) and 2 beyond the opening. On a single building the plot grows by 3 to make room.</li>
+<li>They need open ground 3 across, clear of doorways, water and roads, and open sky above. Where none fits, a note says so.</li>
+</ul>
+</li>
+<li><strong>Perimeter wall</strong> (off until ticked; not on castles): a wall along the plot&#39;s edge, 4 high, with taller posts with lamps at the corners and every 8 blocks, and one gate with taller posts and, if it is 9 wide or less, a lintel.<ul>
+<li>On a single building the plot grows to leave 10 blocks round it; the ground inside the wall is a paved, lit yard, with a walk from the gate to the entrance.</li>
+<li>On a district the plot grows by up to 2 blocks; the gate is where a road meets the edge (else a path, else the middle of the south side), and the streets carry on through it.</li>
+<li><strong>Panelled wall with false doors</strong> (with the wall; off until ticked): the wall as a pharaoh&#39;s enclosure. A buttress of the pillar block stands a block higher every 4 blocks, counted from the middle of each side, every other one with a lamp; every 16 blocks a false door fills the panel between two of them (two posts and a lintel of the frame block round an accent panel). The gate stays as it was, and no false door is cut short by it.</li>
+<li><strong>Bent approach</strong> (with the wall, on single buildings): the gate is moved along the wall, so the walk runs along the wall and turns before the door.</li>
+</ul>
+</li>
+<li><strong>Causeway between two buildings</strong> (districts other than castles and the Necropolis; off until ticked): a paved way raised a block, as wide as the doorways it joins (3 to 5), from one building&#39;s outside doorway to another&#39;s, with a wall and a lamp every 6 blocks along each side. The ground just before each doorway stays level and open at the sides. Where it crosses a street or a path the walls stop and steps go up on each side, and street lamps in its way give place to its own. It takes the largest buildings that are not far apart where most of the way can be walled; in a city, where nearly all the ground is street, much of it may be open steps. A mirrored plan gets the mirror image too. When there is no room, the page says so.</li>
+<li><strong>Water</strong> (off until ticked): still water, 2 deep with its top flush with the ground, in a coping of the base block. Every block of it is held in by water or a solid block on each side and below, and none comes within 2 of the plot&#39;s edge, so it stays put when the schematic is pasted. The schematic goes 2 blocks below the ground (place it 2 lower; WorldEdit&#39;s //paste allows for this).<ul>
+<li><strong>Pools</strong>: one in each plaza, and in a single building&#39;s walled yard, as big as fits 2 clear of everything else (at most 7 by 21), with a <strong>fountain</strong> (a column with a lamp on top) in the middle of one 5 or more across.</li>
+<li><strong>Canals</strong>: on a lawn 7 by 13 or more (after 2 clear all round), a canal 3 wide down its length with a <strong>footbridge</strong> across the middle: a deck over the water with railings along both sides. A smaller lawn (5 by 5 or more) gets a pond.</li>
+<li><strong>Courtyard pools</strong>: each open courtyard of the ground floor is filled.</li>
+<li>Each feature keeps 3 clear of doorways and clear of light poles and posts. On a mirrored plan each one is mirrored.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="4-blocks-and-themes">4 Blocks and themes</h2>
+<p><em>For a short illustrated walk-through of the colour finder, palette generator and gradients, see <a href="colours.html">COLOURS.md</a>.</em></p>
+<ul>
+<li>About <strong>21,700 blocks</strong> from the pack (vanilla, Chipped, Chisel, Rechiseled, Create, Immersive Engineering, Macaw&#39;s and many more), named as the game names them. Search, filter by group, or type any block id, such as <code>minecraft:stone</code>.</li>
+<li>Each block shows the texture the game draws on its side. Tags in the picker mark glass, blocks that aren&#39;t full blocks, block entities, blocks whose sides differ, and the few whose colour is still a guess.</li>
+<li>Every part of the build has its own block: walls, floor, ceiling, lights, glass, stairs, railings, slopes, pillars and more.</li>
+<li>Stairs are turned the right way automatically.</li>
+<li>Each room can have its own name and accent colour.</li>
+<li><strong>Glowing blocks:</strong> any full block can be made glowing (light 15, same look). In game it is a Framed Cube: place it, right-click it with the block, then with glowstone dust. The picker tags the few blocks FramedBlocks can&#39;t take the look of <em>no slopes</em>.</li>
+<li><strong>Blocks that fall</strong> (sand, gravel, concrete powder) are tagged <em>falls</em>: on a floating base they need something under them.</li>
+</ul>
+<h3 id="my-progress">My progress</h3>
+<p>Set <strong>My progress</strong> to the OneBlock tier you&#39;ve unlocked (T0 Beginnings to T15 Monolith). Blocks you can&#39;t make yet stay in the picker, greyed out and tagged with the tier they need; each theme shows its tier; <strong>Adapt to my tier</strong> swaps a theme&#39;s later blocks for the nearest you can make; the colour tools have an <strong>I can make it</strong> filter; Randomize keeps to themes you can build; and the results warn about blocks past your tier. Tiers come from the pack&#39;s recipes and OneBlock drops; see <a href="colours.html#4-blocks-for-your-progress">COLOURS.md, section 4</a>.</p>
+<h3 id="finding-a-block-by-colour">Finding a block by colour</h3>
+<p>In the block picker, switch to <strong>By colour</strong>. Pick a colour, type a hex code, or click <strong>Use the current block&#39;s colour</strong>. The list shows the closest blocks first, each tagged with how close it is (same colour, very close, close, near or far). Filter chips narrow the list: full blocks only, no glass, no lights, no block entities, same on all sides, real colours only, building blocks only (concrete, stone and brick, wood, Chisel, Chipped, Rechiseled and vanilla), and no ores or novelty blocks.</p>
+<h3 id="palette-generator">Palette generator</h3>
+<p>Click <strong>Palette generator…</strong> at the end of the theme presets to make a palette from one colour:</p>
+<ol>
+<li><strong>Start from:</strong> pick a colour, type a hex code, use the walls&#39; colour, or start from a block (the walls then keep that block).</li>
+<li><strong>Scheme:</strong> <strong>Shades</strong> (one hue, lighter and darker), <strong>Analogous</strong> (the hue and its neighbours), <strong>Complementary</strong> (the opposite hue for the accents) or <strong>Triad</strong> (three hues round the wheel). <strong>Contrast</strong> sets how far apart in lightness the parts are.</li>
+<li>The planner chooses a block for each part: walls, floors, aisles, ceilings, pillars, base, skirting, door frames, accent, slopes, support pillars, basement and stairs. On pale walls the details step darker, and on dark walls they step lighter. The accent stands out in the scheme&#39;s second hue. Blocks come from the <strong>Choose blocks from</strong> filters; by default these are building blocks that look the same on all sides.</li>
+<li>Click any block to choose another one. Untick a part to keep the theme&#39;s own block. <strong>Try other blocks</strong> swaps in other blocks nearly as close to each colour.</li>
+<li><strong>Gradients:</strong> tick a part to blend it from its new block toward the accent. You can fine-tune it afterwards in the gradient list.</li>
+<li><strong>Apply to (theme)</strong> gives the ticked parts their new blocks. The theme&#39;s lights, light bars, glass, railings, trim and ground stay as they were. The Blocks summary then reads, for example, &quot;White lab, new palette&quot;. <strong>Undo</strong> brings back the blocks you had before.</li>
+</ol>
+<p>The preview shows the palette on a two-storey wall, with its doorway, pillars, accent band and floor. The generator remembers your last choices.</p>
+<h3 id="gradients">Gradients</h3>
+<p>Under <strong>Gradients</strong>, each part of the build can blend from one block to another instead of using one block:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it covers</th>
+<th>Can run</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Walls</strong></td>
+<td>The plain wall between stripes, bars and pillars, and the slopes beside it</td>
+<td>Up each storey, up the whole build, over the whole outside, one step per floor, west to east, north to south</td>
+</tr>
+<tr>
+<td><strong>Tower walls</strong></td>
+<td>The walls of round rooms and the slopes beside them (shown when the plan has round rooms)</td>
+<td>Up each tower on its own, up the whole build, up each storey, one step per floor</td>
+</tr>
+<tr>
+<td><strong>Floors</strong></td>
+<td>The plain floor around the floor design</td>
+<td>Out from the middle of each room, one step per floor, west to east, north to south</td>
+</tr>
+<tr>
+<td><strong>Ceilings and roofs</strong></td>
+<td>The flat ceiling and roof</td>
+<td>As floors</td>
+</tr>
+<tr>
+<td><strong>Domes</strong></td>
+<td>Domes over round rooms (shown with dome roofs)</td>
+<td>Up each dome, out from the middle</td>
+</tr>
+<tr>
+<td><strong>Tower roofs</strong></td>
+<td>Wizard tower spires (shown with spire roofs)</td>
+<td>Up each spire</td>
+</tr>
+</tbody></table>
+<p>Click a part to open the gradient maker:</p>
+<ol>
+<li><strong>Blend between:</strong> the start block is the part&#39;s current block, and the end block is a suggestion. Click either to choose another one; the picker opens by colour. <strong>+ Middle block</strong> adds up to two blocks in between.</li>
+<li><strong>Steps:</strong> 2 to 16. The planner fills the steps between with the blocks closest to each mixed colour, never using a block twice. If no block is close enough, the band beside it gets wider. Click a step to choose its block yourself.</li>
+<li><strong>Blend:</strong> <strong>Bands</strong> gives even stripes. <strong>Dither</strong> mixes neighbouring steps in a fine, even pattern. <strong>Noise</strong> mixes them at random, the same each time for the same seed.</li>
+<li><strong>Choose steps from:</strong> the same filters as the colour finder. <strong>Same families only</strong> keeps to the start and end blocks&#39; own families, such as planks to planks.</li>
+<li>The preview shows the gradient with the blocks&#39; textures. Click <strong>Apply</strong>, or <strong>Remove gradient</strong> to go back to one block.</li>
+</ol>
+<p><strong>Over the whole outside</strong> (walls only) runs one gradient from the ground to the roof over the entire outside of the building. The outside base, skirting, corner pillars, roof edge and parapet join the walls, so the stripes between floors don&#39;t break it up. Round towers join in too, unless <strong>Tower walls</strong> has its own gradient. Inside walls follow the same run by height. Sloped edges and corners follow the gradient too; light bars, windows and accent bands keep their own blocks.</p>
+<p>Gradients only change each part&#39;s own plain blocks. Stripes, light bars, trim, cut shapes and lights stay, and mirrored plans stay mirrored. Gradients are saved in projects and share links.</p>
+<h3 id="themes">Themes</h3>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Tier</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>White lab</td>
+<td>T1</td>
+<td>White concrete, cyan neon</td>
+</tr>
+<tr>
+<td>Neo lab</td>
+<td>T1</td>
+<td>Dark concrete, magenta neon</td>
+</tr>
+<tr>
+<td>Dark industrial</td>
+<td>T3</td>
+<td>Black and gray concrete, stainless steel, orange neon</td>
+</tr>
+<tr>
+<td>Timber hall</td>
+<td>T1</td>
+<td>Spruce, dark oak, stone lamps</td>
+</tr>
+<tr>
+<td>Stone keep</td>
+<td>T1</td>
+<td>Stone brick and cobblestone</td>
+</tr>
+<tr>
+<td>Castle</td>
+<td>T2</td>
+<td>Tuff brick, dark oak, lamps</td>
+</tr>
+<tr>
+<td>Nether fortress</td>
+<td>T3</td>
+<td>Nether brick, blackstone, glowstone</td>
+</tr>
+<tr>
+<td>End city</td>
+<td>T6</td>
+<td>Purpur, end stone, violet light</td>
+</tr>
+<tr>
+<td>Arcane sanctum</td>
+<td>T3</td>
+<td>Sourcestone, soulwood, amethyst</td>
+</tr>
+<tr>
+<td>Alchemist&#39;s tower</td>
+<td>T1</td>
+<td>Cobble bricks, dark oak, copper</td>
+</tr>
+<tr>
+<td>Brass observatory</td>
+<td>T2</td>
+<td>Stone brick, spruce, brass</td>
+</tr>
+<tr>
+<td>Tidecaller</td>
+<td>T3</td>
+<td>Cobble tiles, prismarine, sea lanterns</td>
+</tr>
+<tr>
+<td>Industrial</td>
+<td>T2</td>
+<td>Sheet metal, steel, hazard stripes</td>
+</tr>
+<tr>
+<td>Research lab</td>
+<td>T4</td>
+<td>White panels, quartz, sea lanterns</td>
+</tr>
+<tr>
+<td>Space station</td>
+<td>T2</td>
+<td>Gray panels, dark glass, blue light</td>
+</tr>
+<tr>
+<td>Steam era</td>
+<td>T2</td>
+<td>Brick, copper, wooden floors</td>
+</tr>
+<tr>
+<td>Cityscape</td>
+<td>T1</td>
+<td>Raw concrete, asphalt, yellow light</td>
+</tr>
+<tr>
+<td>Warehouse</td>
+<td>T1</td>
+<td>Sheet metal, concrete floors</td>
+</tr>
+<tr>
+<td>Utopia</td>
+<td>T4</td>
+<td>White concrete, quartz, green light</td>
+</tr>
+<tr>
+<td>Deep bunker</td>
+<td>T3</td>
+<td>Deepslate, blackstone, blue light</td>
+</tr>
+<tr>
+<td>Desert tomb</td>
+<td>T1</td>
+<td>Sandstone and gold</td>
+</tr>
+<tr>
+<td>Tomb world</td>
+<td>T3</td>
+<td>Dark tiles, crying obsidian, green light</td>
+</tr>
+<tr>
+<td>Jungle temple</td>
+<td>T2</td>
+<td>Limestone and mossy stone</td>
+</tr>
+</tbody></table>
+<p>With <strong>Each room gets its own accent colour</strong> on, each room takes another colour of the theme&#39;s accent block. The four magical themes rotate through amethyst, copper, brass and prismarine.</p>
+<hr>
+<h2 id="5-angles">5 Angles</h2>
+<p>Uses FramedBlocks slopes, which take the look of the block you choose. Each option can be switched off, or you can turn shapes off altogether.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Chamfered ceilings</strong></td>
+<td>A slope along the top of every wall.</td>
+</tr>
+<tr>
+<td><strong>Neon trim</strong></td>
+<td>A glowing strip just under the chamfers, inside and out.</td>
+</tr>
+<tr>
+<td><strong>Angled room corners</strong></td>
+<td>A full-height slope across each corner, so rooms read as octagons. The skirting, accent bands and neon trim run round the corner in their own blocks.</td>
+</tr>
+<tr>
+<td><strong>Cut outside edges</strong></td>
+<td>Outside walls and corners cut at 45° from ground to roof.</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Continuous slopes:</strong> chamfers run on round curves and steps without breaks. A break that is left over shows as a warning, and <strong>Slope seams</strong> in the Layers view marks it.</li>
+<li>Randomize skips bases with breaks unless <strong>Allow slope seams</strong> is on.</li>
+<li>Light passes through slopes, as it does in game.</li>
+</ul>
+<hr>
+<h2 id="7-lighting">7 Lighting</h2>
+<ul>
+<li><strong>No light sources at all</strong> builds the base with nothing that gives light, whatever the theme picks:<ul>
+<li>no light blocks, no light poles, no auto-lighting, and nothing glowing;</li>
+<li>a light block the theme would place becomes the plain block around it (a floor light becomes floor);</li>
+<li>glowing bars and trim stay, as plain blocks;</li>
+<li>the switches that place lights are greyed out while it&#39;s on;</li>
+<li>the dark spots are listed as a note, and Randomize doesn&#39;t throw a base out for them.</li>
+</ul>
+</li>
+<li>Light is simulated block by block, the way Minecraft spreads it.</li>
+<li>The Layers view marks any floor block in full darkness (light 0), where mobs can spawn.</li>
+<li><strong>Add floor lights at any dark spots</strong> (auto-lighting) first lights open outdoor ground on a diagonal grid 12 apart (counted from the plot&#39;s edges, so a mirrored plan gets mirrored lights), then lights the darkest spot again and again until none are left, however many that takes. It makes the floor block there glow rather than adding a lamp, so the light hides in the floor. A dark stair step is lit from the floor beside it.<ul>
+<li>It lights <strong>roofs and terraces</strong> too: the open tops of the building, the roofs of lower parts in the massing styles, tower tops and wall-walks. Roofs get the same diagonal grid 12 apart first, then the darkest roof spots are filled in, each light a glowing roof block. On a mirrored plan each roof light has its mirror image. Glass, slopes and the tops of parapets, merlons and bartizans don&#39;t count as roof to walk on, so they get no light.</li>
+<li>The light is worked out for the open air above the top of the building too, so even the highest roof is checked.</li>
+</ul>
+</li>
+<li><strong>Vertical light bars on walls</strong> are spaced along each straight stretch of wall on its own, from corner to corner or corner to door frame: evenly, mirrored about its middle, never more than the light spacing apart. Windows sit between them. The bars stop under the top band (neon trim or accent band), which runs unbroken along the wall.</li>
+<li><strong>Glowing lights in domes</strong> (on by default) keep domes and spires lit inside.</li>
+<li><strong>Lamps in roof parapets</strong> (off by default): a lamp in the parapet every light spacing, so the roof and its terraces (the roofs of lower parts of a massing style, say) are lit from their edge and no lamp stands where you walk. With battlements, the lamps go in the merlons, the nearest whole number of merlon patterns apart. It needs a parapet: a roof parapet, battlements or machicolations. Where the roof&#39;s edge is cut at 45° there is no parapet to hold them. Auto-lighting lights whatever of the roof the lamps leave dark.</li>
+<li><strong>Glowing ridge lines on outside corners and roof edges</strong> (off by default; any style): the neon trim on the outside. Each outside corner where two straight walls meet glows in its own blocks from the ground to the top of its wall, and so is the top block of every outside wall with nothing over it (the roof edge, the parapet or the merlons). The steps of round and eight-sided walls stay plain at the corners. Glass, lamps and shapes with no glowing version keep their block. No light sources turns it off.</li>
+<li><strong>Lit niches in corridor walls</strong> (off by default; any style): a lamp set into the walls of each corridor 5 or more blocks high, at the third block up with a frame block over it, every 4 blocks along a straight wall (counted from the middle, so a mirrored plan gets mirrored niches). Never beside a doorway, nor in a window, a light bar or an accent band. Tomb passages always have niches, and pyramids get them with Tomb details.</li>
+<li>A chart shows how well lit the air is at each height.</li>
+</ul>
+<hr>
+<h2 id="views">Views</h2>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Layers</strong></td>
+<td>One layer at a time, from above. Hover to see world coordinates. <strong>Chunk borders</strong> draws the 16 × 16 chunk grid with labels.</td>
+</tr>
+<tr>
+<td><strong>3D</strong></td>
+<td>An isometric view you can turn and cut away by height. With <strong>Machine pads</strong>, <strong>Machines</strong> draws blue outlines of the pack&#39;s multiblocks (Immersive Engineering, Mekanism) on the pads (shown here and in Free view only, never exported), picked to fit each pad and the clear height above it and no later than your <strong>My progress</strong> tier. Lower <strong>Cut at</strong> to see inside.</td>
+</tr>
+<tr>
+<td><strong>Free view</strong></td>
+<td>The build in WebGL from any angle. Drag to turn, right-drag or Shift-drag to move, scroll to zoom, double-click to reset. Needs WebGL 2. <strong>Lighting</strong> shades it by block light, as it looks at night, so dark corners stand out.</td>
+</tr>
+<tr>
+<td><strong>Materials</strong></td>
+<td>Block counts and stack counts.</td>
+</tr>
+</tbody></table>
+<p><strong>Stats</strong> under the view: footprint (and its size in chunks), height, rooms, blocks, darkest floor light and dark spots. The chunk count is how many chunks the build touches at its placement, which matters for chunk loaders.</p>
+<hr>
+<h2 id="9-placement-and-export">9 Placement and export</h2>
+<ul>
+<li><strong>Placement:</strong> the world coordinates of the main floor&#39;s north-west corner. With a basement, the planner also tells you the schematic&#39;s bottom Y.</li>
+<li><strong>Facing:</strong> as planned, or turned 90° clockwise, 180° or 90° anticlockwise. The export comes out already turned, slopes, stairs and ladders included. The views stay north-up, but coordinates and chunk borders follow the facing.</li>
+<li><strong>Downloads:</strong> an <code>.nbt</code> file for Create&#39;s Schematic Table and Schematicannon, a <code>.schem</code> file for WorldEdit, <code>/setblock</code> commands, a materials CSV, and project files you can reopen. The page warns you when the <code>.nbt</code> file is over 256 KB, the most a server takes with the pack&#39;s settings.</li>
+<li><strong>Copy share link</strong> (top of the page): one link holds the whole plan.</li>
+<li>Your current plan is saved in the browser between visits.</li>
+</ul>
+<p>For how to load it in game, see <strong>Putting it in your world</strong> in the README.</p>
+</main></body></html>

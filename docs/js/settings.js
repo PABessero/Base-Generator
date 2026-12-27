@@ -1,7 +1,7 @@
 // The settings as data: every control of the settings panels, its windows and the Randomize menu, with its label,
 // range, choices and help, in the order the page shows them; and formState(S), the rules for which controls show
-// and what some of them say for a plan. The page's form and the in-game mod's screens both come from this file
-// (MOD-PLAN.md §2.2). tests/settings.test.mjs checks it against index.html and against the settings S holds.
+// and what some of them say for a plan. The page's form comes from this file.
+// tests/settings.test.mjs checks it against index.html and against the settings S holds.
 //   item types: select (options [value, label]; none: filled in by the page), range (slider: the slider's
 //   [min, max]; min/max: the number box's), check, hint (a note; for: the control it explains; fold: folds away),
 //   more (a button opening a window), custom (a control the page draws itself). id: the element the rules show
@@ -22,7 +22,7 @@ export const STYLE_HINTS = {
   grid: 'The footprint split into blocks of rooms with corridors between them, like a campus. Use Shuffle for different splits.',
   pavilion: 'Separate room blocks with open ground between them, joined by hallways. The core sits in the middle; Shuffle changes which blocks the hallways join. Longer hallways leave fewer, smaller blocks in the same footprint.',
   warehouse: 'Rows of long warehouses, each with an office and a wide loading door onto a concrete yard, facing service roads; a cross road links the roads at one end. Every building has its own door and stairs, and light poles line the roads.',
-  industrial: 'A wide main road with plots on both sides: factory halls (control room, assembly, storage) behind gravel yards, storage yards behind them, and spur roads between plots.',
+  industrial: 'A wide main road with plots on both sides: factory halls (control room, assembly, storage) behind open yards, storage yards behind them, and spur roads between plots.',
   city: 'A street grid with sidewalks. Each block holds one to four buildings with alleys between them, or a parking lot, a park or a paved plaza. Light poles line every curb.',
   village: 'A green with a well in the middle and a village hall facing it; dirt paths wander out to the edges, lined with cottages, each with a garden behind. No roads, so no light poles: hidden ground lights keep it lit.',
   town: 'A paved market square, with a market hall when it is large enough, and streets leaving from the middle of each side. Rows of buildings face the square and the streets, with gardens behind.',
@@ -42,7 +42,7 @@ export const PANELS = [
       { type: "range", key: "length", label: "Footprint length (Z)", slider: [32, 192], min: 24, max: 256 },
       { type: "range", key: "rooms", label: "Number of rooms (including the core or main hall)", labelId: "roomsLbl", slider: [1, 30], min: 1, max: 40 },
       { type: "select", key: "roomShape", label: "Room shape", options: [["rect", "Rectangular"], ["round", "Circular"], ["mixed", "Mix of circular and rectangular"], ["hub", "Circular core only"], ["octagon", "Eight-sided"], ["octmixed", "Mix of eight-sided and rectangular"]] },
-      { type: "check", key: "oddRooms", label: "Odd room sizes", help: "Every room's floor comes out an odd number of blocks across, both ways, so it has a middle row and column (for a multiblock's controller, a doorway or a floor design's centre). Walls move a block where they need to; your other settings stay as they are." },
+      { type: "check", key: "oddRooms", label: "Odd room sizes", help: "Every room's floor comes out an odd number of blocks across, both ways, so it has a middle row and column (for a machine's controller, a doorway or a floor design's centre). Walls move a block where they need to; your other settings stay as they are." },
       { type: "hint", id: "oddHint", hidden: true },
     ] },
     { label: "Castle", id: "castleF", ctx: true, items: [
@@ -57,7 +57,7 @@ export const PANELS = [
       { type: "select", key: "pyramidPlan", label: "Pyramid plan", options: [["random", "Picked from the seed"], ["true", "True pyramid (sloped faces over every floor)"], ["step", "Step pyramid (terraces you can walk on)"], ["temple", "Temple (terraces, a stair up the front, a temple room on top)"], ["ziggurat", "Ziggurat (buttressed terraces, a triple stair, a shrine on top)"], ["nubian", "Nubian (steep faces, a chapel at the front)"], ["tombworld", "Tomb world (steep, glowing channels, a crystal on top)"]], help: "True: sloped faces at 45° over the whole building, from the top of the ground floor's walls to a capstone; each floor stands in from the one below by its floor-to-floor height. Step: each floor stands in by the terrace depth, leaving a terrace you can walk on round it. Temple: a step pyramid with a sloped course and a framed panel along the foot of each floor's walls (talud-tablero), a stair up the front with a serpent head at the foot of each balustrade, and the top floor one temple room. Ziggurat: a step pyramid with shallow buttresses along its walls, a triple stair up to a gate on the first terrace, and the top floor one room, the shrine. Nubian: faces twice as steep as a true pyramid's, so more floors fit on a small plot, and a chapel behind a pylon (two broad towers) at the front doorway. Tomb world: as steep as a Nubian pyramid, with glowing channels up its corner ridges and round its faces at each floor, a blade on each corner, a deep portal at the front doorway and a glowing crystal on a short neck on top." },
       { type: "select", key: "pyramidRooms", label: "Floor plan", options: [["chambers", "Pyramid chambers (a core with chambers round it)"], ["spine", "Spine"], ["grid", "Campus grid"], ["cross", "Cross"]], help: "How each floor is laid out. Pyramid chambers: a core in the middle with a corridor round it, a passage along each centre line out to the walls, and chambers in the four quarters. Or one of the other room styles, fitted inside each floor (a floor under 25 across has the chambers)." },
       { type: "select", key: "pyramidTop", id: "pyramidTopF", label: "Top", options: [["auto", "As the plan has it"], ["capstone", "Capstone"], ["platform", "Landing platform"], ["temple", "Temple room"], ["comb", "Temple room with a roof comb"]], help: "What stands on top. As the plan has it: a capstone on a true, Nubian or tomb-world pyramid (there a glowing crystal), a temple room on a temple or ziggurat, a flat roof on a step pyramid. Capstone: on a pyramid with terraces, a small pyramid over the top floor. Landing platform: the top floor's roof is a flat pad with a ring, a cross and corner lamps, and a ladder up to it from inside. Temple room: the top floor is one room with its doorway to the front; on a true, Nubian or tomb-world pyramid it stands in the open, on a terrace where the faces stop. With a roof comb: a pierced crest along its roof. It needs two floors or more." },
-      { type: "select", key: "pyramidFaces", id: "pyramidFacesF", label: "Faces", options: [["smooth", "Smooth (slopes)"], ["stepped", "Stepped"]], help: "A true pyramid's faces: ArchitectureCraft slopes with hip pieces at the corners (stepped while slopes are off), or a step at each course." },
+      { type: "select", key: "pyramidFaces", id: "pyramidFacesF", label: "Faces", options: [["smooth", "Smooth (slopes)"], ["stepped", "Stepped"]], help: "A true pyramid's faces: framed slopes with hip pieces at the corners (stepped while slopes are off), or a step at each course." },
       { type: "select", key: "faceBands", id: "faceBandsF", label: "Bands on the faces", options: [["off", "None"], ["3", "Every 3 courses"], ["5", "Every 5 courses"], ["8", "Every 8 courses"]], help: "A course of the Accent block round the faces every few courses up." },
       { type: "check", key: "cornerRidges", id: "cornerRidgesC", label: "Corner ridges", help: "The corners of the faces in the frame block, from the ground up to the capstone (a tomb-world pyramid's already glow)." },
       { type: "select", key: "capstoneBlock", id: "capstoneBlockF", label: "Capstone", options: [["auto", "Glowing (light bar block)"], ["gold", "Gold"], ["glass", "Glass (window block)"], ["accent", "Accent block"]], help: "What the capstone is made of. A tomb-world pyramid has its crystal instead." },
@@ -126,7 +126,7 @@ export const PANELS = [
       { type: "range", key: "basementH", id: "basementF", label: "Basement height (clear blocks)", slider: [2, 12], min: 2, max: 16 },
       { type: "range", key: "cryptLevels", id: "cryptLevelsF", label: "Crypt levels below ground", slider: [0, 4], min: 0, max: 4 },
       { type: "hint", id: "cryptLevelsHint", for: "cryptLevels", fold: true, text: "Levels below the ground floor, or below the basement: long galleries with rows of small crypts either side, for single machines or storage, with a flight of stairs down to each level. Separate buildings each get their own where there is room for the stairs." },
-      { type: "check", key: "groundFill", id: "groundFillL", label: "Fill around the basement and crypts with earth", help: "Dirt below the ground and grass at it, outside the building, so a pasted schematic meets the terrain instead of leaving a pit" },
+      { type: "check", key: "groundFill", id: "groundFillL", label: "Fill around the basement and crypts with earth", help: "Dirt below the ground and grass at it, outside the building, so the base stands on solid earth. It takes a lot of dirt; over the void you can leave it off" },
       { type: "hint", id: "basementHint", for: "basement", fold: true, text: "An open level under the whole building, with pillars under the walls, walkways under the corridors and stairs down from the core or largest room. The main floor is its ceiling." },
       { type: "check", key: "service", id: "serviceC", label: "Service floor between floors for cables and pipes" },
       { type: "range", key: "serviceH", id: "serviceF", label: "Service floor height (clear blocks)", slider: [2, 6], min: 2, max: 6 },
@@ -153,21 +153,21 @@ export const PANELS = [
   ] },
   { key: "blocks", label: "Blocks", groups: [
     { label: "Progress and theme", items: [
-      { type: "select", key: "progress", label: "My progress", help: "The stage you've reached in the game. Blocks you can't make yet are greyed out and marked, the colour tools leave them out, and Randomize picks themes you can build." },
-      { type: "hint", for: "progress", fold: true, text: "Set the stage you've reached, and the planner marks the blocks you can't make yet. Each theme shows the stage its blocks need." },
+      { type: "select", key: "progress", label: "My progress", help: "The highest OneBlock tier you've unlocked. Blocks you can't make yet are greyed out and marked, the colour tools leave them out, and Randomize picks themes you can build." },
+      { type: "hint", for: "progress", fold: true, text: "Set the OneBlock tier you've unlocked, and the planner marks the blocks you can't make yet. Each theme shows the tier its blocks need. A block's tier is the earliest one with a way to get it, worked out from the pack's recipes, so some blocks take a while longer in practice." },
       { type: "custom", key: "theme" },
       { type: "hint", id: "adaptNote", hidden: true },
     ] },
     { label: "Parts", items: [
       { type: "custom", key: "parts" },
-      { type: "hint", text: "Pick a part, then Change block… to choose another (or double-click the part) from the pack's 12,000+ blocks, by name or by colour. Tick Glowing in the picker to make any full block a light source with the Architect's Glowbrush." },
+      { type: "hint", text: "Pick a part, then Change block… to choose another (or double-click the part) from the pack's 21,000+ blocks, by name or by colour. Tick Glowing in the picker to make any full block a light source: a Framed Cube that looks like the block, lit with glowstone dust." },
       { type: "hint", text: "Walls, floors and ceilings can blend from one block to another: pick one and use Add gradient…." },
     ] },
   ] },
   { key: "details", label: "Details", groups: [
     { label: "Floors and walls", items: [
       { type: "select", key: "floorStyle", label: "Room floors", options: [["aisle", "Centre aisle with accent lines"], ["border", "Accent border"], ["tiles", "Framed tiles (lights at the crossings)"], ["checker", "Large checkerboard with border"], ["chess", "Fine checkerboard"], ["bosses", "Framed lights"], ["lattice", "Crossing straps"], ["brackets", "Corner brackets"], ["plaid", "Plaid"], ["dots", "Dotted"], ["stripes", "Stripes"], ["chevron", "Chevrons"], ["bond", "Brick bond"], ["spiral", "Square spiral"], ["star", "Compass star"], ["rosette", "Rosette"], ["banded", "Checker band border"], ["cross", "Cross inlay"], ["medallion", "Woven medallion"], ["rings", "Concentric squares"], ["diamond", "Concentric diamonds"], ["weave", "Basket weave"], ["pads", "Machine pads (squares sized for multiblocks)"], ["plain", "Plain"], ["mixed", "Mixed: a design per room"]] },
-      { type: "select", key: "padSize", id: "padSizeF", label: "Machine pad size", options: [["auto", "Auto: suits My progress, smaller where a room is small"], ["3", "3 × 3 (Coke Oven, EBF, Vacuum Freezer)"], ["5", "5 × 5 (Pyrolyse Oven, Industrial Centrifuge)"], ["7", "7 × 7 (Chemical Plant, Molecular Transformer)"], ["9", "9 × 9 (Mega Chemical Reactor, Elemental Duplicator)"], ["11", "11 × 11 (Coolant Tower, Drone Centre)"], ["15", "15 × 15 (Fusion Reactor, Solar Tower)"]], help: "Pads for GregTech multiblocks, each framed by a one-block border for hatches, cables and pipes, with walkways at least 3 wide between them and round the walls. Lights go only in the walkways." },
+      { type: "select", key: "padSize", id: "padSizeF", label: "Machine pad size", options: [["auto", "Auto: suits My progress, smaller where a room is small"], ["3", "3 × 3 (Coke Oven, Blast Furnace, Crusher)"], ["5", "5 × 5 (Arc Furnace, Mekanism Fusion Reactor)"], ["7", "7 × 7 (Supercritical Phase Shifter, medium tanks)"], ["9", "9 × 9 (Excavator, Fission Reactor)"], ["11", "11 × 11 (large tanks and turbines)"], ["15", "15 × 15 (large Extreme Reactors)"]], help: "Pads for multiblock machines, each framed by a one-block border for ports, cables and pipes, with walkways at least 3 wide between them and round the walls. Lights go only in the walkways." },
       { type: "select", key: "corridorEdges", label: "Corridor floor edges", options: [["light", "Light blocks"], ["accent", "Accent colour"], ["none", "Same as floor"]] },
       { type: "select", key: "windows", label: "Exterior windows", options: [["slots", "Slots"], ["tall", "Tall"], ["arrow", "Arrow slits"], ["cross", "Cross slits"], ["none", "None"]] },
       { type: "select", key: "courtyard", label: "Courtyards", options: [["glass", "Glass roof (enclosed)"], ["open", "Open (no roof)"]] },
@@ -180,7 +180,7 @@ export const PANELS = [
       { type: "select", key: "crenels", label: "Battlements", options: [["auto", "On castles only"], ["plain", "None"], ["1-1", "1 merlon, 1 gap"], ["2-1", "2 merlons, 1 gap"], ["3-2", "3 merlons, 2 gaps"]], help: "Merlons (raised blocks) along the parapet, with gaps (crenels) between them; every third merlon holds a lamp. Battlements replace the 45° cut on the roof edge." },
       { type: "check", key: "machicolations", label: "Machicolations (overhanging parapet)", help: "The parapet stands one block out from the wall on a row of corbels, so the roof's edge juts out. On a castle, on its towers and gatehouse; on other buildings, all round the outside of the roof, in place of the 45° roof edge cut." },
       { type: "check", key: "bartizans", label: "Bartizans (corner turrets)", help: "A small turret with a pointed cap, hung on a corbel. On a castle, on each outside corner of a square tower's top; on other buildings, on each square outside corner of the roof." },
-      { type: "select", key: "pyramidRoof", label: "Pyramid roofs (square towers and the core)", options: [["off", "None"], ["smooth", "Smooth (slopes)"], ["stepped", "Stepped"]], help: "A square pyramid roof, one block up for each block in, on every tower that is not round (a castle's square and eight-sided towers, and stair towers) and on a core room that is not round, wherever nothing stands above it. Smooth: ArchitectureCraft slopes with hip corners (stepped while slopes are off). Stepped: a step at each course. It takes the place of a pointed roof or battlements; its block is the Tower roofs block." },
+      { type: "select", key: "pyramidRoof", label: "Pyramid roofs (square towers and the core)", options: [["off", "None"], ["smooth", "Smooth (slopes)"], ["stepped", "Stepped"]], help: "A square pyramid roof, one block up for each block in, on every tower that is not round (a castle's square and eight-sided towers, and stair towers) and on a core room that is not round, wherever nothing stands above it. Smooth: framed slopes with hip corners (stepped while slopes are off). Stepped: a step at each course. It takes the place of a pointed roof or battlements; its block is the Tower roofs block." },
       { type: "check", key: "talus", label: "Talus (sloped foot of the outer walls)", help: "A sloped foot one block high along the outside of the outer walls, leaving doorways clear. Not round courtyards or a castle's bailey." },
       { type: "check", key: "roofCombs", label: "Roof comb on the core room", help: "A pierced crest on the flat roof of each building's core room (or its largest room), as on a Maya temple: three tiers along the room's longer side, each narrower than the one below, every other block of the middle course open, the top course of each glowing. Two blocks thick over a room an even number of blocks across, so mirrored plans stay mirrored. Not over round rooms or pyramid roofs; a temple has its own Roof comb setting." },
       { type: "check", key: "taludTablero", label: "Talud-tablero plinth (sloped course under a framed panel)", help: "Along the outside of the ground floor's outer walls, a sloped course under a framed panel, 4 high: the slope, a moulding course, the wall itself as the panel, and a cornice, as on the terraces of Teotihuacan. It stands in front of windows and light bars; each run ends in a full post before a doorway or a corner. In place of the talus. Not round courtyards or a castle's bailey." },
@@ -192,28 +192,28 @@ export const PANELS = [
       { type: "check", key: "districtCauseway", id: "districtCausewayF", label: "Causeway between two buildings", help: "A paved way raised one block, with a wall 2 high and lamps along each side, from one building's outside doorway to another's. It takes the largest two buildings that are not far apart and have open ground between their doorways. The ground before each doorway stays level and open at the sides; where a street or a path crosses, the walls stop and steps go up on each side. A mirrored plan gets its mirror image too." },
       { type: "check", key: "water", id: "waterF", label: "Water: pools, fountains, canals and footbridges", help: "Still water, 2 deep and flush with the ground, held in on every side and never near the plot's edge: a pool in each plaza (and in a walled yard), with a fountain in a large one; a canal with a footbridge across it on a large lawn, a pond on a smaller one; and a pool filling each courtyard of the ground floor. The schematic goes 2 blocks below the ground." },
     ] },
-    { label: "Slopes (ArchitectureCraft)", items: [
-      { type: "check", key: "shapes", label: "Use ArchitectureCraft slopes" },
+    { label: "Slopes (FramedBlocks)", items: [
+      { type: "check", key: "shapes", label: "Use FramedBlocks slopes" },
       { type: "check", key: "chamfer", in: "shapesF", label: "Chamfered ceilings along every wall" },
       { type: "check", key: "trim", in: "shapesF", label: "Neon trim strip under the chamfers" },
       { type: "check", key: "bevel", in: "shapesF", label: "Angled room corners" },
       { type: "check", key: "roofSlope", in: "shapesF", label: "Cut outside edges: sloped roof edges and angled outside corners" },
-      { type: "hint", for: "shapes", fold: true, text: "Slopes and corner pieces are ArchitectureCraft shapes cut from the Slopes block. The schematic stores the shape and its direction for each block. WorldEdit's //paste keeps them. Stock Schematica's survival printer doesn't, so use a Schematica build that prints ArchitectureCraft shapes, place shaped blocks by hand, or use the commands export." },
+      { type: "hint", for: "shapes", fold: true, text: "Slopes and corner pieces are FramedBlocks pieces that look like the Slopes block: cut them on the Framing Saw, or let Create's Schematicannon place them. The exports store each piece's direction and the block it looks like. Each one takes the framed piece and one of the block." },
     ] },
   ] },
   { key: "light", label: "Lighting", groups: [
     { label: "Light sources", items: [
-      { type: "check", key: "noLights", label: "No light sources at all", help: "Places no block that gives light: no light blocks, nothing glowbrushed or glowing, no light poles and no auto-lighting, even where the theme uses them. Light blocks the theme would place become the plain block around them; glowing bars and trim stay as plain blocks. Mobs can spawn in the dark spots." },
+      { type: "check", key: "noLights", label: "No light sources at all", help: "Places no block that gives light: no light blocks, nothing glowing, no light poles and no auto-lighting, even where the theme uses them. Light blocks the theme would place become the plain block around them; glowing bars and trim stay as plain blocks. Mobs can spawn in the dark spots." },
       { type: "check", key: "floorLights", label: "Light blocks in the floor grid" },
       { type: "check", key: "ceilingLights", label: "Light blocks in the ceiling grid" },
       { type: "check", key: "wallBars", label: "Vertical light bars on walls" },
       { type: "check", key: "courtLights", label: "Lights in courtyard roofs" },
       { type: "check", key: "wallNiches", label: "Lit niches in corridor walls", help: "A lamp set into the corridor walls under a frame block, every 4 blocks along a straight wall (counted from the middle, so a mirrored plan stays mirrored), never beside a doorway, in a window or a light bar. Only in corridors 5 or more blocks high." },
-      { type: "check", key: "ridgeLines", label: "Glowing ridge lines on outside corners and roof edges", help: "The neon trim on the outside: each outside corner where two straight walls meet glows from the ground to the roof, and so does the top of every outside wall (the roof edge, parapet or merlons), glowbrushed in their own blocks. Not the steps of round or eight-sided walls. No light sources turns it off." },
+      { type: "check", key: "ridgeLines", label: "Glowing ridge lines on outside corners and roof edges", help: "The neon trim on the outside: each outside corner where two straight walls meet glows from the ground to the roof, and so does the top of every outside wall (the roof edge, parapet or merlons), as lit framed blocks that look like the blocks there. Not the steps of round or eight-sided walls. No light sources turns it off." },
       { type: "check", key: "parapetLamps", label: "Lamps in roof parapets", help: "A lamp in the roof parapet (or battlements) every light spacing, so the roof and terraces are lit from their edge and no lamp stands where you walk. Needs a roof parapet, battlements or machicolations; where the roof's edge is cut at 45° there is no parapet to hold them." },
       { type: "check", key: "domeGlow", label: "Glowpainted lights in domes" },
       { type: "check", key: "streetLamps", label: "Light poles in districts (off: lights hidden in the paving)" },
-      { type: "check", key: "autoLight", label: "Add floor lights at any dark spots", help: "Glowbrushes a block wherever mobs could spawn: on every floor, outdoor ground, and the roofs and terraces (the tops of parapets and merlons, glass and slopes aside). Outdoor ground and roofs get a grid of lights first, then the darkest spots are filled in." },
+      { type: "check", key: "autoLight", label: "Add floor lights at any dark spots", help: "Lights a block wherever mobs could spawn: on every floor, outdoor ground, and the roofs and terraces (the tops of parapets and merlons, glass and slopes aside). Outdoor ground and roofs get a grid of lights first, then the darkest spots are filled in." },
     ] },
     { label: "Grid", items: [
       { type: "range", key: "lightSpacing", label: "Light and bar spacing", slider: [3, 9], min: 2, max: 12 },
@@ -233,7 +233,7 @@ export const PANELS = [
   { key: "materials", label: "Materials", groups: [
     { label: "Blocks to gather", items: [
       { type: "custom", key: "materials" },
-      { type: "hint", text: "Glowing blocks are ArchitectureCraft \"Square (Glow)\" shapes: cut the block into a Square on the Architect's Sawbench, then use the Architect's Glowbrush on it. Slopes are cut on the Sawbench too. The schematic stores each one's shape, material and direction. WorldEdit pastes them as they are. Stock Schematica's survival printer matches items without that data, so it may place the wrong shape, colour or direction: use a Schematica build that prints shapes, place them by hand, or use the setblock commands." },
+      { type: "hint", text: "Glowing blocks are Framed Cubes that look like the block, lit with glowstone dust: right-click a placed Framed Cube with the block, then with glowstone dust. The exports store all of that, and Create's Schematicannon asks for the frame, the block and the dust." },
     ] },
   ] },
   { key: "about", label: "About", groups: [
@@ -242,7 +242,7 @@ export const PANELS = [
 
 export const WINDOWS = {
   themeWin: { label: "Themes", panel: "blocks", items: [
-    { type: "hint", text: "Each theme sets the block for every part. The tag shows the stage its blocks need; the strip shows its walls, base, pillars, accent, floors, aisles, ceilings and lights." },
+    { type: "hint", text: "Each theme sets the block for every part. The tag shows the tier its blocks need; the strip shows its walls, base, pillars, accent, floors, aisles, ceilings and lights." },
   ] },
   castleWin: { label: "Castle options", panel: "plan", items: [
     { type: "hint", text: "The castle's plan, towers, gatehouse and moat are under Plan; the rest are here." },
@@ -368,14 +368,14 @@ export function formState(S) {
   return { hidden: h, labels, off, max: { atrium: S.floors }, hideOptions, texts: { styleHint: STYLE_HINTS[S.style] || '', oddHint: oddHintText(S) } };
 }
 
-// the controls for a plan, ready to draw from data (the in-game mod): PANELS and WINDOWS with the rules applied.
+// the controls for a plan, ready to draw from data: PANELS and WINDOWS with the rules applied.
 // Each item gets hidden, its label, choices and largest value for this plan, off, and value (the setting's value); a
 // group is hidden when the rules hide it or nothing in it but notes shows. tiers: the catalogue's progress stages.
 export function form(S, tiers = []) {
   const st = formState(S), locks = S.locks || [];
   const choices = {
     style: Object.entries(STYLES).map(([k, v]) => [k, v.label]),
-    progress: [['', 'Not set: every block'], ...tiers.map(t => [t, t])],
+    progress: [['', 'Not set: every block'], ...tiers.filter(t => /^T\d/.test(t)).map(t => [t, t])],
   };
   const item = i => {
     const o = { ...i, hidden: i.id in st.hidden ? st.hidden[i.id] : i.in ? !!st.hidden[i.in] : !!i.hidden };

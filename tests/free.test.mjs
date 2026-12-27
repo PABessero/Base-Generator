@@ -46,12 +46,12 @@ test('free view: only faces that can be seen are drawn, the cut is kept, glass i
     courtWindows: true, courtLights: true, parapet: true, style: Object.keys(STYLES)[0],
   };
   const mk = (id, meta, extra = {}) => ({ id, meta, color: '888888', flags: 0, light: 0, tile: 1, ...extra });
-  const c = mk('etfuturum:concrete', 0), g = mk('etfuturum:tinted_glass', 0, { flags: 1 });
+  const c = mk('minecraft:white_concrete', 0), g = mk('minecraft:tinted_glass', 0, { flags: 1 });
   const palette = {};
   for (const r of ['wall', 'base', 'pillar', 'skirting', 'accent', 'frame', 'floor', 'aisle', 'ceiling', 'subFloor', 'subWall',
     'slope', 'support', 'supportCap']) palette[r] = c;
-  Object.assign(palette, { light: mk('chisel:froglight', 0, { light: 15 }), bar: mk('chisel:neonite', 6, { glow: true }),
-    trim: mk('chisel:neonite', 5, { glow: true }), glass: g, window: g, rail: g, stairs: mk('minecraft:quartz_stairs', 0) });
+  Object.assign(palette, { light: mk('luminax:white_luminax_block', 0, { light: 15 }), bar: mk('luminax:cyan_luminax_block', 0, { glow: true }),
+    trim: mk('luminax:green_luminax_block', 0, { glow: true }), glass: g, window: g, rail: g, stairs: mk('minecraft:quartz_stairs', 0) });
   const model = build(generate(cfg), cfg, palette, []);
   const mesh = buildMesh(model);
   assert.ok(mesh.solid.tris > 1000);

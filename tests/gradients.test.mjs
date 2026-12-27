@@ -1,12 +1,12 @@
 // docs/js/gradients.js, rooms.js and results.js hold the page's gradient maker, palette generator, Rooms section and
-// result notes as data (MOD-PLAN.md phase 5), for the page and the in-game mod.
+// result notes as data.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { catalogFrom, compute, roomKey } from '../docs/js/pipeline.js';
 import { DEFAULT, adoptSettings } from '../docs/js/themes.js';
 import { GRADIENT_PARTS } from '../docs/js/build.js';
 import { randomSettings } from '../docs/js/randomize.js';
-import { catalogJson, lcg } from '../tools/parity/plans.mjs';
+import { catalogJson, lcg } from './lib/plans.mjs';
 import * as G from '../docs/js/gradients.js';
 import { roomRows, renameRoom, setRoomBlock, setRoomFloor, recolorRooms, resetRooms, roomsForm, ROOM_FLOORS } from '../docs/js/rooms.js';
 import { resultNotes, lightLevels, roomsOf } from '../docs/js/results.js';
@@ -20,7 +20,7 @@ test('the gradient maker starts from the part\'s block, keeps steps picked by ha
     const S = plan({});
     const gd = G.resolveGradient(cat, G.openGradient(S, cat, part), null);
     assert.equal(gd.had, false);
-    assert.equal(key(gd.stops[0]), key(S.palette[part.role] || { id: 'etfuturum:concrete', meta: 0 }), part.key);
+    assert.equal(key(gd.stops[0]), key(S.palette[part.role] || { id: 'minecraft:white_concrete', meta: 0 }), part.key);
     assert.equal(gd.steps.length, 6);
     G.setGradientSteps(gd, 40); assert.equal(gd.n, 16);
     G.setGradientSteps(gd, 1); assert.equal(gd.n, 2);
@@ -72,10 +72,10 @@ test('the Rooms section lists every room, and renames and recolours keep to thei
     const room = rows[0].rooms[0];
     renameRoom(S, room.f, room.name, room.orig, 'Smeltery');
     assert.equal(S.roomNames[roomKey(room.f, room.orig)], 'Smeltery');
-    setRoomBlock(S, room.f, 'Smeltery', 'accent', { id: 'minecraft:wool', meta: 4 });
+    setRoomBlock(S, room.f, 'Smeltery', 'accent', { id: 'minecraft:yellow_wool', meta: 0 });
     setRoomFloor(S, room.f, 'Smeltery', ROOM_FLOORS[1][0]);
     const again = roomRows(S, compute(S, cat).plan)[0].rooms.find(x => x.name === 'Smeltery');
-    assert.ok(again, 'renamed'); assert.equal(key(again.accent), 'minecraft:wool:4'); assert.equal(again.floor, ROOM_FLOORS[1][0]);
+    assert.ok(again, 'renamed'); assert.equal(key(again.accent), 'minecraft:yellow_wool:0'); assert.equal(again.floor, ROOM_FLOORS[1][0]);
     setRoomFloor(S, room.f, 'Smeltery', '');
     renameRoom(S, room.f, 'Smeltery', room.orig, '');
     assert.equal(S.roomNames[roomKey(room.f, room.orig)], undefined, 'an empty name goes back');

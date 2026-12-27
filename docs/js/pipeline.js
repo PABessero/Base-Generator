@@ -1,5 +1,5 @@
 // The whole way from a plan's settings to a finished build, with nothing from the page: the planner page, the
-// tests and the in-game mod all build through here, so they can't build different bases from one plan.
+// tests and the tools all build through here, so they can't build different bases from one plan.
 // Everything it needs comes in as arguments: the settings S and the block catalogue (catalogFrom).
 //   const cat = catalogFrom(blocksJson);
 //   const r = compute(S, cat);                 // { plan, model, pal, stats }
@@ -12,6 +12,7 @@ import { evenRooms } from './oddrooms.js';
 import { stairTowersOn } from './stairtowers.js';
 import { setOtherGroup, setProgress, canMake } from './colour.js';
 import { problems, isSeamWarning } from './check.js';
+import { setKinds } from './schematic.js';
 import { randomSettings, LOCK_WITH } from './randomize.js';
 import { presets, presetTier, adaptToTier, RANDOM_LATER } from './themes.js';
 
@@ -28,6 +29,7 @@ export function catalogFrom(d) {
   // the few blocks whose top looks unlike their side (grass, mycelium...) have a top texture of their own
   for (const [id, meta, t] of d.tops || []) { const r = cat.byKey.get(blockKey(id, meta)); if (r) r.top = t; }
   setOtherGroup(d.groups.indexOf('Other'));
+  setKinds(d.kinds);
   return cat;
 }
 // full block info for a {id, meta, glow} reference
@@ -45,15 +47,27 @@ export const B = (id, meta = 0, glow = false) => ({ id, meta, glow });
 export const progressIndex = (S, cat) => S.progress ? cat.tiers.indexOf(S.progress) : -1;
 
 // ---------------------------------------------------------------- room accents
-export const NEON_FOR = { 0: 3, 1: 1, 2: 13, 3: 7, 4: 2, 5: 4, 6: 14, 7: 8, 8: 3, 9: 6, 10: 12, 11: 7, 12: 1, 13: 5, 14: 0, 15: 10 };
-export const DYED = new Set(['etfuturum:concrete', 'etfuturum:concrete_powder', 'minecraft:stained_hardened_clay', 'minecraft:wool']);
+// the 16 dye colours, in their old number order (the accent lists below count in it)
+export const DYES = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'];
+const DYE_IN = new RegExp(`(^|[:_/])(${[...DYES].sort((a, b) => b.length - a.length).join('|')})(?=_|$)`);
+// a block in another dye colour, where the pack has it in all 16 (concrete, wool, terracotta, luminax...), else null
+const dyeSets = new WeakMap();
+export function dyed(cat, id, n) {
+  if (!id || !DYE_IN.test(id)) return null;
+  if (!dyeSets.has(cat)) dyeSets.set(cat, new Map());
+  const sets = dyeSets.get(cat), key = id.replace(DYE_IN, '$1*');
+  if (!sets.has(key)) { const all = DYES.map(d => key.replace('*', d)); sets.set(key, all.every(i => cat.byKey.has(blockKey(i, 0))) ? all : null); }
+  return sets.get(key)?.[n] || null;
+}
+// the wall bar for each accent colour: greys and black take a white light, the rest their own
+export const BAR_FOR = { 0: 0, 7: 0, 8: 0, 12: 1, 15: 0 };
 export const ACCENT_SEQ = [11, 14, 5, 1, 10, 2, 4, 13, 3, 6, 12, 0, 8, 7, 15];
 // the magical accents rooms take turns through, each with the wall bar block that glows in its colour
 export const MAGIC = [
-  { accent: B('etfuturum:amethyst_block', 0), bar: B('etfuturum:amethyst_block', 0) },
-  { accent: B('etfuturum:copper_block', 4), bar: B('etfuturum:copper_block', 0) },
-  { accent: B('chisel:nether_brassBlock', 1), bar: B('chisel:nether_brassBlock', 4) },
-  { accent: B('chisel:prismarineBlock', 7), bar: B('chisel:prismarineBlock', 7) },
+  { accent: B('minecraft:amethyst_block'), bar: B('minecraft:amethyst_block') },
+  { accent: B('minecraft:waxed_cut_copper'), bar: B('minecraft:waxed_copper_block') },
+  { accent: B('create:brass_block'), bar: B('chisel:plates/gold_block') },
+  { accent: B('chisel:tiles_medium/prismarine'), bar: B('chisel:tiles_medium/prismarine') },
 ];
 const same = (a, b) => !!a && !!b && a.id === b.id && (a.meta | 0) === (b.meta | 0);
 export const CROSS_ACCENT = { 'North Hall': 11, 'South Hall': 14, 'West Wing': 5, 'East Wing': 1, 'North-West Lab': 10, 'North-East Lab': 2, 'South-East Lab': 4, 'South-West Lab': 13 };
@@ -76,9 +90,11 @@ export function roomAccents(S, cat, lay, f = 0) {
       const m = style === 'cross' && !f && !S.accentShift && CROSS_ACCENT[s.origName] != null ? CROSS_ACCENT[s.origName] : ACCENT_SEQ[seq++ % ACCENT_SEQ.length];
       // rooms take other colours of the theme's accent block where it comes in the 16 dye colours
       const pacc = S.palette.accent;
-      acc = pacc && DYED.has(pacc.id) ? B(pacc.id, m) : null;
+      const ac = pacc && dyed(cat, pacc.id, m);
+      acc = ac ? B(ac) : null;
       const pbar = S.palette.bar;
-      bar = pbar && pbar.id === 'chisel:neonite' ? B('chisel:neonite', NEON_FOR[m], pbar.glow) : null;
+      const bc = pbar && dyed(cat, pbar.id, BAR_FOR[m] ?? m);
+      bar = bc ? B(bc, 0, pbar.glow) : null;
       // a magical accent (amethyst, copper, brass, prismarine): rooms take turns through the four, and a
       // wall bar of one of them glows in the room's own
       // (only those the player can make, with a progress set)
@@ -111,7 +127,8 @@ export function makeFloors(S, cat, bump) {
     for (const s of l.spaces) { s.origName = s.origName || s.name; const n = S.roomNames[roomKey(k, s.origName)]; if (n) s.name = n; }
     const acc = roomAccents(S, cat, l, k);
     accs.push(acc);
-    accInfo.push(acc.map(a => a ? { accent: blockInfo(cat, a.accent), bar: blockInfo(cat, a.bar) } : null));
+    const plain = r => S.noLights ? unlit(cat, r) : r;
+    accInfo.push(acc.map(a => a ? { accent: blockInfo(cat, plain(a.accent)), bar: blockInfo(cat, plain(a.bar)) } : null));
   });
   return { lays, accs, accInfo, noWell, atriumCut };
 }
@@ -123,12 +140,18 @@ export function buildGradients(S, cat) {
   return out;
 }
 
+// with No light sources, a block that has an unlit twin (Luminax and Dim Luminax) stays as that
+export function unlit(cat, r) {
+  const id = r && r.id.startsWith('luminax:') && r.id.replace(/^luminax:(?!dim_)/, 'luminax:dim_');
+  return id && cat.byKey.has(blockKey(id, 0)) ? { ...r, id } : r;
+}
+
 // full block info for every part of the build
 export function paletteInfo(S, cat) {
   const pal = {};
-  for (const r of ROLES) pal[r.key] = blockInfo(cat, S.palette[r.key]);
+  for (const r of ROLES) pal[r.key] = blockInfo(cat, S.noLights ? unlit(cat, S.palette[r.key]) : S.palette[r.key]);
   pal.gold = blockInfo(cat, { id: 'minecraft:gold_block', meta: 0 });
-  pal.fillDirt = blockInfo(cat, { id: 'minecraft:dirt', meta: 0 }); pal.fillGrass = blockInfo(cat, { id: 'minecraft:grass', meta: 0 });
+  pal.fillDirt = blockInfo(cat, { id: 'minecraft:dirt', meta: 0 }); pal.fillGrass = blockInfo(cat, { id: 'minecraft:grass_block', meta: 0 });
   return pal;
 }
 

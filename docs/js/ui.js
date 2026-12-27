@@ -1,6 +1,6 @@
 // The page's shell around the settings: the icon rail and its one open panel, the setting finder, the info
 // buttons that open a setting's longer explanation, collapsible groups, the non-modal windows (castle options,
-// per-floor plans), the export dialog, the one-time window about the in-game mod, the Randomize menu and its
+// per-floor plans), the export dialog, the Randomize menu and its
 // toast, and on phones the bottom bar with panels opening as a sheet over the view. It moves and shows controls;
 // app.js still owns what they do.
 
@@ -11,7 +11,6 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } },
 };
 
-export const MOD_SEEN = 'gtnh-mod-seen';
 let current = 'plan';
 const phone = () => matchMedia(PHONE).matches;
 const panels = () => [...document.querySelectorAll('.pnl[data-pnl]')];
@@ -27,7 +26,7 @@ export function showPanel(key, { open = true } = {}) {
   document.querySelectorAll('#rail [data-go]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.go === key)));
   if (open) setSheet(true);
   $('pbody').scrollTop = 0;
-  store.set('gtnh-panel', key);
+  store.set('oneblock-panel', key);
 }
 function setSheet(open) {
   $('ctl').classList.toggle('closed', phone() && !open);
@@ -189,7 +188,7 @@ function hideToast() {
 function openWin(id) {
   const w = $(id); if (!w) return;
   if (w.hidden) {
-    const at = store.get(`gtnh-win-${id}`, null);
+    const at = store.get(`oneblock-win-${id}`, null);
     const ctl = $('ctl').getBoundingClientRect();
     const x = at ? at[0] : Math.round(ctl.right + 16 + (wins % 3) * 28), y = at ? at[1] : Math.round(ctl.top + 12 + (wins % 3) * 28);
     w.style.left = `${Math.max(0, Math.min(innerWidth - 120, x))}px`; w.style.top = `${Math.max(0, Math.min(innerHeight - 60, y))}px`;
@@ -211,7 +210,7 @@ function dragWin(w) {
       w.style.left = `${Math.max(0, Math.min(innerWidth - 120, m.clientX - sx))}px`;
       w.style.top = `${Math.max(0, Math.min(innerHeight - 40, m.clientY - sy))}px`;
     };
-    h.onpointerup = () => { h.onpointermove = null; store.set(`gtnh-win-${w.id}`, [w.offsetLeft, w.offsetTop]); };
+    h.onpointerup = () => { h.onpointermove = null; store.set(`oneblock-win-${w.id}`, [w.offsetLeft, w.offsetTop]); };
   });
 }
 
@@ -226,12 +225,12 @@ export function initShell({ onResize } = {}) {
   });
   $('sheetClose').addEventListener('click', () => setSheet(false));
   // groups, remembered closed
-  const shut = new Set(store.get('gtnh-shut', []));
+  const shut = new Set(store.get('oneblock-shut', []));
   for (const sg of document.querySelectorAll('.sg')) {
     if (shut.has(groupKey(sg))) setShut(sg, true);
     sg.querySelector('.sgh button')?.addEventListener('click', () => {
       setShut(sg, !sg.classList.contains('shut'));
-      const k = groupKey(sg); sg.classList.contains('shut') ? shut.add(k) : shut.delete(k); store.set('gtnh-shut', [...shut]);
+      const k = groupKey(sg); sg.classList.contains('shut') ? shut.add(k) : shut.delete(k); store.set('oneblock-shut', [...shut]);
     });
   }
   addInfo();
@@ -242,13 +241,8 @@ export function initShell({ onResize } = {}) {
     const c = e.target.closest('.win [data-close]'); if (c) { c.closest('.win').hidden = true; return; }
     if (e.target.closest('[data-open-export]')) { $('randPop').hidden = true; $('exportDlg').showModal(); return; }
     if (e.target.closest('#exportDlg [data-close]') || e.target === $('exportDlg')) { $('exportDlg').close(); return; }
-    if (e.target.closest('#modDlg [data-close]') || e.target === $('modDlg')) { $('modDlg').close(); return; }
     if (!e.target.closest('#randPop,#bRandOpt') && !$('randPop').hidden) { $('randPop').hidden = true; $('bRandOpt').setAttribute('aria-expanded', 'false'); }
   });
-  // the in-game mod: a window on the first visit, never again once it is closed (Close, Esc or outside it)
-  const md = $('modDlg');
-  md.addEventListener('close', () => store.set(MOD_SEEN, true));
-  if (!store.get(MOD_SEEN, false)) md.showModal();
   // Randomize menu, and a toast with what Randomize did
   $('bRandOpt').addEventListener('click', () => {
     const p = $('randPop'); p.hidden = !p.hidden; $('bRandOpt').setAttribute('aria-expanded', String(!p.hidden));
@@ -288,7 +282,7 @@ export function initShell({ onResize } = {}) {
   let rz = 0;
   new ResizeObserver(placeToast).observe($('view'));
   if (onResize) new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(onResize, 120); }).observe($('view'));
-  showPanel(store.get('gtnh-panel', 'plan'), { open: !phone() });
+  showPanel(store.get('oneblock-panel', 'plan'), { open: !phone() });
   setSheet(!phone());
   tidy(); markLocks(); railH();
 }

@@ -1,6 +1,7 @@
 // Canvas renderers: top-down layer plan and isometric 3D view.
 import { solidAt, matrix, SHAPE } from './shapes.js';
 import { MODELS } from './acmodels.js';
+import { SAFE_LIGHT } from './build.js';
 
 const hexRGB = h => [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 export const shade = (rgb, k) => `rgb(${Math.round(rgb[0] * k)},${Math.round(rgb[1] * k)},${Math.round(rgb[2] * k)})`;
@@ -96,7 +97,7 @@ export function drawLayer(cv, model, y, opt = {}) {
       if (vb) put(x, z, rgb[vb], 0.28, tex[vb]);
       if (opt.light && model.light && vb && !(pal[vb].flags & 1)) {
         const lv = model.light[x + W * (z + L * y)];
-        if (lv <= 7) put(x, z, [235, 55, 55], 0.85);
+        if (lv < SAFE_LIGHT) put(x, z, [235, 55, 55], 0.85);
       }
     }
   }

@@ -1,9 +1,9 @@
-// What the page says about a built base, for the page and the in-game mod (MOD-PLAN.md phase 5): the notes under
+// What the page says about a built base, for the page: the notes under
 // the figures (rooms that don't connect, blocks past the player's progress, dark spots...) and the light levels.
 // r is what pipeline.js compute() gives (plan, model, stats).
 import { blockInfo, progressIndex } from './pipeline.js';
 import { MAX_PLOT } from './layout.js';
-import { materials, needTier, sawTier } from './parts.js';
+import { materials, needTier, sawTier, glowTier } from './parts.js';
 
 // the rooms of a floor's plan (corridors and empty spaces left out)
 export const roomsOf = l => l.spaces.filter(s => s.kind !== 'corridor' && s.area > 0).length;
@@ -41,16 +41,21 @@ export function resultNotes(S, cat, r) {
   const asked = S.rooms, got = m.tomb ? LAYS.reduce((n, l) => n + roomsOf(l), 0) : roomsOf(LAYS[0]);
   if (got + (LAYS[0].sizeRemoved || []).length < asked) w.push(`Only ${got} of ${asked} rooms fit at this size and style. Make the footprint bigger or the corridors narrower.`);
   if (m.moat && !m.water?.moat) w.push('The moat is dry: fill it with water yourself once the castle is built.');
-  if (m.autoLights) w.push(`Added ${m.autoLights} extra floor light${m.autoLights > 1 ? 's' : ''}${m.roofLights ? ` (${m.roofLights} of them on roofs and terraces)` : ''} where the floor would otherwise be dark enough for mobs to spawn. They hide in the floor: the floor block there, glowbrushed, wherever it can be.`);
+  if (m.autoLights) w.push(`Added ${m.autoLights} extra floor light${m.autoLights > 1 ? 's' : ''}${m.roofLights ? ` (${m.roofLights} of them on roofs and terraces)` : ''} where the floor would otherwise be dark enough for mobs to spawn. They hide in the floor: a Framed Cube that looks like the floor block there, lit with glowstone dust, wherever it can be.`);
   const p = progressIndex(S, cat);
   if (p >= 0) {
     const late = materials(m).filter(([b]) => needTier(cat, b) > p);
     // the blocks themselves (a block's shapes and glowing version count once)
     const blocks = [...new Map(late.filter(([b]) => (b.tier ?? 0) > p).map(([b]) => [`${b.id}:${b.meta}`, blockInfo(cat, { id: b.id, meta: b.meta })])).values()];
     if (blocks.length) w.push(`${blocks.length} block${blocks.length > 1 ? 's' : ''} in this build ${blocks.length > 1 ? 'are' : 'is'} past your progress (${S.progress}): ${blocks.slice(0, 6).map(b => `${b.label} (${tn(b.tier)})`).join(', ')}${blocks.length > 6 ? ` and ${blocks.length - 6} more` : ''}. Adapt to my tier, in Blocks, swaps them for ones you can make.`);
-    if (late.some(([b]) => (b.tier ?? 0) <= p)) w.push(`Sloped shapes and glowing blocks${m.autoLights ? ' (the extra floor lights too)' : ''} are cut on the Architect's Sawbench, which needs ${tn(sawTier(cat))}. Until then, turn off Angled edges, untick Glowing on your blocks and use lights you can make.`);
+    if (late.some(([b]) => (b.tier ?? 0) <= p)) w.push(`Sloped and glowing blocks${m.autoLights ? ' (the extra floor lights too)' : ''} are framed blocks: the Framing Saw needs ${tn(sawTier(cat))} and glowstone dust ${tn(glowTier(cat))}. Until then, turn off Angled edges, untick Glowing on your blocks and use lights you can make.`);
   }
-  if (st.dark && S.noLights) w.push(`No light sources: ${st.dark} floor spots are at light 7 or less, so mobs can spawn there. Turn on "Dark spots" in the Layers view to see them.`);
+  const used = m.counts ? materials(m) : [];
+  const falling = [...new Set(used.filter(([b]) => (b.flags & 64) && b.shape == null && !b.glow).map(([b]) => b.label))];
+  if (falling.length) w.push(`${falling.join(' and ')} ${falling.length > 1 ? 'fall' : 'falls'}: with nothing underneath, it drops into the void. Put blocks under it first, or pick another block.`);
+  const uncut = [...new Set(used.filter(([b]) => (b.flags & 128) && (b.shape != null || b.glow)).map(([b]) => b.label.replace(/^Glowing /, '')))];
+  if (uncut.length) w.push(`FramedBlocks can't take the look of ${uncut.join(' or ')}, so its slopes and glowing blocks would come out as bare frames. Pick another block for them.`);
+  if (st.dark && S.noLights) w.push(`No light sources: ${st.dark} floor spots are completely dark at night, so mobs can spawn there. Turn on "Dark spots" in the Layers view to see them.`);
   else if (st.dark) w.push(`${st.dark} floor spots are dark enough for mobs to spawn. Turn on "Dark spots" in the Layers view to see them.`);
   return w;
 }
@@ -59,7 +64,7 @@ export function resultNotes(S, cat, r) {
 // more ([height, percent, low]: low under 90)
 export function lightLevels(st) {
   return {
-    note: `Floor light: lowest ${st.min}, average ${st.mean.toFixed(1)}${st.sub ? ` (basement lowest ${st.sub.min})` : ''}. Mobs spawn at light 7 or less. Bars show the share of indoor air at light 8 or more, by height above the floor.`,
+    note: `Floor light: lowest ${st.min}, average ${st.mean.toFixed(1)}${st.sub ? ` (basement lowest ${st.sub.min})` : ''}. Mobs spawn only at light 0. Bars show the share of indoor air at light 8 or more, by height above the floor.`,
     bars: st.byHeight.map(([y, p]) => [y, p, p < 90]),
     min: st.min, dark: st.dark,
   };

@@ -1,5 +1,4 @@
-// Share links and share codes. The format, for any other reader or writer (the in-game mod uses Java's
-// Deflater/Inflater with nowrap = true):
+// Share links and share codes. The format, for any other reader or writer :
 //   share code = base64url, without padding, of the raw DEFLATE (RFC 1951, no zlib or gzip header) of the
 //                UTF-8 JSON of the plan's settings
 //   share link = the planner's address + "#p=" + share code

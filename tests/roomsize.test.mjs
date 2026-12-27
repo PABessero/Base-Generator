@@ -163,7 +163,7 @@ test('room sizes: a plot may grow to 400 blocks, though Width and Length stop at
 test('room sizes: Randomize never makes a plot over 300 blocks', async () => {
   const { catalogFrom, randomBase } = await import('../docs/js/pipeline.js');
   const { LOCKABLE } = await import('../docs/js/settings.js');
-  const { catalogJson } = await import('../tools/parity/plans.mjs');
+  const { catalogJson } = await import('./lib/plans.mjs');
   const cat = catalogFrom(catalogJson());
   const S0 = randomSettings(lcg(5), ['White lab'], { floors: 1, style: 'cross', width: 88, length: 88, oddRooms: false });
   const name = rooms(floorLays(S0).lays[0])[0].name;
@@ -406,7 +406,7 @@ test('room sizes: district buildings have a row with their size in the Rooms lis
 test('room sizes: a room left short at the plot limit gets a note under the figures', async () => {
   const { resultNotes } = await import('../docs/js/results.js');
   const { compute, catalogFrom } = await import('../docs/js/pipeline.js');
-  const { pageSettings, catalogJson } = await import('../tools/parity/plans.mjs');
+  const { pageSettings, catalogJson } = await import('./lib/plans.mjs');
   const json = catalogJson(), cat = catalogFrom(json), { adopt } = pageSettings(json);
   const S = adopt({ style: 'cross', width: 256, length: 120, rooms: 10, seed: 4242, floors: 1, roomOverrides: { Core: { size: { w: 330, l: 0 } } } });
   const notes = resultNotes(S, cat, compute(S, cat));
@@ -457,47 +457,13 @@ test('room sizes: a mirror image of a short room isn\'t listed twice', async () 
   assert.ok(!n.includes('Lab'), n);
 });
 
-test('the mod\'s Rooms changes set and clear a room\'s size', async () => {
-  // the bundle replaces __PLANNER_VERSION__ at build time (tools/core-bundle/build.mjs); here it stands in for it
-  globalThis.__PLANNER_VERSION__ = 'test';
-  // and writes gen/contrast.js, which is not checked in: make it here where the bundle has not been built (CI)
-  const { existsSync, mkdirSync, writeFileSync, readFileSync: rd } = await import('node:fs');
-  const gen = new URL('../tools/core-bundle/gen/contrast.js', import.meta.url);
-  if (!existsSync(gen)) {
-    const { contrastTable } = await import('../tools/core-bundle/contrast.mjs');
-    const tiles = JSON.parse(rd(new URL('../docs/blocks.json', import.meta.url), 'utf8')).tiles;
-    mkdirSync(new URL('.', gen), { recursive: true });
-    writeFileSync(gen, `export default ${JSON.stringify(contrastTable((await import('node:url')).fileURLToPath(new URL('../docs/textures.png', import.meta.url)), tiles))};\n`);
-  }
-  const { init, room } = await import('../tools/core-bundle/entry.mjs');
-  const { catalogJson } = await import('../tools/parity/plans.mjs');
-  init(JSON.stringify(catalogJson()));
-  const S = JSON.stringify({ style: 'cross', seed: 1 });
-  const set = room(S, JSON.stringify({ do: 'size', f: 0, name: 'Core', w: 20, l: 15 }));
-  assert.deepEqual(JSON.parse(set).roomOverrides.Core.size, { w: 20, l: 15 }, 'the size is set');
-  const clear = room(set, JSON.stringify({ do: 'size', f: 0, name: 'Core', w: 0, l: 0 }));
-  assert.ok(!JSON.parse(clear).roomOverrides.Core?.size, '0 and 0 clears it');
-  const b = room(clear, JSON.stringify({ do: 'bsize', f: 0, name: 'Core', w: 30, l: 25 }));
-  assert.deepEqual(JSON.parse(b).roomOverrides.Core.bsize, { w: 30, l: 25 }, 'a district building\'s size is set');
-  const all = room(b, JSON.stringify({ do: 'allsize', w: 30, l: 30 }));
-  assert.deepEqual(JSON.parse(all).allRoomSize, { w: 30, l: 30 }, 'the size for all rooms is set');
-  const off = room(all, JSON.stringify({ do: 'allsize', w: 0, l: 0 }));
-  assert.equal(JSON.parse(off).allRoomSize, null, '0 and 0 clears it');
-  // one side alone keeps the other (two boxes typed in quickly, before the rooms list is built again)
-  const w = room(set, JSON.stringify({ do: 'size', f: 0, name: 'Core', w: 24 }));
-  assert.deepEqual(JSON.parse(w).roomOverrides.Core.size, { w: 24, l: 15 }, 'a room\'s length is kept');
-  assert.deepEqual(JSON.parse(room(b, JSON.stringify({ do: 'bsize', f: 0, name: 'Core', l: 40 }))).roomOverrides.Core.bsize, { w: 30, l: 40 }, 'a building\'s width is kept');
-  assert.deepEqual(JSON.parse(room(all, JSON.stringify({ do: 'allsize', l: 12 }))).allRoomSize, { w: 30, l: 12 }, 'the width for all rooms is kept');
-  assert.deepEqual(JSON.parse(room(S, JSON.stringify({ do: 'size', f: 1, name: 'Core', w: 24 }))).roomOverrides['F2|Core'].size, { w: 24, l: 0 }, 'upstairs, one side alone');
-});
-
-test('the mod\'s rooms list has the machines to fit, the size for all rooms and its note', async () => {
+test('room sizes: the rooms list has the machines to fit, the size for all rooms and its note', async () => {
   const { compute, catalogFrom } = await import('../docs/js/pipeline.js');
-  const { pageSettings, catalogJson } = await import('../tools/parity/plans.mjs');
+  const { pageSettings, catalogJson } = await import('./lib/plans.mjs');
   const cat = catalogFrom(catalogJson()), { adopt } = pageSettings(catalogJson());
   const of = S => { const A = adopt({ width: 120, length: 100, rooms: 10, seed: 4242, floors: 1, ...S }); return roomsForm(A, cat, compute(A, cat, false).plan); };
   const f = of({ style: 'cross', allRoomSize: { w: 120, l: 120 } });
-  assert.deepEqual(f.fits[0], ['3 × 3 (Coke Oven, EBF): 11 × 11', 11]);
+  assert.deepEqual(f.fits[0], ['3 × 3 (Coke Oven, Crusher): 11 × 11', 11]);
   assert.equal(f.maxSize, MAX_PLOT);
   assert.deepEqual(f.all.want, { w: 120, l: 120 });
   assert.match(f.all.note, /^\d+ rooms? couldn't reach it, so grew as far as (they|it) could: see the notes under the figures$/);
@@ -535,7 +501,7 @@ test('room sizes: a room\'s own size comes before the size for all rooms', () =>
 test('room sizes: rooms short of the size for all rooms get a note saying how many', async () => {
   const { resultNotes } = await import('../docs/js/results.js');
   const { compute, catalogFrom } = await import('../docs/js/pipeline.js');
-  const { pageSettings, catalogJson } = await import('../tools/parity/plans.mjs');
+  const { pageSettings, catalogJson } = await import('./lib/plans.mjs');
   const json = catalogJson(), cat = catalogFrom(json), { adopt } = pageSettings(json);
   const S = adopt({ style: 'cross', width: 120, length: 100, rooms: 10, seed: 4242, floors: 1, allRoomSize: { w: 120, l: 120 } });
   const notes = resultNotes(S, cat, compute(S, cat));
@@ -549,7 +515,7 @@ test('room sizes: rooms short of the size for all rooms get a note saying how ma
 
 test('room sizes: the All rooms size has its own padlock for Randomize', async () => {
   const { catalogFrom, randomBase } = await import('../docs/js/pipeline.js');
-  const { catalogJson } = await import('../tools/parity/plans.mjs');
+  const { catalogJson } = await import('./lib/plans.mjs');
   const { LOCKABLE, sectionLocks } = await import('../docs/js/settings.js');
   const cat = catalogFrom(catalogJson());
   assert.ok(LOCKABLE.includes('allRoomSize') && sectionLocks('rooms').includes('allRoomSize'), 'a padlock of its own, and the Rooms section padlock covers it');

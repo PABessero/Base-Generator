@@ -22,7 +22,7 @@ Randomize tries up to 15 random setups and keeps the first that passes every che
 | [Between floors](#getting-between-floors) | Every floor joined to the next by stairs, not only a ladder. |
 | [Lighting](#lighting) | No floor spot dark enough for mobs. |
 | [Sloped edges](#sloped-edges-a-soft-check) | Slopes run on without breaks (a soft check). |
-| [World fit](#world-fit) | The build fits between Y 1 and Y 255. |
+| [World fit](#world-fit) | The build fits between Y -64 and Y 319. |
 
 ### Rooms and layout
 <!-- check: ${name}: ${l.unreachable.join(', ')} cannot be reached -->
@@ -87,9 +87,9 @@ Randomize tries up to 15 random setups and keeps the first that passes every che
 
 ### Lighting
 <!-- check: ${stats.dark} floor spots are dark enough for mobs to spawn -->
-- No floor spot is at light 7 or less, where mobs can spawn.
+- No floor spot is in full darkness (light 0), where mobs can spawn.
 - In districts this includes the outdoor paving: roads, sidewalks, paths, yards, plazas and grass.
-- Auto-lighting fixes dark spots by glowbrushing the floor block there, and tells you how many it fixed.
+- Auto-lighting fixes dark spots by making the floor block there glow, and tells you how many it fixed.
 - With **No light sources at all** on, dark spots are expected: this check is skipped, and the dark spots are listed as a note instead.
 
 ### Sloped edges (a soft check)
@@ -115,17 +115,17 @@ Run them with `npm test` (Node 20 or newer).
 **Contents**
 - Layout: [Basic layout](#basic-layout) · [Circular rooms](#circular-rooms) · [Pavilions](#pavilions) · [Wizard towers](#wizard-towers) · [Districts](#districts) · [Mirrored plans](#mirrored-plans) · [Room sizes](#room-sizes)
 - Floors: [Basement](#basement) · [Earth round the basement](#earth-round-the-basement) · [Multiple floors](#multiple-floors) · [Atrium](#atrium) · [Service floors](#service-floors) · [Overhangs and pillars](#overhangs-and-pillars)
-- Look: [Slopes](#slopes-and-architecturecraft-shapes) · [Floor designs and lights](#floor-designs-and-lights) · [Themes](#themes) · [Block tiers](#block-tiers)
-- Tools: [Randomizer](#randomizer) · [Chunk count](#chunk-count) · [Free view](#free-view) · [Facing](#facing-turned-exports) · [Ratchet](#ratchet) · [Export and files](#export-and-files) · [Shared core for the in-game mod](#shared-core-for-the-in-game-mod)
+- Look: [Slopes](#slopes-and-shapes) · [Floor designs and lights](#floor-designs-and-lights) · [Themes](#themes) · [Block tiers](#block-tiers)
+- Tools: [Randomizer](#randomizer) · [Chunk count](#chunk-count) · [Free view](#free-view) · [Facing](#facing-turned-exports) · [Ratchet](#ratchet) · [Export and files](#export-and-files) · [Core that runs outside the page](#core-that-runs-outside-the-page)
 
 ### Basic layout
 *Every style, several sizes.*
-<!-- test: ${name}: every room connected, no floor at light 7 or less -->
+<!-- test: ${name}: every room connected, no floor in the dark -->
 <!-- test: doorway width sets every doorway into a room or the core -->
 <!-- test: upper-floor rooms are a usable size (a 4×4 square and 20 cells at least) -->
 <!-- test: generation is repeatable for a seed -->
 - Every room is connected.
-- No floor spot is at light 7 or less after auto-lighting.
+- No floor spot is in full darkness (light 0) after auto-lighting.
 - Doorway width applies to every doorway into a room or the core.
 - Upper-floor rooms are at least 4×4 and 20 cells.
 - The same seed always gives the same base.
@@ -197,7 +197,7 @@ Run them with `npm test` (Node 20 or newer).
 **Getting around**
 - Every room on every floor can be walked to, across the paving between buildings.
 - No unguarded drops. Spiral stairs are railed and never block a doorway or cut a room in two.
-- After auto-lighting, nothing indoors or out is at light 7 or less.
+- After auto-lighting, nothing indoors or out is in full darkness (light 0).
 
 **Cases from bug reports**
 - With round rooms and a basement: no stair flight stands across a doorway in a curved wall.
@@ -211,7 +211,7 @@ Run them with `npm test` (Node 20 or newer).
 - At least four towers. With more than one floor, every tower rises above its curtain wall (on a concentric castle, the wall of its own ring).
 - Every room, passage and tower on every floor can be walked to, and stairs (not ladders) reach every floor.
 - The wall-walk on the curtain's roof can be walked to, through a doorway from a tower, and has battlements along its edges: merlons with crenels between them.
-- No unguarded drops, and after auto-lighting nothing is at light 7 or less.
+- No unguarded drops, and after auto-lighting nothing is in full darkness (light 0).
 - Randomize picks a castle about one time in thirteen, and those castles pass the in-app checks. Other bases get battlements only now and then, and a plan saved before battlements existed builds with its plain parapet as before.
 
 **Gate and moat**
@@ -323,6 +323,8 @@ Run them with `npm test` (Node 20 or newer).
 <!-- test: room sizes: a plot may grow to 400 blocks, though Width and Length stop at 256 -->
 <!-- test: room sizes: Randomize never makes a plot over 300 blocks -->
 <!-- test: room sizes: each floor records the plot it was laid out at -->
+<!-- test: room sizes: the rooms list has the machines to fit, the size for all rooms and its note -->
+- The Rooms list carries what its size boxes need: the machine sizes to fit, the size for all rooms with its note, and none of it on layouts whose rooms can't be sized.
 - **Finding sizes:** a size is read for the right floor, and a renamed room's size is found under its first name. Colours alone are not a size.
 - **No change when it fits:** a size a room already has leaves the plan exactly as it was.
 - **Sizes are met:** the room gets its size (7 in 10 at least), or is listed as short at the size it actually got. Every room can still be reached, and every room that was usable still is.
@@ -433,14 +435,14 @@ Run them with `npm test` (Node 20 or newer).
 
 ### Pyramid roofs
 <!-- test: pyramid roofs (${name}): smooth and stepped roofs over the towers and the core, no new seams, within the room and its walls, passing every check -->
-<!-- test: pyramid roofs keep round towers and rooms with floors above them as they were, and fall back to stepped with ArchitectureCraft shapes off -->
+<!-- test: pyramid roofs keep round towers and rooms with floors above them as they were, and fall back to stepped with sloped shapes off -->
 <!-- test: pyramid roofs start off (old plans build as before), and Randomize gives them to about one castle in four and one other base in ten, half smooth and half stepped -->
 *A cross with a square core, castles with square and with eight-sided towers, a spine with stair towers, and a campus grid mirrored both ways; each smooth and stepped.*
 - The base passes the in-app checks, and has no more slope seams than with the roofs off.
 - Roof blocks are built: smooth roofs are mostly slopes; stepped roofs have none.
 - Every roof block stands over a room or wall of the floor below, never out over open ground.
 - On a plan mirrored both ways, the roofs mirror both ways.
-- Round rooms and a round core keep their domes. A square core with a floor over it keeps its ceiling, and the top floor gets the roof. With ArchitectureCraft shapes off, a smooth roof is built stepped.
+- Round rooms and a round core keep their domes. A square core with a floor over it keeps its ceiling, and the top floor gets the roof. With sloped shapes off, a smooth roof is built stepped.
 - Off by default: a plan builds the same as before (same size, height and blocks). Randomize gives pyramid roofs to about 10% to 45% of castles and 5% to 16% of other bases, roughly half of them smooth, keeps a locked choice, and leaves every other pick as it was.
 
 ### Pyramids
@@ -480,14 +482,14 @@ Run them with `npm test` (Node 20 or newer).
 <!-- test: tomb-world pyramid (${name}): steep faces with glowing ridges and channels, a portal, corner fins and a crystal, passing every check -->
 <!-- test: tomb-world pyramid: every top, a necropolis on the smallest plot, and no lights -->
 <!-- test: Decay: worn blocks and missing slopes on the faces and outside walls only, no hole, the same each time, mirrored on a mirrored plan -->
-<!-- test: Tomb world and Jungle temple themes: every block in the catalogue, made by MV; the settings and parts show where they apply -->
+<!-- test: Tomb world and Jungle temple themes: every block in the catalogue, made by the Modded Metals tier; the settings and parts show where they apply -->
 *Tomb-world pyramids with smooth and stepped faces, with shapes off and low floors, mirrored both ways, and on a longer plot, some with Decay.*
 - Each base passes the in-app checks, with no slope seams, under every Top, without lights, and as the main pyramid of a 104 × 120 necropolis.
 - The faces are as steep as a Nubian pyramid's. They glow only along the corner ridges and in a channel at each floor. The crystal glows, is widest in the middle and stands on a dark neck.
 - Each corner has a fin that starts above the wall and steps down outwards. The portal is open from the front to the doorway, 6 wider at the front than at the wall, with a glowing edge; mirrored both ways there is one on every side.
 - Decay changes only plain blocks of the faces and outside walls. It adds nothing, takes away only slopes with a full block behind them, builds the same each time, and stays mirrored on a mirrored plan. On other layouts it does nothing.
 - Slopes that end beside a missing one don't count as slope seams.
-- Every block of the two themes is in the catalogue and can be made by MV. The Worn blocks part shows only on a pyramid with Decay, the Tower roofs part on every pyramid.
+- Every block of the two themes is in the catalogue and can be made by the Modded Metals tier. The Worn blocks part shows only on a pyramid with Decay, the Tower roofs part on every pyramid.
 
 ### Pyramid details and the necropolis's choices
 <!-- test: pyramid details: all are off by default and are settings of the page -->
@@ -507,7 +509,7 @@ Run them with `npm test` (Node 20 or newer).
 ### Pyramid extras
 <!-- test: pyramid extras (${name}): built where they belong, with no seams, warnings or failed checks -->
 <!-- test: pyramid extras start off (old plans build as before), change nothing on other layout styles, and show only where they apply -->
-*A stair up the front of step pyramids (deep and shallow terraces, mirrored, with tomb details); an entrance passage; the Grand Gallery; tomb details; a hidden chamber; shafts with relieving chambers; and everything at once on a true pyramid, a step pyramid and with ArchitectureCraft shapes off.*
+*A stair up the front of step pyramids (deep and shallow terraces, mirrored, with tomb details); an entrance passage; the Grand Gallery; tomb details; a hidden chamber; shafts with relieving chambers; and everything at once on a true pyramid, a step pyramid and with sloped shapes off.*
 - The base passes the in-app checks, with no slope seams and no warning that a stair, passage or gallery did not fit, and it builds differently from the same pyramid without the extras.
 - A stair up the front stands out from the south face; walking up its middle from the ground floor's level climbs at most one block at a time, on stairs, to the top floor.
 - An entrance passage runs three cells out from the ground floor's south doorway, with floor under it, headroom in it and a roof over it.
@@ -565,7 +567,7 @@ Run them with `npm test` (Node 20 or newer).
 <!-- test: talud-tablero plinth (${name}): a sloped course, a moulding, an open panel and a cornice along the outer walls, in place of the talus, passing every check -->
 <!-- test: roof combs (${name}): a three-tier crest with glowing top courses over the core or largest room of each building, mirrored with the plan, passing every check -->
 <!-- test: roof combs: a note when no building has a flat roof for one -->
-<!-- test: glowing ridge lines (${name}): outside corners and roof edges glowbrushed in their own blocks, mirrored with the plan, passing every check -->
+<!-- test: glowing ridge lines (${name}): outside corners and roof edges glowing in their own blocks, mirrored with the plan, passing every check -->
 <!-- test: glowing ridge lines: none with No light sources -->
 <!-- test: panelled perimeter wall (${name}): buttresses every 4 blocks and whole false doors between them, the gate left as it was, passing every check -->
 <!-- test: perimeter wall: gate posts only beside the gate, not on the wall across from it -->
@@ -577,7 +579,7 @@ Run them with `npm test` (Node 20 or newer).
 <!-- test: crypt levels: pillars standing on the ground are no slope seams, and a dark step by the way down is lit from the floor beside it -->
 <!-- test: crypt levels: none on a tomb, a note when no stairs fit, and the settings that go with them -->
 <!-- check: No two buildings had open ground between their doorways for a causeway. -->
-- **Corbelled corridor ceilings**: the base still passes the in-app checks. Every block it adds is an upside-down stair or a base block, put where there was air (or a floor block the corbels shade, glowbrushed by auto-lighting), 3 or more above the floor, so nobody's head meets it.
+- **Corbelled corridor ceilings**: the base still passes the in-app checks. Every block it adds is an upside-down stair or a base block, put where there was air (or a floor block the corbels shade, glowing by auto-lighting), 3 or more above the floor, so nobody's head meets it.
 - **Lit niches in corridor walls** (a ring plan, a castle, a cross mirrored both ways, a spine mirrored with 3 floors): the base still passes the in-app checks. Each niche is a lamp set into plain wall with a frame block over it and open air in front, and nothing else changes. A mirrored plan's niches mirror with it. With No light sources there are none.
 - **Obelisks** (one alone in a town mirrored side to side; three together in a castle's bailey and in an industrial district; a pair before each door of a cross plan, and of a spine mirrored both ways inside a perimeter wall): the base passes every in-app check it passed with them off. There are at least 2, each a plinth with a shaft and a tip, 7 high, with the middle one of three 9 high and two 7-high ones for each of those. Pairs come in twos, at most two for each doorway. A mirrored plan's obelisks mirror with it. A lone tower with no open ground gets a note saying none fit.
 - **Talud-tablero plinth** (a ring plan, a castle, a town, and a spine with shapes off and the talus ticked too): the base passes every in-app check it passed with it off, with no new slope seams. Along the outer walls stand more than 20 sloped cells (slopes, or stair blocks with shapes off) with a frame course over them, an open course and a frame cornice, and more than 4 full posts. With the talus ticked too, nothing is added outside those 4 courses: the plinth takes the talus's place.
@@ -643,7 +645,7 @@ Run them with `npm test` (Node 20 or newer).
 - No unsupported part is far from a pillar or the floor below.
 
 **Where pillars stand**
-- Pillars reach the ground and are full blocks (not round ArchitectureCraft pillars).
+- Pillars reach the ground and are full blocks (not round pillars).
 - They're evenly spaced along each overhanging wall, as near the set spacing as fits. There's one at each sharp corner and one each side of an opening.
 - No two are closer than half the spacing, except a pillar and its own mirror twin.
 - A pillar under a 45° cut corner moves up to 2 blocks in to where a whole base fits. If none fits, it stays as a plain column, cut to match the corner.
@@ -652,18 +654,18 @@ Run them with `npm test` (Node 20 or newer).
 - Each is either whole and fully under the floor above, or left off. None is ever half built.
 - No pillar or base block has air under it, and the base sits at the bottom of the pillar.
 - Every capital block has a full ceiling block above it, or a matching slope (40 random setups).
-- Bases and capitals only sit next to a pillar, and only use slopes when ArchitectureCraft is on.
+- Bases and capitals only sit next to a pillar, and only use slopes when sloped shapes are on.
 
 **The reported plan** (mirrored, round rooms, overhang 6)
 - Every pillar has a twin across both mirror lines.
 - Every pillar has all 8 plinth blocks or none.
 - The gaps along the long west side are within a block of their average, which is within a block of the spacing.
 
-### Slopes and ArchitectureCraft shapes
-<!-- test: slopes: chamfers lean into the wall, corners and roof edges are ArchitectureCraft shapes -->
+### Slopes and shapes
+<!-- test: slopes: chamfers lean into the wall, corners and roof edges are sloped shapes -->
 <!-- test: roof edges never overhang: every shaped block stands only on solid parts of the block below it -->
 <!-- test: cut outside corners are capped with a bevelled corner piece that meets both edge slopes face to face -->
-<!-- test: shape geometry agrees with ArchitectureCraft's own models (generated acmodels.js) -->
+<!-- test: shape geometry agrees with the models it was taken from (acmodels.js) -->
 <!-- test: sloped edges run on: almost no slope seams across styles, room shapes, floors, atriums and overhangs -->
 <!-- test: a 45° room corner under a chamfered ceiling is capped by a bevelled inner corner that meets the chamfers -->
 <!-- test: slope seams: a slope that stops short in the air, and two that meet at different angles, are found; flush ends are not -->
@@ -672,7 +674,7 @@ Run them with `npm test` (Node 20 or newer).
 <!-- test: service floors: the dark base lines above and below the crawl space run round the cut outside corners -->
 
 **Shapes**
-- The shape geometry matches ArchitectureCraft's own models.
+- The shape geometry matches the models it was taken from (ArchitectureCraft's).
 - Ceiling chamfers are solid against the wall and open away from it.
 - Corners and roof edges use the right shapes, facing the right way.
 - Roof edges never overhang: every shape stands only on solid parts of the block below.
@@ -694,16 +696,16 @@ Run them with `npm test` (Node 20 or newer).
 
 ### Floor designs and lights
 <!-- test: floor designs: every design is mirrored about the middle of the room both ways, and its lights are an even grid -->
-<!-- test: final floor pass: room lights only on the room's even grid; a ceiling light of the room below that falls elsewhere is hidden as a glowbrushed block of the design; the floors stay lit -->
-<!-- test: auto lights hide in the floor: a dark spot is fixed by glowbrushing the floor block there, not by a light block -->
+<!-- test: final floor pass: room lights only on the room's even grid; a ceiling light of the room below that falls elsewhere is hidden as a glowing block of the design; the floors stay lit -->
+<!-- test: auto lights hide in the floor: a dark spot is fixed by making the floor block there glow, not by a light block -->
 <!-- test: a room's own floor design overrides the building's -->
 <!-- test: machine pads: every pad is the size asked (one more only on the middle of an even side), framed by a one-block border, with walkways of 3 between pads and 2 at the walls; mirrored -->
 <!-- test: machine pads in the build (random bases): pads square and framed, never against a wall or under a light, bigger with later progress, mirrored plans stay mirrored -->
-<!-- test: districts: auto-lighting outdoors leaves no light block on the ground, even on grass paths and gravel; each light is a glowbrushed ground block -->
-<!-- test: districts without light poles: no poles; the paving at each pole spot is glowbrushed instead, and with auto-lighting nothing outside is dark or a light block -->
+<!-- test: districts: auto-lighting outdoors leaves no light block on the ground, even on grass paths and gravel; each light is a glowing ground block -->
+<!-- test: districts without light poles: no poles; the paving at each pole spot glows instead, and with auto-lighting nothing outside is dark or a light block -->
 <!-- test: no light sources (random bases): no block gives light or glows, nothing is lit, the names say plain blocks, dark spots are not a problem, and the build keeps its shape but for light poles -->
 <!-- test: wall light bars (random bases): on every straight wall panel the bars are spread evenly, mirrored about its middle and at most the light spacing apart -->
-<!-- test: glowpainted dome lights: glowbrushed ceiling blocks on the inside of each dome, facing the room, and much brighter domes; none with the option off -->
+<!-- test: dome lights: glowing ceiling blocks on the inside of each dome, facing the room, and much brighter domes; none with the option off -->
 
 **Designs**
 - At least 20 designs, each using only the room's floor, second-tone and accent blocks.
@@ -714,15 +716,15 @@ Run them with `npm test` (Node 20 or newer).
 **Machine pads**
 - For every pad size and room widths from 5 to 70: each pad is exactly the size asked, framed by a one-block border, with walkways at least 3 wide between pads and at least 2 at the walls. Only a single pad on the middle of an even-width room on the plan's mirror line is one block wider.
 - The pads mirror about the room's middle. An even room off the mirror line keeps its spare row on the side towards the middle of the plot, so the room's mirror twin matches it.
-- A size that doesn't fit gives the accent border design instead. Auto picks the size for the stage of My progress (7 with none set), and a size picked by hand wins.
-- On ten random bases built at LV and at ZPM: every pad is square, framed, inside its room, with clear floor round it and no light on it. Pads are bigger at ZPM, and mirrored plans keep their pads mirrored.
-- Machine outlines, on five random bases at LV, EV, LuV, HV and with no progress set: each machine stands on a pad, fits within it and within the clear height above it, is no later than My progress, and stands only in empty space. The build is unchanged, and the schematic is the same with outlines on.
+- A size that doesn't fit gives the accent border design instead. Auto picks the size for the tier of My progress (7 with none set), and a size picked by hand wins.
+- On ten random bases built at T1 and at T12: every pad is square, framed, inside its room, with clear floor round it and no light on it. Pads are bigger at T12, and mirrored plans keep their pads mirrored.
+- Machine outlines, on five random bases at T1, T5, T8, T2 and with no progress set: each machine stands on a pad, fits within it and within the clear height above it, is no later than My progress, and stands only in empty space. The build is unchanged, and the schematic is the same with outlines on.
 <!-- test: machine outlines: each fits its pad and headroom, is no later than My progress, stands in the air, and is never exported -->
 
 **Room lights**
 - Lights sit on an even grid centred on the room: lines mirrored, at most one spacing apart, outer lines at most half a step from the walls.
 - An even-sized room gets mirrored pairs, never a doubled middle line.
-- After the final floor pass, visible lights are only on the grid. A ceiling light of the room below that must stay elsewhere is glowbrushed into the design instead.
+- After the final floor pass, visible lights are only on the grid. A ceiling light of the room below that must stay elsewhere is hidden in the design as a glowing block instead.
 - No floor is dark afterwards.
 
 **Wall light bars** (20 random bases)
@@ -730,16 +732,16 @@ Run them with `npm test` (Node 20 or newer).
 - Window columns sit between the bars, at least 2 blocks from each bar and from the panel's ends.
 
 **Auto-lighting**
-<!-- test: auto-lighting has no low cap: large bases that need hundreds of lights (a ring, a warehouse, a castle) end with no dark spot -->
+<!-- test: auto-lighting has no low cap: large bases that need many lights (a ring, a warehouse, a castle) end with no dark spot -->
 <!-- test: auto-lighting outdoors starts from a grid: open ground gets lights on a diagonal grid counted from the plot's nearest edges, so a mirrored plan gets mirrored ones -->
-<!-- test: auto-lighting lights roofs and terraces: every roof spot ends lit by glowbrushed roof blocks, some on the grid, none on parapets or merlons, mirrored on a mirrored plan -->
-- Large bases (a 144×144 ring of 3 floors, a 136×144 warehouse, a 144×144 castle) end with no dark spot, though at least one needs more than 400 lights (the old limit).
+<!-- test: auto-lighting lights roofs and terraces: every roof spot ends lit by glowing roof blocks, some on the grid, none on parapets or merlons, mirrored on a mirrored plan -->
+- Large bases (a 144×144 ring of 3 floors, a 136×144 warehouse, a 144×144 castle) end with no dark spot, though at least one needs more than 100 lights.
 - Outdoors, open ground first gets lights on a diagonal grid 12 apart, counted from the plot's nearest edges, so the grid is the same seen from either side (a mirrored plan gets mirrored lights). Most outdoor auto-lights on a big castle sit on the grid.
 - A dark spot on a stair step (which can't take a light) is lit from the nearest floor block within 3 that can.
-- Roofs and terraces (*a spine with no parapet, a stepped campus grid of 3 floors, a cross with battlements and parapet lamps, a castle, a grid mirrored both ways and a spine mirrored one way; no ceiling lights*): each has dark roof before auto-lighting, and after it every roof spot (the top of a full block over the building, not glass, a slope or the top of a parapet, merlon or bartizan) is at light 8 or more, and dark roof spots fall to under 5% in all. Each roof light is the roof block itself, glowbrushed; some sit on the 12-apart grid; the tops of parapets and merlons are left as they were. On a mirrored plan every roof light has its mirror image where the roof there is the same. The bases pass the in-app checks, and light is worked out for the two layers of air above the top block.
-- Indoors, a dark spot is fixed by glowbrushing the floor block, never by adding a light block.
-- Outdoors in districts, no light block is placed on the ground. A grass path that can't be glowbrushed takes the commonest neighbour that can, or the nearest paving within 3 blocks.
-- With "Light poles in districts" off, there are no poles. The paving where each pole would have stood is glowbrushed instead, and nothing outside is dark.
+- Roofs and terraces (*a spine with no parapet, a stepped campus grid of 3 floors, a cross with battlements and parapet lamps, a castle, a grid mirrored both ways and a spine mirrored one way; no ceiling lights*): each has dark roof before auto-lighting, and after it every roof spot (the top of a full block over the building, not glass, a slope or the top of a parapet, merlon or bartizan) is lit (light 1 or more), and dark roof spots fall to under 5% in all. Each roof light is the roof block itself, glowing; some sit on the 12-apart grid; the tops of parapets and merlons are left as they were. On a mirrored plan every roof light has its mirror image where the roof there is the same. The bases pass the in-app checks, and light is worked out for the two layers of air above the top block.
+- Indoors, a dark spot is fixed by making the floor block glow, never by adding a light block.
+- Outdoors in districts, no light block is placed on the ground. A grass path that can't glow takes the commonest neighbour that can, or the nearest paving within 3 blocks.
+- With "Light poles in districts" off, there are no poles. The paving where each pole would have stood glows instead, and nothing outside is dark.
 
 **No light sources** (16 random bases; a theme with glowing bars, a glowstone lamp on each pole, even glowstone walls)
 - No block in the build gives light or glows, and nothing anywhere is lit.
@@ -748,7 +750,7 @@ Run them with `npm test` (Node 20 or newer).
 - Dark spots don't count as a problem.
 
 **Domes**
-- With "Glowpainted lights in domes" on, each dome has glowbrushed blocks on an even lattice facing the room. The air under it is clearly brighter (more than 1.5 light on average).
+- With "Glowing lights in domes" on, each dome has glowing blocks on an even lattice facing the room. The air under it is clearly brighter (more than 1.5 light on average).
 - With it off, there are none.
 
 ### Themes
@@ -759,23 +761,21 @@ Run them with `npm test` (Node 20 or newer).
 - The classic themes (Timber hall, Stone keep, Nether fortress, End city) and the magical ones (Arcane sanctum, Alchemist's tower, Brass observatory, Tidecaller) are there. Stone and quartz, and Reactor, are gone.
 
 <!-- test: themes: PLAN_KEYS names every setting the planner stores in a plan -->
-- The list of every setting a plan can hold names each one the planner's code stores in a plan. The in-game mod uses that list to tell a plan made with a newer planner.
+- The list of every setting a plan can hold names each one the planner's code stores in a plan. 
 
 ### Block tiers
-<!-- test: block tiers: every block has a tier from Stone Age to UHV+ and a valid note -->
-- Every block in the list has a progression tier, Stone Age to UHV+, and its note (how it's made) is one in the list.
-- Fewer than 100 building blocks are new at UHV+, which is why the tiers after UV are one.
+<!-- test: block tiers: every block has a tier from T0 to T15, or No recipe found, and a valid note -->
+- Every block in the list has a OneBlock tier, T0 to T15, or is marked as having no recipe found, and its note (how it's made) is one in the list. Fewer than 12% have no recipe found. Framed blocks and glowstone dust are T1 at the latest.
 
 <!-- test: block tiers: well-known blocks get the expected tier -->
-- Stone, cobblestone and concrete are Stone Age; glass (alloy smelter) and netherrack are Steam; purpur (the End) is EV; the fusion machine casing is UV and the infinity coil UHV+.
-- Oak logs, planks and stripped logs (an axe on a log) are Stone Age; Barnarda C logs and their planks are UHV+ (planks take their own log, not any log).
+- Stone, glass, oak logs, planks and stripped logs are T0; diamond blocks and sea lanterns T3; quartz glass T4; netherite T5; end stone bricks and draconium T6; monolium T8, unununium T9 and singularium T11.
 
 <!-- test: my progress: the colour finder, gradients and palettes keep to blocks the player can make; none set, every block counts -->
-- With no progress set, blocks of every stage are found.
-- At Stone Age, Steam and LV in turn, the colour finder, a white-to-black gradient and a palette from one colour use only blocks of that stage or earlier.
+- With no progress set, blocks of every tier are found.
+- At T0, T1 and T2 in turn, the colour finder, a white-to-black gradient and a palette from one colour use only blocks of that tier or earlier.
 
 <!-- test: adapt to my tier: a stand-in is a block the player can make, of the same kind and close in colour -->
-- At Steam, purpur, purpur stairs, the fusion machine casing and the infinity coil each get a stand-in the player can make, of the same kind (stairs stay stairs).
+- At T1, end stone bricks and stairs, the clean stainless steel casing and the monolium block each get a stand-in the player can make, of the same kind (stairs stay stairs).
 
 ### Colour finder and gradients
 <!-- test: colour finder: hex to OKLab and back, nearest blocks closest first, exact colour first -->
@@ -837,7 +837,7 @@ Run them with `npm test` (Node 20 or newer).
 <!-- test: the Rooms list offers no room sizes on pyramids, tombs and necropolises, which keep their own -->
 <!-- test: machine pads in L-shaped rooms keep the walkway clear of the inner corner -->
 - Pyramids, tombs and necropolises keep their own room sizes, so the Rooms list has no size boxes for them; other styles have them as before.
-- On pyramids with L-shaped chambers, at three stages of progress, every machine pad has its border and a walkway 2 wide of plain floor all round it.
+- On pyramids with L-shaped chambers, at three tiers of progress, every machine pad has its border and a walkway 2 wide of plain floor all round it.
 - Over 6,000 random bases, pyramids, tombs and necropolises each come up about as often as any other style. Mirrored bases never get a tomb.
 - Their options vary on their own styles and stay at the defaults on every other; none gets service floors, overhangs, massing, machicolations or a pyramid roof. A necropolis's plot is at least 104 × 120. Locked settings are kept.
 - Each pyramid feature for any layout comes up now and then: the panelled wall only with a perimeter wall, crypt levels never on a tomb or with a hidden chamber, a talud-tablero never with a talus or on a castle.
@@ -873,11 +873,11 @@ Run them with `npm test` (Node 20 or newer).
 - The 3D view skips blocks that are completely behind others. On 4 random bases, from all four sides (one of them cut), every spot of the picture shows the same block and face as with every block drawn, and at least 3 in 10 blocks are skipped.
 
 ### Facing (turned exports)
-<!-- test: facing: every ArchitectureCraft shape, in every orientation, is solid in the same places once turned, and a slope rising north rises east after a clockwise turn -->
-<!-- test: facing: stairs, ladders, logs and quartz pillars turn with the build; other blocks are left alone -->
+<!-- test: facing: every sloped shape, in every orientation, is solid in the same places once turned, and a slope rising north rises east after a clockwise turn -->
+<!-- test: facing: stairs, ladders and logs turn with the build; other blocks are left alone -->
 <!-- test: facing: a turned build has every block moved and turned, ladders still hang on a wall, the schematic fits, and four turns give the build back -->
 - Every shape the planner uses, in all 24 orientations, is solid in the same places once turned. A slope rising north rises east after a clockwise turn.
-- Stairs, ladders, logs and quartz pillars turn the right way, and upside-down stairs stay upside down. Blocks with no direction are left alone.
+- Stairs, ladders and logs turn the right way, and upside-down stairs stay upside down. Blocks with no direction are left alone.
 - On three layouts with a basement and service floors:
   - every block lands in the right place, turned to match;
   - every ladder still has a wall behind it;
@@ -885,7 +885,7 @@ Run them with `npm test` (Node 20 or newer).
   - four quarter turns give back the original build.
 
 ### Ratchet
-*60 random bases from the randomizer and 30 more with overhangs, the same every run; every theme at each stage for Adapt to my tier; 40 more ground floors for room sizes; and 20 single-building and 10 district ground floors for sizes that make the plot grow.*
+*60 random bases from the randomizer and 30 more with overhangs, the same every run; every theme at each tier for Adapt to my tier; 40 more ground floors for room sizes; and 20 single-building and 10 district ground floors for sizes that make the plot grow.*
 <!-- test: ratchet: quality figures over a fixed set of random bases are no worse than the baseline -->
 - Ten figures may not get worse than the baseline in `tests/ratchet.json`:
   - bases that pass every in-app check (higher is better);
@@ -894,56 +894,51 @@ Run them with `npm test` (Node 20 or newer).
   - lights auto-lighting has to add;
   - overhanging cells far from a pillar (not a tomb's levels, which stand in earth);
   - pillars left as plain cut columns;
-  - dark spots on roofs and terraces: the top of a full block (not glass or a slope), open to the sky, over the building (for a tomb, its building on the surface), at light 7 or less (the highest roofs too, with the light above the model's top block);
-  - theme blocks that Adapt to my tier finds no stand-in of the same kind for, over every theme at each stage from Stone Age to EV;
+  - dark spots on roofs and terraces: the top of a full block (not glass or a slope), open to the sky, over the building (for a tomb, its building on the surface), in full darkness (light 0) (the highest roofs too, with the light above the model's top block);
+  - theme blocks that Adapt to my tier finds no stand-in of the same kind for, over every theme at each tier from T0 to T5;
   - blocks between the sizes set on rooms and the sizes they get, over 40 single-building ground floors (a set of its own) with two rooms each given a size up to 4 blocks off;
   - blocks between the sizes set on rooms and the sizes they get, over 20 single-building and 10 district ground floors (a set of its own) with one room each given a size 20 to 60 blocks bigger, each way, than it was laid out at, so the plot has to grow.
 - When a figure improves, `npm run ratchet` tightens the baseline to lock it in.
 - A deliberate trade-off is accepted with `npm run ratchet -- --accept`, with the reason in the commit message.
 
 ### Export and files
-<!-- test: schematic export: sizes, ids and glowing tile entities -->
-<!-- test: schematic works in Schematica and WorldEdit: both block mappings, shape tile entities as ArchitectureCraft saves them, paste offset -->
+<!-- test: export: every sloped shape, in every orientation, is a framed block with the same solid part in the game -->
+<!-- test: export: stairs, ladders, logs, fences, panes, walls and leaves get the block states the game would give them -->
+<!-- test: export: a framed block is lit when it, or the block it looks like, gives light -->
+<!-- test: light: slopes and stairs let light through their open sides only, as in the game -->
+<!-- test: export: a sloped or glowing block is a framed block that keeps the block it looks like, in all three exports -->
+<!-- test: export (random bases, every theme): both files hold every block of the build, all of them blocks the pack has -->
 <!-- test: block catalogue is well formed -->
 <!-- test: block catalogue from the game: real textures for nearly every block, and the game's own flags on known blocks -->
 <!-- test: top textures: grass and the other ground blocks show their own top texture on upward faces, their side texture elsewhere -->
 <!-- test: the page loads the current scripts (run npm run stamp after changing one) -->
+<!-- test: the text pages are up to date with the guide, the colour how-to, the changelog and the credits (run npm run docs) -->
 <!-- test: CHECKS.md describes every automated test, and lists none that are gone -->
 <!-- test: CHECKS.md describes every check the planner makes in the app, and lists none that are gone -->
 <!-- test: version: package.json, the page footer and the newest CHANGELOG.md release agree, and it is MAJOR.MINOR.PATCH -->
-- The schematic has the right sizes, block ids, and tile entities for glowing and shaped blocks.
-- It works in both Schematica and WorldEdit, with shapes saved the way ArchitectureCraft saves them and the right paste offset.
+- A framed block's state says it is lit when it glows or looks like a block that gives light. Without that it stays dark in the game.
+- Light passes a slope or a stair through the sides it leaves open, and not through its back or bottom. A lit slope lets light through every side, as FramedBlocks does. (Checked in the game with 23 bases, one per theme: no spot was darker there than the planner says.)
+- Each sloped shape, in each of its orientations, is exported as the FramedBlocks piece and state whose solid part, measured in the game (`tests/data/framed-shapes.json`), is nearer to the shape the planner draws than that of any other state of the piece.
+- Stairs (corners too), ladders, logs, fences, panes, walls and leaves get the block states the game would work out for them from the blocks beside them. Leaves are set not to decay.
+- The Create file, the WorldEdit file and the setblock commands each write a sloped or glowing block as a framed block with the block it looks like, lit or not. WorldEdit's paste offset puts the main floor in place of the block underfoot.
+- *24 random bases, with every kind of theme, all four facings, with and without a progress tier*: both files, read back, hold exactly the blocks of the build, and every block they name is one the pack has.
 - The block catalogue is well formed.
-- The catalogue holds the game's data: over 12,000 entries, under 3% with a guessed colour, every texture in the atlas. Known blocks carry the game's flags: stone is a plain full block, glass is see-through but full, stairs aren't full, grass is full with differing sides, a chest is a tile entity, lavastone is solid.
-- Grass, mycelium, podzol, farmland and dirt paths each have a top texture of their own in the atlas, and the free view draws it on a block's top face only, the side texture on the other five.
-- The page loads the current scripts (this catches a forgotten `npm run stamp`).
+- The catalogue holds the game's data: over 20,000 blocks, each once, under 12% with a guessed colour (blocks the game tints in code, mostly leaves of modded trees), every texture in the atlas. Known blocks carry the right flags: stone is a plain full block, glass is see-through but full, stairs aren't full, grass is full with differing sides, a furnace is a block entity, sand, gravel and concrete powder fall, a Luminax block gives light.
+- Grass, mycelium and podzol each have a top texture of their own in the atlas, and the free view draws it on a block's top face only, the side texture on the other five.
+- The page loads the current scripts (this catches a forgotten `npm run stamp`), and the guide, colour how-to, changelog and credits pages match the files they are made from (`npm run docs`).
 - This file is complete: every test and in-app check is described here, and nothing listed is gone from the code.
 - The version number is the same in package.json, at the foot of the planner page and in the newest numbered release of CHANGELOG.md, and it has the MAJOR.MINOR.PATCH form.
 
-### Shared core for the in-game mod
-The in-game mod (see MOD-PLAN.md) runs the planner's own scripts, without a browser. These tests keep that part of the planner free of the page.
-<!-- test: pipeline builds the same .schematic as the page, byte for byte, for every plan in tools/parity/page-schematics.jsonl -->
-<!-- test: shared core: no browser APIs in the modules the mod runs -->
+### Core that runs outside the page
+<!-- test: shared core: no browser APIs in the modules that build a base -->
 <!-- test: share codes: written and read back, read from a whole link, and the same as raw DEFLATE made elsewhere -->
-<!-- test: schematic strings: UTF-8 exactly as TextEncoder writes it -->
-<!-- test: the mod's Rooms changes set and clear a room's size -->
-<!-- test: the mod's rooms list has the machines to fit, the size for all rooms and its note -->
-- Building a plan outside the page gives the same .schematic file, byte for byte, as pressing the download button in the page (recorded from 1.14.1), for 40 random plans (with themes, castles, cross buildings, all four facings, with and without a progress tier). The page's files are fingerprinted in `tools/parity/page-schematics.jsonl`; `node tools/parity/web-schematics.mjs --check tools/parity/page-schematics.jsonl` checks them again in a real browser.
-- The scripts the mod runs use no browser features (the page, storage, the network, the browser's text and compression tools).
-- A share code reads back to the same settings, also from a whole link, and a code made by another DEFLATE (as the mod's Java will make) reads the same. Text that isn't a code is turned down.
-- Names in a schematic are written as UTF-8 exactly as the browser writes them, odd characters included.
-- The mod's Rooms changes set and clear a room's size (`size`) and a district building's (`bsize`), through the same `room` call the page's Rooms list uses. A change to the width alone keeps the length, and the other way round.
-- The mod's rooms list carries what its size boxes need: the machine sizes to fit, the size for all rooms with its note, and none of it on layouts whose rooms can't be sized.
-- Outside `npm test`, `node tools/parity/web-schematics.mjs --check tools/parity/page-schematics.jsonl` opens the 40 plans in the page in a real browser and checks each download against the recording, and `--randomize-check tools/parity/page-randomize.jsonl` presses the page's Randomize button with a seeded random generator and checks the base it keeps against a recording of 12 presses. Both recordings were made from the page at 1.14.1, before the shared core. `--randomize` checks the page's Randomize against the shared code given the same numbers. The bundled core (`tools/core-bundle`, `node check.mjs`) is run in a bare JavaScript context, with no browser or Node features, and builds the same 40 plans byte for byte as the page, and the same random bases. The `Core bundle` workflow runs both.
-
-### The in-game mod, on the page
-<!-- test: mod link: About, the footer and the Export dialog link to the in-game mod -->
-<!-- test: mod link: the one-time window links to the mod, and once closed is not shown again -->
-- The page tells players they can use the planner fully in game: About, the footer and the Export dialog link to the GTNH Base Planner mod and its download.
-- On the first visit a window says the same, with the same links. Once it is closed (its Close button, Esc, or a click outside it) the browser remembers, and it is not shown again.
+<!-- test: exported strings: UTF-8 exactly as TextEncoder writes it -->
+- The scripts that build a base use no browser features (the page, storage, the network, the browser's text and compression tools), so the tests and tools can run them in Node.
+- A share code reads back to the same settings, also from a whole link, and a code made by another DEFLATE reads the same. Text that isn't a code is turned down.
+- Names in an exported file are written as UTF-8 exactly as the browser writes them, odd characters included.
 
 ### Settings as data
-The page's settings controls are also written down as data in `docs/js/settings.js`, so the in-game mod can draw the same controls (see MOD-PLAN.md §2.2). The page takes its rules for which controls show from the same file.
+The page's settings controls are also written down as data in `docs/js/settings.js`. The page takes its rules for which controls show from the same file.
 <!-- test: settings.js describes the settings panels exactly as index.html has them -->
 <!-- test: settings.js describes the settings windows and the Randomize switches exactly as index.html has them -->
 <!-- test: every setting a plan holds has a control in settings.js, or a place it is set -->
@@ -954,10 +949,10 @@ The page's settings controls are also written down as data in `docs/js/settings.
 - Every setting a plan holds has a control in settings.js, or is listed with the place it is set instead (the theme, the per-floor plans, the rooms, the padlocks, placement). No control is for a setting the plan doesn't hold.
 - Every control and label that the show-and-hide rules in settings.js refer to exists in the page.
 - Setting a value from a control changes the plan as the page does: numbers are rounded and kept in range (the atrium no higher than the floors), a tower's domes become spires, only one mirror switch stays on, and a section's padlock locks every setting in it and in its windows.
-- For every style, with one floor and with three, the controls settings.js gives the mod (`form`) carry the plan's values, show and hide as the page's rules say, offer every style and progress stage, and relabel Rooms for districts.
+- For every style, with one floor and with three, the controls settings.js gives (`form`) carry the plan's values, show and hide as the page's rules say, offer every style and OneBlock tier, and relabel Rooms for districts.
 
 ### Blocks as data
-The page's Blocks section (which parts show, their groups, the themes, Adapt to my tier and the materials list) is in `docs/js/parts.js`, so the in-game mod shows the same (see MOD-PLAN.md phase 5).
+The page's Blocks section (which parts show, their groups, the themes, Adapt to my tier and the materials list) is in `docs/js/parts.js`.
 <!-- test: every part is in one group of the Blocks list, or under Other -->
 <!-- test: the Blocks form shows exactly the parts that matter for each style and floor count -->
 <!-- test: Adapt to my tier is offered only once a progress is set -->
@@ -969,12 +964,12 @@ The page's Blocks section (which parts show, their groups, the themes, Adapt to 
 - For every style, with one floor and three, with and without a basement, the Blocks list shows exactly the parts that matter for the plan, in groups with none empty, and lists every theme.
 - With no progress set, no block counts as past it and Adapt to my tier is not offered.
 - Choosing a theme gives every part its block; choosing one part's block keeps the rest and the plan shows "Custom blocks".
-- Adapt to my tier, for every theme at the second stage, swaps blocks only for ones the player can make and names the theme it came from; the themes past the player's stage are marked.
+- Adapt to my tier, for every theme at T1, swaps blocks only for ones the player can make and names the theme it came from; the themes past the player's tier are marked.
 - The materials list adds up to every block in the build, most first.
-- The block picker lists the blocks with every word looked for (in a group when one is chosen), or the nearest to a colour first; every row shows the stage it needs, and "I can make it" is offered once a progress is set.
+- The block picker lists the blocks with every word looked for (in a group when one is chosen), or the nearest to a colour first; every row shows the tier it needs, and "I can make it" is offered once a progress is set.
 
 ### Gradients, palettes, rooms and notes as data
-The page's gradient maker, palette generator, Rooms section and the notes and light levels under the results are in `docs/js/gradients.js`, `rooms.js` and `results.js`, so the in-game mod shows the same (see MOD-PLAN.md phase 5).
+The page's gradient maker, palette generator, Rooms section and the notes and light levels under the results are in `docs/js/gradients.js`, `rooms.js` and `results.js`.
 <!-- test: the gradient maker starts from the part's block, keeps steps picked by hand and applies what it shows -->
 <!-- test: the palette generator gives a block to every ticked part and applies only those -->
 <!-- test: the Rooms section lists every room, and renames and recolours keep to their room -->
@@ -982,4 +977,4 @@ The page's gradient maker, palette generator, Rooms section and the notes and li
 - For every part that takes a gradient, a new gradient starts from the part's block with 6 steps, keeps between 2 and 16 steps, takes a middle block, keeps a step picked by hand, and once applied opens again the same; its preview uses only its steps; Remove takes it away.
 - On random bases, the palette generator gives a block to every ticked part, leaves an unticked part's block alone when applied, refuses a colour that isn't one, and draws its preview.
 - On random bases, the Rooms list has every room of the first floor; a renamed room keeps its colour and floor design, an empty name goes back to the first one, and Reassign colours and Reset work.
-- A base asked for more rooms than fit says so; a base at the first stage is told which blocks it can't make yet; the light levels have a bar for every height, marked low under 90%.
+- A base asked for more rooms than fit says so; a base at T0 is told which blocks it can't make yet; the light levels have a bar for every height, marked low under 90%.
