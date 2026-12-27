@@ -2,6 +2,8 @@
 
 Design a base for the **Project OneBlock** modpack (0.1.7, Minecraft 1.21.1) in your browser, then build it in the game with Create's Schematicannon.
 
+**[Open the planner](https://pabessero.github.io/Base-Generator/)**
+
 This is a fork of [Base-Generator](https://github.com/DruidicData/Base-Generator), the GTNH Base Planner by [DruidicData](https://github.com/DruidicData), changed for Project OneBlock. What is different is in the [changelog](CHANGELOG.md).
 
 - Pick a size, a room count and a layout style. The planner lays out connected rooms, corridors and stairs.
@@ -12,7 +14,7 @@ This is a fork of [Base-Generator](https://github.com/DruidicData/Base-Generator
 
 ## Quick start
 
-1. Start it: `npm run serve` (Node 20 or newer, nothing to install), then open http://localhost:8765/. Or host the `docs/` folder on any web server.
+1. [Open the planner](https://pabessero.github.io/Base-Generator/). To run it on your own computer instead: `npm run serve` (Node 20 or newer, nothing to install), then open http://localhost:8765/.
 2. **Pick a layout**: a style, a footprint and a room count. Or press **Randomize** for a base that's already checked.
 3. **Add floors** if you want more than one storey, a basement or overhangs.
 4. **Choose blocks**: a theme, then change any part you like.
