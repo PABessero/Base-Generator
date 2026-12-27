@@ -8,7 +8,7 @@
 import { floorLays, floorPlan, roomKey } from './plans.js';
 import { build, computeLight, fixDarkSpots, lightStats, ROLES } from './build.js';
 import { STYLES, RANDOM_PLOT, isWheel } from './layout.js';
-import { computeWheel } from './wheel.js';
+import { computeWheel, wheelBlocks } from './wheel.js';
 import { evenRooms } from './oddrooms.js';
 import { stairTowersOn } from './stairtowers.js';
 import { setOtherGroup, setProgress, canMake } from './colour.js';
@@ -129,7 +129,7 @@ export function makeFloors(S, cat, bump) {
     const acc = roomAccents(S, cat, l, k);
     accs.push(acc);
     const plain = r => S.noLights ? unlit(cat, r) : r;
-    accInfo.push(acc.map(a => a ? { accent: blockInfo(cat, plain(a.accent)), bar: blockInfo(cat, plain(a.bar)), floor: a.floor } : null));
+    accInfo.push(acc.map(a => a ? { accent: blockInfo(cat, plain(a.accent)), bar: blockInfo(cat, plain(a.bar)), floor: a.floor, wheel: a.floor === 'wheel' ? wheelBlocks(cat) : null } : null));
   });
   return { lays, accs, accInfo, noWell, atriumCut };
 }

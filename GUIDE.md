@@ -165,11 +165,12 @@ Several buildings with streets and open ground between them. Each building has i
 
 ### Ready-made layout: Square ring
 [Open the Square ring](https://pabessero.github.io/Base-Generator/#layout=square-ring) and change anything you like. It is the tier wheel made square, for bases whose machines stand along the walls.
-- **A room for each tier**, T0 at the top right of the middle and on clockwise. Each is at least 25 × 25 inside, with four or six marked 5 × 5 spaces in the middle and 95 blocks or more of straight wall round them.
-- **A power hall in the centre**, 49 × 49 inside and 21 high, with four 19 × 19 pads. Each pad holds one of Mekanism's largest reactors, turbines or induction matrices (18 × 18).
-- A corridor 5 wide joins every room to the hall, with a way out on each side.
+- **A room for each tier**, T0 at the top right of the middle and on clockwise. Each is at least 25 × 25 inside, with four marked 5 × 5 spaces in the middle and about 95 blocks of straight wall round them.
+- **A power room in each corner**, 25 × 25 inside and 21 high, with a 19 × 19 pad. You reach it through the tier room beside it: T1, T6, T9 or T14. Each pad holds one of Mekanism's largest reactors, turbines or induction matrices (18 × 18).
+- **A hall in the centre**, 65 × 65 inside and 21 high, with the quest book's wheel as its floor. Each wedge has its tier's colour. The floor is flat and empty, so you can build on it.
+- A corridor 5 wide joins every tier room to the hall, with a way out on each side.
 
-It is large, so build it in parts: the power hall and the corridor first, then a tier's room when you reach that tier.
+It is large, so build it in parts: the hall and the corridor first, then a tier's room when you reach that tier.
 
 ### Tier wheel
 An open round platform instead of a building, after the wheel in the pack's quest book. It is one layer of floor, so you can build on it as you like.
@@ -265,6 +266,7 @@ In the Rooms list, each room has two boxes for its size inside the walls, **widt
 - Walls move until the room is that size: the blocks come from the rooms next to it, a corridor keeps its width, and a mirrored plan stays mirrored. The room keeps its name, colours and floor design.
 - Walls never move so far that a room loses its doorway or a corridor is cut in two (this also applies to Odd room sizes).
 - **Fit a machine** fills in a size for a multiblock (3 × 3 up to 15 × 15): room for the machine, a one-block border for hatches and cables, and a walkway 3 wide round it, as Machine pads lays them.
+- **Height**: a room on the top floor can have its own ceiling height, for one tall machine. Blank means the Room ceiling height.
 - **↺** puts the room back to the size it was laid out at.
 - While you type a size, the room is outlined in the plan view.
 - With Odd room sizes on, an even size is built a block larger, and the room says so.
@@ -365,7 +367,7 @@ A crawl space between each pair of floors (2+ floors), for cables and pipes.
 ## 3 Heights and floor designs
 
 - Ceiling heights for rooms, the hub and corridors, plus doorway height.
-- **24 floor designs**, after common Minecraft floor patterns: checkerboards, borders, stripes, chevrons, a compass star, a rosette, basket weave and more. "Mixed" gives each room its own, and each room can pick its own in the Rooms list.
+- **24 floor designs**, after common Minecraft floor patterns: checkerboards, borders, stripes, chevrons, a compass star, a rosette, basket weave and more. "Mixed" gives each room its own, and each room can pick its own in the Rooms list. The Rooms list also has the **Tier wheel**, the quest book's wheel drawn as wide as the room allows.
 - **Machine pads** lays out square pads for multiblocks: each pad in the second tone, framed by a one-block accent border for hatches, cables and pipes, with walkways at least 3 wide between pads and 2 at the walls. Lights go only in the walkways. **Machine pad size** offers 3, 5, 7, 9, 11 or 15 or **Auto**: a size that grows with your **My progress** tier (5 up to T3, 7 up to T6, 9 up to T8, 11 up to T11, 15 after; 7 with none set), smaller where a room is too small. Rooms too small for a pad get an accent border.
 - Each design is centred on its room.
 - Room lights sit on an even grid. A light that can't go on the grid is hidden in the design as a glowing block instead, so the pattern isn't broken.

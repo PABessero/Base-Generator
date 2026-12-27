@@ -2,7 +2,7 @@
  "style": "ring",
  "width": 163,
  "length": 163,
- "rooms": 17,
+ "rooms": 21,
  "symmetric": true,
  "oddRooms": true,
  "allRoomSize": {
@@ -22,22 +22,26 @@
  "paletteFrom": "Space station",
  "roomNames": {
   "North Room 3": "T0 Beginnings",
-  "North-West Room 3": "T1 Surface",
-  "North-West Room 4": "T2 Depths",
+  "North-West Room 5": "T1 Surface",
+  "North-West Room 6": "T2 Depths",
   "West Room 3": "T3 Nether",
   "West Room 6": "T4 Gemstones",
-  "North-West Room 8": "T5 Modded Metals",
-  "North-West Room 6": "T6 The End",
+  "North-West Room 12": "T5 Modded Metals",
+  "North-West Room 9": "T6 The End",
   "North Room 5": "T7 Ancient",
   "North Room 4": "T8 Monolium",
-  "North-West Room 5": "T9 Unununium",
-  "North-West Room 7": "T10 Storm",
+  "North-West Room 8": "T9 Unununium",
+  "North-West Room 11": "T10 Storm",
   "West Room 5": "T11 Singularium",
   "West Room 1": "T12 Chaos",
-  "North-West Room 2": "T13 Ether",
-  "North-West Room 1": "T14 Stellar",
+  "North-West Room 3": "T13 Ether",
+  "North-West Room 2": "T14 Stellar",
   "North Room 1": "T15 Monolith",
-  "Core": "Power"
+  "North-West Room 1": "Power North-West",
+  "North-West Room 4": "Power North-East",
+  "North-West Room 7": "Power South-West",
+  "North-West Room 10": "Power South-East",
+  "Core": "Tier wheel"
  },
  "roomOverrides": {
   "T0 Beginnings": {
@@ -200,12 +204,60 @@
     "meta": 0
    }
   },
-  "Power": {
-   "size": {
-    "w": 49,
-    "l": 49
+  "Power North-West": {
+   "accent": {
+    "id": "minecraft:blue_concrete",
+    "meta": 0
    },
-   "floor": "pads:19"
+   "bar": {
+    "id": "luminax:blue_luminax_block",
+    "meta": 0
+   },
+   "floor": "pads:19",
+   "height": 21
+  },
+  "Power North-East": {
+   "accent": {
+    "id": "minecraft:blue_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:blue_luminax_block",
+    "meta": 0
+   },
+   "floor": "pads:19",
+   "height": 21
+  },
+  "Power South-West": {
+   "accent": {
+    "id": "minecraft:blue_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:blue_luminax_block",
+    "meta": 0
+   },
+   "floor": "pads:19",
+   "height": 21
+  },
+  "Power South-East": {
+   "accent": {
+    "id": "minecraft:blue_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:blue_luminax_block",
+    "meta": 0
+   },
+   "floor": "pads:19",
+   "height": 21
+  },
+  "Tier wheel": {
+   "size": {
+    "w": 65,
+    "l": 65
+   },
+   "floor": "wheel"
   }
  },
  "palette": {

@@ -535,10 +535,14 @@ Run them with `npm test` (Node 20 or newer).
 
 ### Ready-made layouts
 <!-- test: ready-made layouts: each opens as the page opens it and passes every check -->
-<!-- test: square ring: every tier has a room with four 5 × 5 spaces or more and 90 blocks of straight wall, and the power hall four 19 × 19 pads -->
+<!-- test: square ring: every tier has a room with four 5 × 5 spaces or more and 90 blocks of straight wall, and each corner a power room with a 19 × 19 pad -->
+<!-- test: tier wheel floor: every tier's colour in its own wedge, clockwise from the north, and nothing standing on it -->
+<!-- test: a room's own ceiling height raises that room only, and blank goes back to the building's -->
 <!-- test: a floor design set for one room, with its own pad size, is the one built there -->
 - Every file in `docs/layouts` holds only settings the planner knows, and its base passes the in-app checks with no dark spots and no blocks past T2.
-- In the Square ring the 16 tiers follow clockwise from the north. Each room is 25 × 25 or more, with 4 or more 5 × 5 pads and 90 blocks or more of straight wall in runs of 5 or longer. The power hall has four 19 × 19 pads with at least 18 clear blocks above them.
+- In the Square ring the 16 tiers follow clockwise from the north. Each room is 25 × 25 or more, with 4 or more 5 × 5 pads and 90 blocks or more of straight wall in runs of 5 or longer. Each corner is a power room with one 19 × 19 pad and at least 18 clear blocks above it.
+- The Tier wheel floor design has each tier's colour in its own wedge, with nothing standing on it.
+- A room's own ceiling height makes the base that much taller and passes the in-app checks. Blanking it leaves no setting behind.
 - A room set to machine pads of one size gets pads of that size, whatever the building's floor design, and the rooms beside it keep the building's.
 
 ### Tier wheel

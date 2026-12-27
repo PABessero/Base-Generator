@@ -140,6 +140,38 @@ function pattern(w) {
   return cell;
 }
 
+// The wheel as the floor of a room (its floor design 'wheel'): what the cell (x, z) from the room's middle is made of,
+// in a circle of radius R, or null outside it. A tier's number, or 'dark', 'floor', 'line', 'light' or 'heart'. In the
+// quest book's proportions: rim, wedges, ring line, a thinner band fading inwards, ring line, dark middle, heart.
+export function wheelFloor(x, z, R) {
+  const r = Math.hypot(x, z), at = f => Math.round(R * f), ring1 = at(0.68), ring0 = at(0.5);
+  if (r > R) return null;
+  const t = tierAt(x, z), split = lineDist(x, z) < 0.75;
+  if (R >= 14) {
+    const hx = Math.round(x) + 4, hz = Math.round(z) + 4;
+    if (HEART[hz]?.[hx] === 'X') return 'heart';
+    if (Math.abs(r - 6) < 0.5) return lineDist(x, z) < 0.6 ? 'dark' : t;
+  }
+  // a light in the middle of each wedge on both ring lines, in a diamond of the tier's colour
+  for (const q of [ring1, ring0]) {
+    const b = (t + 0.5) * 2 * Math.PI / TIERS, d = Math.abs(Math.round(x) - Math.round(q * Math.sin(b))) + Math.abs(Math.round(z) + Math.round(q * Math.cos(b)));
+    if (d < 2) return d ? t : 'light';
+  }
+  if (r > R - 1.5) return split ? 'dark' : t;
+  if (r > R - 2.9) return 'dark';
+  if (r > ring1 + 1.5) return split ? 'dark' : t;
+  if (Math.abs(r - ring1) <= 1.5) return Math.abs(r - ring1) < 0.7 ? 'line' : 'dark';
+  if (r > ring0 + 0.5) return split ? 'dark' : BAYER[(Math.round(x) & 3) + 4 * (Math.round(z) & 3)] < 3 + 12 * (r - ring0) / Math.max(1, ring1 - ring0) ? t : 'floor';
+  if (r > ring0 - 0.8) return 'line';
+  const a = (Math.atan2(x, -z) + 2 * Math.PI) % (2 * Math.PI);
+  return Math.abs(r - ring0 * 0.8) < 0.5 && Math.floor(a / (2 * Math.PI) * 32) % 2 === 0 ? 'floor' : 'dark';
+}
+// the blocks of a wheel floor, by what wheelFloor gives; those past the player's progress as the nearest they can make
+export function wheelBlocks(cat) {
+  const make = (id, hex) => { const row = blockInfo(cat, { id, meta: 0 }); return canMake(row) ? row : nearest(hex || row.color, cat.rows, 1)[0]?.row || row; };
+  return { ...TIER_COLOURS.map(([hex, id]) => make(id, hex)), dark: make(QUEST.dark), floor: make(QUEST.floor), line: make(QUEST.line), heart: make(QUEST.line) };
+}
+
 // ---------------------------------------------------------------- the build
 export function computeWheel(S, cat) {
   const w = wheelPlan(S), { size: N, radius: R } = w, NN = N * N, cell = pattern(w), pal = paletteInfo(S, cat);

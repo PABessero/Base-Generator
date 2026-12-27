@@ -11,6 +11,11 @@ The planner uses [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH. 
 
 The version shows at the foot of the planner page.
 
+## 1.3.0 — 2026-12-27
+- **Square ring:** the four corner rooms are power rooms now, each with a 19 × 19 pad under a 21 high ceiling. The 16 tier rooms stand between them, and the hall in the middle has the quest book's wheel as its floor. A plan saved from the old layout stays as it was.
+- **New floor design for a room: Tier wheel.** Pick it in the Rooms list. It draws the wheel as wide as the room allows.
+- **A room's own ceiling height**, beside its size in the Rooms list, for rooms on the top floor.
+
 ## 1.2.0 — 2026-12-27
 - **Ready-made layout: Square ring.** A room for each OneBlock tier round a power hall, opened by a link: `#layout=square-ring` after the planner's address. See the guide.
 - **Machine pads of 19 × 19**, for Mekanism's largest reactors, turbines and induction matrices. A room can have its own pad size: pick it as the room's floor design in the Rooms list.

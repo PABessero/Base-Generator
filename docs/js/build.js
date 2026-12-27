@@ -6,6 +6,8 @@ import { designFor, designAt, roundDesignAt, axes, isSlot, lines, padFor, EDGE }
 import { SHAPE, SHAPE_NAME, HANGING, faceMask, faceSeam, slopeSeams, orient, wedgeUp, wedgeDown, wedgeVertical, cornerInUp, cornerInDown, cornerCap, cornerOutUp, cornerOutDown } from './shapes.js';
 import { framedSolid } from './framed.js';
 import { kindOf } from './schematic.js';
+import { roomKey } from './plans.js';
+import { wheelFloor } from './wheel.js';
 
 export const ROLES = [
   { key: 'wall', label: 'Walls', hint: 'Main wall surface' },
@@ -167,8 +169,10 @@ export function build(layIn, cfg, palette, roomAccent) {
   // the surface the top floor; no windows or roofs below ground, and earth round it all
   const tomb = Array.isArray(layIn) && layIn.tomb || null;
   const keep = tomb ? new Set() : null;
+  // a room's own height (Rooms list), where its ceiling is the roof
+  const ownH = s => s.kind === 'room' && s.name ? Math.min(40, cfg.roomOverrides?.[roomKey(N - 1, s.name)]?.height | 0) : 0;
   // (a stair tower is as tall as the space behind its doorway, so their roofs meet flush)
-  const topH = s => { if (shell && KF === N - 1) return Math.max(3, cfg.storeyH | 0 || 6); if (capped) return lays[N - 1].spaces.some(q => q.temple && q.area) ? cfg.hubH : cfg.roomH; if (s.pylon) return Math.min(40, (cfg.hubH | 0) + 8); const k = s.like || s.kind; return k === 'hub' ? cfg.hubH : k === 'corridor' ? cfg.corrH : cfg.roomH; };
+  const topH = s => { if (shell && KF === N - 1) return Math.max(3, cfg.storeyH | 0 || 6); if (capped) return lays[N - 1].spaces.some(q => q.temple && q.area) ? cfg.hubH : cfg.roomH; if (s.pylon) return Math.min(40, (cfg.hubH | 0) + 8); const k = s.like || s.kind; return k === 'hub' ? cfg.hubH : k === 'corridor' ? cfg.corrH : ownH(s) || cfg.roomH; };
   const maxTop = Math.max(...lays[N - 1].spaces.filter(s => s.area > 0).map(topH), 3);
   const lowH = Math.max(3, cfg.storeyH | 0 || 6);                     // clear height of every floor but the top one
   const BF = cfg.basement && !tomb ? Math.max(2, cfg.basementH | 0) + 1 : 0;  // the basement's layers below the ground floor
@@ -2137,6 +2141,19 @@ export function build(layIn, cfg, palette, roomAccent) {
       // (a room's own design can carry its own pad size: 'pads:19')
       const s = sp.id, [over, overPad] = String((curAcc && curAcc[s] && curAcc[s].floor) || '').split(':');
       if (sp.kind !== 'room' && !(sp.kind === 'hub' && over)) continue;   // corridors and the core keep their own floors
+      // the tier wheel, in a circle as wide as the room allows; the floor round it stays plain
+      const wheel = over === 'wheel' && curAcc[s].wheel;
+      if (wheel) {
+        const q = sp.box, cx = (q.x0 + q.x1) / 2, cz = (q.z0 + q.z1) / 2, R = Math.min(q.x1 - q.x0, q.z1 - q.z0) / 2 + 0.35;
+        const own = new Set(['floor', 'aisle', 'accent', 'light'].map(n => role(n, s)).concat(ref(palette.light)));
+        for (let z = q.z0; z <= q.z1; z++) for (let x = q.x0; x <= q.x1; x++) {
+          const i = idx(x, Y, z);
+          if (P.sid[at(x, z)] !== s || P.type[at(x, z)] !== FLOOR || nearVoid(x, z) || !own.has(vox[i])) continue;
+          const part = wheelFloor(x - cx, z - cz, R);
+          vox[i] = part === null ? role('floor', s) : part === 'light' && cfg.floorLights ? role('light', s) : ref(wheel[part === 'light' ? 'line' : part]);
+        }
+        continue;
+      }
       const key = designFor(cfg.floorStyle, over, cfg.seed, st.k, s);
       const mine = new Set(['floor', 'aisle', 'accent', 'light'].map(n => role(n, s)).concat(ref(palette.light)));
       // machine pads: the side chosen, or for "auto" the one that suits the player's progress, shrinking to fit

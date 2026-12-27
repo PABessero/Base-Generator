@@ -7,7 +7,7 @@ import { MAX_PLOT, roomsSizable } from './layout.js';
 
 // the floor designs a room can have instead of the building's
 export const ROOM_FLOORS = [['', 'Floor: as building'], ...FLOOR_DESIGNS.filter(d => d.key !== 'mixed').map(d => [d.key, d.label]),
-  ...PADS.map(p => [`pads:${p}`, `Machine pads, ${p} × ${p}`])];
+  ...PADS.map(p => [`pads:${p}`, `Machine pads, ${p} × ${p}`]), ['wheel', 'Tier wheel (the quest book\'s wheel, in the tiers\' colours)']];
 
 // the rooms of a built plan (compute()'s plan: lays and accs), floor by floor; a floor repeating the one below
 // is left out and the label of the one it repeats says so. Each room: f (its floor), name, orig (its first name),
@@ -66,7 +66,7 @@ export function roomRows(S, plan) {
       }
       rooms.push({ f, name: s.name, orig: s.origName || s.name, ...(building ? { building } : {}), size: `${w} × ${l} inside${s.kind === 'hub' ? ' · core' : ''}`,
         accent: a.accent || S.palette.accent, bar: a.bar || S.palette.bar, floor: ov.floor || '',
-        w, l, want, sizable: !s.tower && !s.stairTower && roomsSizable(S), note: notes.length ? notes.join(' · ') : null });
+        w, l, want, height: ov.height || null, tall: s.kind === 'room' && f === plan.lays.length - 1, sizable: !s.tower && !s.stairTower && roomsSizable(S), note: notes.length ? notes.join(' · ') : null });
     }
     out.push({ label, rooms });
   });
@@ -106,6 +106,12 @@ export function setRoomSize(S, f, name, w, l) {
   const ov = { ...(S.roomOverrides[rk(f, name)] || {}) };
   const W = v(w), L = v(l);
   if (W || L) ov.size = { w: W, l: L }; else delete ov.size;
+  if (Object.keys(ov).length) S.roomOverrides[rk(f, name)] = ov; else delete S.roomOverrides[rk(f, name)];
+}
+// a room's own ceiling height on the top floor (0 or blank: the Room ceiling height)
+export function setRoomHeight(S, f, name, h) {
+  const ov = { ...(S.roomOverrides[rk(f, name)] || {}) }, v = Math.round(+h) || 0;
+  if (v > 0) ov.height = Math.max(3, Math.min(40, v)); else delete ov.height;
   if (Object.keys(ov).length) S.roomOverrides[rk(f, name)] = ov; else delete S.roomOverrides[rk(f, name)];
 }
 // the size for all rooms, width × length inside, on every floor: a least size (a room smaller than it is brought up
