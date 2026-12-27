@@ -84,24 +84,24 @@ test('every element formState shows or hides, or relabels, is in index.html', ()
 
 test('form gives each control for a plan with the rules applied and the plan\'s values', async () => {
   const { form } = await import('../docs/js/settings.js');
-  const { STYLES } = await import('../docs/js/layout.js');
-  for (const style of Object.keys(STYLES)) for (const floors of [1, 3]) {
+  const { ALL_STYLES } = await import('../docs/js/layout.js');
+  for (const style of Object.keys(ALL_STYLES)) for (const floors of [1, 3]) {
     const S = { ...DEFAULT(), style, floors, noLights: floors > 1 };
     const f = form(S, ['T0 Beginnings', 'T1 Surface', 'No recipe found']), st = formState(S);
     const items = [...f.panels.flatMap(p => p.groups.flatMap(g => g.items)), ...Object.values(f.windows).flatMap(w => w.items)];
     assert.equal(items.length, all.length);
     for (const i of items) {
-      if (i.id in st.hidden) assert.equal(i.hidden, st.hidden[i.id], `${style}: ${i.id}`);
-      if (i.in) assert.equal(i.hidden, st.hidden[i.in], `${style}: ${i.key}`);
+      if (i.id in st.hidden) assert.equal(i.hidden, st.hidden[i.id] || st.hiddenKeys.includes(i.key), `${style}: ${i.id}`);
+      if (i.in) assert.equal(i.hidden, st.hidden[i.in] || st.hiddenKeys.includes(i.key), `${style}: ${i.key}`);
       if (i.type === 'check') { assert.equal(i.value, !!S[i.key], i.key); assert.equal(i.off, LIGHT_SWITCHES.includes(i.key) && floors > 1, i.key); }
       if (i.type === 'range') assert.equal(i.value, S[i.key], i.key);
       if (i.type === 'select') assert.ok(i.options.some(([v]) => v === i.value) || i.key === 'progress', `${style}: ${i.key} = ${i.value} is one of its choices`);
     }
     const sel = k => items.find(i => i.key === k);
-    assert.deepEqual(sel('style').options.map(o => o[0]), Object.keys(STYLES));
+    assert.deepEqual(sel('style').options.map(o => o[0]), Object.keys(ALL_STYLES));
     assert.deepEqual(sel('progress').options.map(o => o[0]), ['', 'T0 Beginnings', 'T1 Surface']);
     assert.equal(sel('atrium').max, floors);
-    assert.equal(sel('rooms').label, STYLES[style].district ? 'Number of buildings (about)' : 'Number of rooms (including the core or main hall)');
+    assert.equal(sel('rooms').label, ALL_STYLES[style].district ? 'Number of buildings (about)' : 'Number of rooms (including the core or main hall)');
     assert.equal(f.panels[0].groups.find(g => g.id === 'castleF').hidden, style !== 'castle');
   }
 });

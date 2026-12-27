@@ -1,4 +1,4 @@
-import { STYLES, oddSize, MAX_PLOT, roomsSizable } from './layout.js';
+import { STYLES, ALL_STYLES, isWheel, oddSize, MAX_PLOT, roomsSizable } from './layout.js';
 import { floorPlan as planOf, floorLays } from './plans.js';
 import { stairTowersOn } from './stairtowers.js';
 import { chunkSpan, isSeamWarning } from './check.js';
@@ -139,7 +139,7 @@ function renderFloorPlans() {
 
 function syncControls() {
   const st = $('style');
-  if (!st.options.length) for (const [k, v] of Object.entries(STYLES)) st.add(new Option(v.label, k));
+  if (!st.options.length) for (const [k, v] of Object.entries(ALL_STYLES)) st.add(new Option(v.label, k));
   for (const k of NUMS) { $(k).value = S[k]; if ($(k + 'R')) $(k + 'R').value = S[k]; }
   for (const k of SELS) $(k).value = S[k];
   for (const k of CHKS) $(k).checked = !!S[k];
@@ -153,7 +153,11 @@ function syncControls() {
   [$('ox').value, $('oy').value, $('oz').value] = S.origin;
   $('facing').value = String(S.facing | 0);
   $('styleHint').textContent = fs.texts.styleHint;
+  // the controls a plan has no use for, by their setting (a tier wheel's), then those the rules show or hide by id
+  for (const k of [...NUMS, ...SELS, ...CHKS, 'seed', 'noLights']) { const el = $(k).closest('.fld, .chk, .row'); if (el) el.hidden = fs.hiddenKeys.includes(k); }
   for (const [id, hide] of Object.entries(fs.hidden)) $(id).hidden = hide;
+  $('wheelHint').textContent = fs.texts.wheelHint;
+  $('bRecolor').hidden = isWheel(S);   // its tiers keep their own colours
   for (const [id, text] of Object.entries(fs.labels)) setLabel($(id), text);
   $('atrium').max = $('atriumR').max = fs.max.atrium;
   renderFloorPlans();
@@ -166,6 +170,7 @@ function syncControls() {
 // the footprint the plan builds: with odd room sizes an odd one, and grown where room sizes needed it
 function footprintText() {
   const w = S.oddRooms ? oddSize(S.width | 0) : S.width | 0, l = S.oddRooms ? oddSize(S.length | 0) : S.length | 0;
+  if (isWheel(S)) return LAY?.wheel ? `${LAY.W}×${LAY.L}` : '';
   const g = LAY && LAY.grew;
   return g ? `${w + g.w}×${l + g.l} (grown ${g.w} × ${g.l} to fit room sizes)` : `${w}×${l}`;
 }
@@ -175,9 +180,9 @@ function summarize() {
   $('oddHint').hidden = !S.oddRooms;
   $('oddHint').textContent = oddHintText(S);
   const on = (k, t) => S[k] ? [t] : [];
-  const style = (STYLES[S.style]?.label || S.style).split(' (')[0];
+  const style = (ALL_STYLES[S.style]?.label || S.style).split(' (')[0];
   const sums = {
-    sumLayout: `${style}, ${footprintText()}, ${S.rooms} ${STYLES[S.style]?.district ? 'buildings' : `${{ round: 'round ', mixed: '', hub: '', octagon: 'eight-sided ', octmixed: '' }[S.roomShape] ?? ''}${S.oddRooms ? 'odd-sized ' : ''}rooms`}`,
+    sumLayout: isWheel(S) ? `${style}, ${footprintText()}, ${S.wheelPads} OneBlock space${S.wheelPads > 1 ? 's' : ''} per tier` : `${style}, ${footprintText()}, ${S.rooms} ${STYLES[S.style]?.district ? 'buildings' : `${{ round: 'round ', mixed: '', hub: '', octagon: 'eight-sided ', octmixed: '' }[S.roomShape] ?? ''}${S.oddRooms ? 'odd-sized ' : ''}rooms`}`,
     sumFloors: [S.floors < 2 ? '1 floor' : `${S.floors} floors`, ...(S.floors > 1 && (S.atrium | 0) > 1 ? [`atrium ×${S.atrium}`] : []), ...(S.floors > 1 && S.overhang && !stairTowersOn(S) ? [`overhang ${S.overhang}`] : []), ...(stairTowersOn(S) ? [`${S.stairTowers} stair tower${S.stairTowers > 1 ? 's' : ''}`] : []), ...(S.floors > 1 && S.massing && S.massing !== 'none' && !STYLES[S.style]?.district && !STYLES[S.style]?.repeat ? [`massing: ${S.massing === 'hero' ? 'hero tower' : S.massing}`] : []), ...(S.basement ? [`basement ${S.basementH}`] : []), ...(S.cryptLevels > 0 && S.style !== 'tomb' ? [`${S.cryptLevels} crypt level${S.cryptLevels > 1 ? 's' : ''}`] : []), ...(S.floors > 1 && S.service ? ['service floors'] : [])].join(', '),
     sumHeights: `rooms ${S.roomH}, core ${S.hubH}, corridors ${S.corrH}`,
     sumBlocks: (S.preset || (S.paletteFrom ? `${S.paletteFrom}, new palette` : 'custom')) + (S.progress ? ` · ${S.progress}` : ''),
@@ -187,6 +192,7 @@ function summarize() {
     sumRooms: S.perRoom ? 'own colours' : 'one accent',
     sumPlace: S.origin.join(' ') + (S.facing & 3 ? ` · turned ${['', '90° clockwise', '180°', '90° anticlockwise'][S.facing & 3]}` : ''),
   };
+  if (isWheel(S)) Object.assign(sums, { sumFloors: 'not used by a tier wheel', sumHeights: '', sumDetails: 'not used by a tier wheel', sumAngles: '', sumLight: S.noLights ? 'no light sources' : S.autoLight ? 'no dark spots' : '', sumRooms: S.perRoom ? 'the tiers\' colours' : 'one accent' });
   for (const [id, t] of Object.entries(sums)) if ($(id)) $(id).textContent = t;
 }
 
@@ -293,7 +299,7 @@ function bindControls() {
   addLocks();
   for (const k of NUMS) {
     const n = $(k), r = $(k + 'R');
-    const set = v => { if (!setSetting(S, k, v)) return; n.value = S[k]; if (r) r.value = S[k]; if (k === 'floors' || k === 'overhang' || k === 'cryptLevels') syncControls(); changed(); };
+    const set = v => { if (!setSetting(S, k, v)) return; n.value = S[k]; if (r) r.value = S[k]; if (k === 'floors' || k === 'overhang' || k === 'cryptLevels' || k.startsWith('wheel')) syncControls(); changed(); };
     n.addEventListener('change', () => set(n.value));
     if (r) r.addEventListener('input', () => set(r.value));
   }
@@ -688,7 +694,7 @@ function renderRooms() {
         }
         if (rm.note) { note = document.createElement('small'); note.className = 'rsznote'; note.textContent = rm.note; }
       }
-      row.append(name, mk('accent', rm.accent, 'Accent'), mk('bar', rm.bar, 'Light bars'), fd, sm);
+      row.append(name, mk('accent', rm.accent, isWheel(S) ? 'Colour' : 'Accent'), ...(isWheel(S) ? [] : [mk('bar', rm.bar, 'Light bars'), fd]), sm);
       if (sz) row.append(sz);
       if (note) row.append(note);
       box.append(row);
@@ -1183,6 +1189,7 @@ const lightUp = r => lightUpBuild(S, r);
 function run(result = null) {
   const t0 = performance.now();
   const oldF = MODEL ? MODEL.floorY : 0;
+  const wasWheel = !!MODEL?.wheel;
   const cutWasFull = !MODEL || view.cut >= MODEL.H;
   const r = result || compute();
   ({ lays: LAYS, accs: FLOORACC } = r.plan);
@@ -1190,6 +1197,7 @@ function run(result = null) {
   MODEL = r.model;
   STATS = r.stats;
   $('ghostsL').hidden = $('ghostsL2').hidden = !(MODEL.pads && MODEL.pads.length);   // machine outlines: only with machine pads
+  if (MODEL.wheel && !wasWheel) view.level = oldF;                 // the wheel's floor, not the railing over it
   view.level = Math.max(0, view.level + MODEL.floorY - oldF);      // stay on the same storey when the basement changes
   renderRooms();
   summarize();   // the footprint may have grown
@@ -1308,6 +1316,7 @@ function layerName(y) {
   if (st.top && r === S.roomH + 1) return pre + 'room ceilings';
   if (r === S.doorH + 1) return pre + 'door headers';
   if (st.top && r > Math.max(S.roomH, S.hubH, S.corrH) + 1) return 'roof parapet';
+  if (MODEL.wheel) return 'railing';
   return pre + (r === 1 ? 'skirting' : 'walls');
 }
 

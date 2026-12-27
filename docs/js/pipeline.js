@@ -7,7 +7,8 @@
 // It keeps to plain JavaScript: no DOM, fetch, storage or other browser APIs.
 import { floorLays, floorPlan, roomKey } from './plans.js';
 import { build, computeLight, fixDarkSpots, lightStats, ROLES } from './build.js';
-import { STYLES, RANDOM_PLOT } from './layout.js';
+import { STYLES, RANDOM_PLOT, isWheel } from './layout.js';
+import { computeWheel } from './wheel.js';
 import { evenRooms } from './oddrooms.js';
 import { stairTowersOn } from './stairtowers.js';
 import { setOtherGroup, setProgress, canMake } from './colour.js';
@@ -160,6 +161,7 @@ export function paletteInfo(S, cat) {
 // for Randomize to check everything else first; lightUp adds it.
 export function compute(S, cat, light = true) {
   setProgress(progressIndex(S, cat));                     // which blocks the player can make, for the room accents
+  if (isWheel(S)) { const r = computeWheel(S, cat); return light ? lightUp(S, r) : r; }
   const pal = paletteInfo(S, cat);
   // plans for every floor; if two floors can only be joined by a ladder (or not at all), try other variations of the
   // upper floor's plan (and the floors above it, which sit inside it) to make room for stairs

@@ -50,6 +50,7 @@ A server takes files up to 256 KB with the pack's settings, and the planner says
 | `docs/js/app.js`, `ui.js` | Controls, block picker, saving and sharing |
 | `docs/js/pipeline.js` | From settings to a finished build |
 | `docs/js/layout.js`, `plans.js`, `floors.js` | Floor plans and floor designs |
+| `docs/js/wheel.js` | The tier wheel, a platform instead of a building |
 | `docs/js/build.js` | Turns a plan into blocks: stairs, slopes, pillars, lighting |
 | `docs/js/shapes.js`, `framed.js` | The sloped shapes, and the FramedBlocks piece for each |
 | `docs/js/schematic.js` | The exports: `.nbt`, `.schem` and setblock commands |

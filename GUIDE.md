@@ -163,6 +163,40 @@ Several buildings with streets and open ground between them. Each building has i
 - **Avenue**: statues or obelisks every 4 blocks along both sides of the causeway, or **obelisks in threes** with the middle one taller. **Sacred lake**: a pool 2 deep behind the pyramid (beside the causeway when there is no room behind). **Mastaba rows**: one-room huts in rows wherever there is room, nearest the pyramid first, 40 at most.
 - When something doesn't fit, it is left out with a note saying so: make the plot longer or wider. **Mirror one axis** mirrors it side to side; **Mirror both axes** mirrors the pyramid both ways and the rest side to side.
 
+### Tier wheel
+An open round platform instead of a building, after the wheel in the pack's quest book. It is one layer of floor, so you can build on it as you like.
+- **A wedge for each OneBlock tier** in that tier's colour: T0 starts at the north, then clockwise to T15. Black lines part the wedges, and a rim in the same colours runs round the edge.
+- **OneBlock spaces (5 × 5) per tier** (1 to 8, 4 to start with): marked squares for full-size OneBlock structures, at least 3 blocks apart so a breaker, a collector and a path fit between them, and so two structures of one tier never touch. The wheel grows to fit them.
+- **Machine floor depth**: the ring inside the wedges is each tier's own machine floor, about 190 blocks a tier at depth 10.
+- **Power area**: the dark middle has four square plots for power. At 75 across each plot is 19 × 19, enough for Mekanism's largest fission reactor, turbine or induction matrix (18 × 18).
+- **Railing round the edge** has a gap 5 wide at each side ticked under Outside entrances, for bridges.
+- **Colours between the tiers**: black, grey and white as in the quest book, or your theme's Base, Room floors and Aisles blocks. Each tier's colour can be changed under **Rooms**.
+
+How wide it is, with the machine floor at 10 and the power area at 75:
+
+| 5 × 5 spaces per tier | Blocks across |
+|---|---|
+| 1 | 135 |
+| 2 | 135 |
+| 3 | 147 |
+| 4 | 151 |
+| 5 | 157 |
+| 6 | 165 |
+| 8 | 175 |
+
+Roughly what the pack's quests ask you to make room for in each tier. The last column is an estimate for four 5 × 5 OneBlocks with their paths (about 260 blocks of floor) plus the tier's machines:
+
+| Tier | OneBlocks the quests ask for | Larger things to place | Floor, about |
+|---|---|---|---|
+| **T0 to T2** | 2 × 2 | A 9 × 9 field, Create machines, coke oven and blast furnace (3 × 3 × 3) | 350 to 450 |
+| **T3 to T5** | 2 × 2, then 3 × 3 | The Mekanism ore line, the first AE2 network, crystal growing | 400 to 500 |
+| **T6 to T7** | 2 × 2, then 3 × 3 | 5 × 5 and 7 × 7 crafting tables, mob farms (better on a platform of their own) | 400 to 500 |
+| **T8 to T10** | Two 5 × 5 | Reaction chambers, fission reactor (up to 18 × 18), Quantum Computer and SPS (7 × 7 × 7 each), 9 × 9 crafting table | 450 to 600 |
+| **T11 to T13** | One 5 × 5 or more | Ether laser, fluid tanks, solar neutron activators under open sky, draconic reactor (well away from the base) | 450 to 600 |
+| **T14 to T15** | One 5 × 5 or more | 5 to 20 Dyson ray receivers, Data Center (7 × 7 × 7) | 400 to 500 |
+
+The older farms keep running while you move on, so count every tier, not only the latest. Power is separate: one 18 × 18 plot each for a large reactor, its turbine and an induction matrix, and one for smaller generators.
+
 ### Castle
 A curtain wall round a bailey (the castle's courtyard), after real castles such as Harlech, Beaumaris and Bodiam.
 - **Towers** on every corner, and a **gatehouse** in the middle of the front (south) wall: a gate passage between two gate towers, with a doorway out and one into the bailey. On a narrow plot the gate goes straight through the wall without gate towers.

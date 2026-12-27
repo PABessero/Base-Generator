@@ -533,6 +533,23 @@ Run them with `npm test` (Node 20 or newer).
 - Stairs up the sides (a temple mirrored both axes; a temple with a stair up each side on a longer plot with low floors; a step pyramid with a stair up each side; a step pyramid with a stair up the front, mirrored both axes, with a perimeter wall; a temple mirrored front to back): the base passes the in-app checks with no slope seams; it has stair blocks outside the ground floor on each of the four sides (on the south and north only, mirrored front to back); mirrored both axes, every stair block has its mirror images both ways; from a cell beyond the foot of each stair every room of every floor is walked to; and with four stairs none of the ground floor's doorways is walled up.
 - The seed never picks the Temple (only True or Step), so old plans and Randomize build as before. The Roof comb setting starts off and shows only for a temple, which hides the Faces, Grand Gallery and Entrance passage settings and shows Outside stairs; a stair up each side hides the Entrance passage too. A roof comb on a step pyramid changes nothing.
 
+### Tier wheel
+<!-- test: tier wheel: every tier has its 5 × 5 spaces inside its own wedge, 3 blocks or more apart, and the power plots fit -->
+<!-- test: tier wheel: the wedges run clockwise from the north in the tiers' colours, all in blocks each tier has -->
+<!-- test: tier wheel: the railing goes all the way round but for the ticked entrances, and can be left out -->
+<!-- test: tier wheel: with a progress set it uses only blocks the player can make -->
+<!-- test: tier wheel: its own settings show, those of buildings are hidden, and the notes and lists fit it -->
+<!-- test: tier wheel: a tier renamed and recoloured under Rooms changes only its own wedge -->
+<!-- test: tier wheel: it exports, turns with Facing, and Randomize goes back to a building -->
+*Wheels from 1 to 8 spaces per tier, the smallest and largest power areas and machine floors, both colour choices, with and without the railing.*
+- Each passes the in-app checks, with no dark spots. Every tier has as many 5 × 5 spaces as asked, all on its own wedge, with floor under them, nothing on them and at least 3 blocks between any two. The four power plots lie inside the power area, and at the size it starts with each holds an 18 × 18 machine.
+- T0 starts at the north and the tiers follow clockwise. Each tier has a block of its own, one that can be made by that tier.
+- The railing has no hole anyone could walk through, a gap 5 wide at each ticked entrance, and is gone when switched off.
+- With T0, T1 or T3 as My progress, the floor uses only blocks that can be made by then.
+- Only the settings a wheel uses show for it, and its own settings show for no other style. The Rooms list has the 16 tiers and the power area, without room sizes.
+- Renaming a tier and changing its colour changes that tier's blocks and no others.
+- It keeps every block when turned and exports in both file formats. Randomize gives a building instead, unless the style is locked.
+
 ### Necropolis
 <!-- test: necropolis (${name}): its buildings round the pyramid, every room reached on foot from the gate, passing every check -->
 <!-- test: necropolis: what does not fit is left out, with a warning saying so -->

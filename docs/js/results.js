@@ -39,7 +39,7 @@ export function resultNotes(S, cat, r) {
   if (m.warnings && m.warnings.length) w.push(...m.warnings);
   // (a tomb's rooms are spread over its levels)
   const asked = S.rooms, got = m.tomb ? LAYS.reduce((n, l) => n + roomsOf(l), 0) : roomsOf(LAYS[0]);
-  if (got + (LAYS[0].sizeRemoved || []).length < asked) w.push(`Only ${got} of ${asked} rooms fit at this size and style. Make the footprint bigger or the corridors narrower.`);
+  if (!m.wheel && got + (LAYS[0].sizeRemoved || []).length < asked) w.push(`Only ${got} of ${asked} rooms fit at this size and style. Make the footprint bigger or the corridors narrower.`);
   if (m.moat && !m.water?.moat) w.push('The moat is dry: fill it with water yourself once the castle is built.');
   if (m.autoLights) w.push(`Added ${m.autoLights} extra floor light${m.autoLights > 1 ? 's' : ''}${m.roofLights ? ` (${m.roofLights} of them on roofs and terraces)` : ''} where the floor would otherwise be dark enough for mobs to spawn. They hide in the floor: a Framed Cube that looks like the floor block there, lit with glowstone dust, wherever it can be.`);
   const p = progressIndex(S, cat);

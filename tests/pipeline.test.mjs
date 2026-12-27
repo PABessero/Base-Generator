@@ -9,7 +9,7 @@ import { shareCode, readShare, codeIn } from '../docs/js/codec.js';
 const root = new URL('../', import.meta.url);
 
 test('shared core: no browser APIs in the modules that build a base', () => {
-  const files = ['pipeline', 'themes', 'plans', 'layout', 'build', 'floors', 'shapes', 'massing', 'stairtowers', 'colour', 'check', 'randomize', 'turn', 'schematic', 'framed', 'ghosts', 'settings', 'parts', 'rooms', 'results', 'gradients'];
+  const files = ['pipeline', 'themes', 'plans', 'layout', 'wheel', 'build', 'floors', 'shapes', 'massing', 'stairtowers', 'colour', 'check', 'randomize', 'turn', 'schematic', 'framed', 'ghosts', 'settings', 'parts', 'rooms', 'results', 'gradients'];
   // the API in use (a name followed by . or ( or new), not the word inside a string
   const BROWSER = /\b(document|window|localStorage|sessionStorage|navigator|location|performance)\s*\.|\b(fetch|requestAnimationFrame|atob|btoa)\s*\(|\bnew\s+(TextEncoder|TextDecoder|CompressionStream|DecompressionStream|Blob|Response|Image|Worker)\b/;
   const found = [];

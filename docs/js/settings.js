@@ -6,7 +6,8 @@
 //   [min, max]; min/max: the number box's), check, hint (a note; for: the control it explains; fold: folds away),
 //   more (a button opening a window), custom (a control the page draws itself). id: the element the rules show
 //   or hide; labelId: a label the rules change; in: a wrapper the rules show or hide; help: the tooltip.
-import { STYLES, oddSize } from './layout.js';
+import { STYLES, ALL_STYLES, isWheel, oddSize } from './layout.js';
+import { wheelText } from './wheel.js';
 import { floorPlan } from './plans.js';
 import { STAIR_TOWER_STYLES, stairTowersOn } from './stairtowers.js';
 
@@ -16,6 +17,7 @@ export const roundShape = sh => ['round', 'mixed', 'hub'].includes(sh);
 export const LIGHT_SWITCHES = ['floorLights', 'ceilingLights', 'courtLights', 'domeGlow', 'streetLamps', 'autoLight'];
 // the note under Style, for each style
 export const STYLE_HINTS = {
+  wheel: 'An open round platform like the wheel in the quest book: a wedge for each OneBlock tier in its own colour, T0 at the top and on clockwise. Each wedge has marked spaces for full-size 5 × 5 OneBlocks, with that tier\'s machine floor inside it, and the middle is for power generation.',
   cross: 'A core room with up to four arms, corner labs between them, and enclosed courtyards. 9 rooms gives the classic plan; more rooms split the arms.',
   ring: 'A core inside a ring corridor, with rooms around the outside edge. Set Centre to "Open courtyard" for a cloister.',
   spine: 'One long corridor down the middle with rooms on both sides and a main hall across the centre.',
@@ -44,6 +46,14 @@ export const PANELS = [
       { type: "select", key: "roomShape", label: "Room shape", options: [["rect", "Rectangular"], ["round", "Circular"], ["mixed", "Mix of circular and rectangular"], ["hub", "Circular core only"], ["octagon", "Eight-sided"], ["octmixed", "Mix of eight-sided and rectangular"]] },
       { type: "check", key: "oddRooms", label: "Odd room sizes", help: "Every room's floor comes out an odd number of blocks across, both ways, so it has a middle row and column (for a machine's controller, a doorway or a floor design's centre). Walls move a block where they need to; your other settings stay as they are." },
       { type: "hint", id: "oddHint", hidden: true },
+    ] },
+    { label: "Tier wheel", id: "wheelF", ctx: true, items: [
+      { type: "range", key: "wheelPads", label: "OneBlock spaces (5 × 5) per tier", slider: [1, 8], min: 1, max: 8, help: "How many full-size OneBlock structures (5 × 5 blocks each) every tier's wedge has room for. The wedges grow to fit them, with at least 3 blocks between two spaces for a breaker, a collector and a way through." },
+      { type: "range", key: "wheelMachines", label: "Machine floor depth (blocks)", slider: [5, 30], min: 5, max: 30, help: "How deep the machine floor of each tier is, between its wedge and the power area." },
+      { type: "range", key: "wheelPower", label: "Power area (blocks across)", slider: [41, 141], min: 41, max: 141, help: "How far across the round power area in the middle is. Its four square plots hold the reactors, turbines and batteries: at 75 each is 19 × 19, enough for the largest Mekanism fission reactor, turbine or induction matrix." },
+      { type: "select", key: "wheelColours", label: "Colours between the tiers", options: [["quest", "Quest book (black and white)"], ["theme", "My theme"]], help: "Quest book: black, dark grey and white lines round the tier colours, as in the pack's quest book. My theme: the theme's Base, Room floors and Aisles blocks instead." },
+      { type: "check", key: "wheelRail", label: "Railing round the edge", help: "A railing round the edge, so nobody walks off into the void, with a gap 5 wide at each side ticked under Outside entrances." },
+      { type: "hint", id: "wheelHint" },
     ] },
     { label: "Castle", id: "castleF", ctx: true, items: [
       { type: "select", key: "castlePlan", label: "Castle plan", options: [["random", "Picked from the seed"], ["keep", "Keep and bailey"], ["quad", "Quadrangle (ranges round a courtyard)"], ["concentric", "Concentric (two rings of walls)"], ["wards", "Two wards (a cross wall)"]] },
@@ -263,12 +273,13 @@ export const WINDOWS = {
 };
 
 // the settings of each kind, as the page lists them
-export const NUMS = ['width', 'length', 'rooms', 'terraceDepth', 'tombLevels', 'necroSats', 'cryptLevels', 'hall', 'corridor', 'door', 'floors', 'atrium', 'overhang', 'pillarSpacing', 'storeyH', 'serviceH', 'roomH', 'hubH', 'corrH', 'doorH', 'basementH', 'lightSpacing'];
-export const SELS = ['style', 'roomShape', 'roundRoof', 'center', 'floorStyle', 'padSize', 'massing', 'stairTowers', 'castlePlan', 'castleTowers', 'pyramidPlan', 'pyramidTop', 'pyramidRooms', 'pyramidFaces', 'faceBands', 'capstoneBlock', 'capstoneSize', 'pyramidStairs', 'necroPlace', 'tombDescent', 'tombEntrance', 'tombAxis', 'enclosure', 'avenue', 'obelisks', 'towerRoof', 'pyramidRoof', 'corridorEdges', 'windows', 'courtyard', 'crenels'];
-export const CHKS = ['cornerRidges', 'lightSlot', 'sarcophagus', 'serdab', 'necroDecor', 'basement', 'groundFill', 'service', 'autoLight', 'floorLights', 'ceilingLights', 'wallBars', 'bands', 'courtWindows', 'courtLights', 'domeGlow', 'hangTurrets', 'streetLamps', 'parapet', 'portcullis', 'barbican', 'moat', 'moatWater', 'drawbridge', 'flankTowers', 'machicolations', 'bartizans', 'talus', 'taludTablero', 'roofCombs', 'grandEntrance', 'perimeterWall', 'panelledWall', 'districtCauseway', 'bentApproach', 'corbelCeilings', 'wallNiches', 'pyramidEntrance', 'pyramidGallery', 'roofComb', 'tombDetails', 'hiddenChamber', 'pyramidShafts', 'relievingChambers', 'decay', 'tombWell', 'cryptHalls', 'causeway', 'sacredLake', 'mastabas', 'water', 'ridgeLines', 'parapetLamps', 'perRoom', 'shapes', 'chamfer', 'trim', 'bevel', 'roofSlope', 'skybridge', 'floatBridges', 'symmetric', 'mirror', 'oddRooms'];
+export const NUMS = ['wheelPads', 'wheelMachines', 'wheelPower', 'width', 'length', 'rooms', 'terraceDepth', 'tombLevels', 'necroSats', 'cryptLevels', 'hall', 'corridor', 'door', 'floors', 'atrium', 'overhang', 'pillarSpacing', 'storeyH', 'serviceH', 'roomH', 'hubH', 'corrH', 'doorH', 'basementH', 'lightSpacing'];
+export const SELS = ['wheelColours', 'style', 'roomShape', 'roundRoof', 'center', 'floorStyle', 'padSize', 'massing', 'stairTowers', 'castlePlan', 'castleTowers', 'pyramidPlan', 'pyramidTop', 'pyramidRooms', 'pyramidFaces', 'faceBands', 'capstoneBlock', 'capstoneSize', 'pyramidStairs', 'necroPlace', 'tombDescent', 'tombEntrance', 'tombAxis', 'enclosure', 'avenue', 'obelisks', 'towerRoof', 'pyramidRoof', 'corridorEdges', 'windows', 'courtyard', 'crenels'];
+export const CHKS = ['wheelRail', 'cornerRidges', 'lightSlot', 'sarcophagus', 'serdab', 'necroDecor', 'basement', 'groundFill', 'service', 'autoLight', 'floorLights', 'ceilingLights', 'wallBars', 'bands', 'courtWindows', 'courtLights', 'domeGlow', 'hangTurrets', 'streetLamps', 'parapet', 'portcullis', 'barbican', 'moat', 'moatWater', 'drawbridge', 'flankTowers', 'machicolations', 'bartizans', 'talus', 'taludTablero', 'roofCombs', 'grandEntrance', 'perimeterWall', 'panelledWall', 'districtCauseway', 'bentApproach', 'corbelCeilings', 'wallNiches', 'pyramidEntrance', 'pyramidGallery', 'roofComb', 'tombDetails', 'hiddenChamber', 'pyramidShafts', 'relievingChambers', 'decay', 'tombWell', 'cryptHalls', 'causeway', 'sacredLake', 'mastabas', 'water', 'ridgeLines', 'parapetLamps', 'perRoom', 'shapes', 'chamfer', 'trim', 'bevel', 'roofSlope', 'skybridge', 'floatBridges', 'symmetric', 'mirror', 'oddRooms'];
 // a padlock beside every setting Randomize changes; a locked setting keeps its value
 // (allRoomSize: the Rooms list's All rooms row, which has its own padlock)
-export const LOCKABLE = [...NUMS, ...SELS, ...CHKS.filter(k => k !== 'autoLight'), 'entrances', 'seed', 'preset', 'allRoomSize'];
+// (nor a tier wheel's own settings: Randomize never makes one)
+export const LOCKABLE = [...[...NUMS, ...SELS, ...CHKS].filter(k => k !== 'autoLight' && !k.startsWith('wheel')), 'entrances', 'seed', 'preset', 'allRoomSize'];
 
 // the floors above the ground with a plan of their own
 const ownPlans = S => Array.from({ length: S.floors - 1 }, (_, k) => floorPlan(S, k + 1)).filter(f => f.own);
@@ -283,7 +294,14 @@ export function oddHintText(S) {
     : 'Walls move a block where a room needs it; a wall that can\'t move stays a block thicker.';
 }
 
-// for a plan: hidden (element id -> true or false), labels (labelId -> text), off (setting -> true: shown but
+// the settings that matter for a tier wheel, which has no rooms, walls, roof or floors above: every other is hidden
+const WHEEL_KEYS = ['style', 'wheelPads', 'wheelMachines', 'wheelPower', 'wheelColours', 'wheelRail', 'entrances', 'progress', 'theme', 'parts', 'noLights', 'floorLights', 'autoLight', 'lightLevels',
+  'perRoom', 'roomList', 'materials', 'mirror', 'symmetric', 'allowSeams'];
+const ALL_ITEMS = () => [...PANELS.flatMap(p => p.groups.flatMap(g => g.items)), ...Object.values(WINDOWS).flatMap(w => w.items)];
+// the settings hidden by their key: those a tier wheel doesn't use
+const keysHidden = S => isWheel(S) ? ALL_ITEMS().filter(i => i.key && !WHEEL_KEYS.includes(i.key)).map(i => i.key) : [];
+
+// for a plan: hidden (element id -> true or false), hiddenKeys (settings whose control is hidden, whatever its id), labels (labelId -> text), off (setting -> true: shown but
 // does nothing), max (setting -> its largest value), hideOptions (setting -> the values not offered), texts
 // (a note's id -> its text)
 export function formState(S) {
@@ -358,6 +376,12 @@ export function formState(S) {
   h.shapesF = !S.shapes;
   h.roundRoofF = h.roundHint = !anyRoundRooms(S);
   h.oddHint = !S.oddRooms;
+  const hiddenKeys = keysHidden(S);
+  h.wheelF = !isWheel(S);
+  if (isWheel(S)) {
+    const shown = new Set(ALL_ITEMS().filter(i => WHEEL_KEYS.includes(i.key)).flatMap(i => [i.id, i.in]));
+    for (const id of Object.keys(h)) if (id !== 'wheelF') h[id] = !shown.has(id);
+  }
   const labels = {
     roomsLbl: district ? 'Number of buildings (about)' : 'Number of rooms (including the core or main hall)',
     corridorLbl: district ? 'Road width (asphalt is one wider)' : 'Corridor width',
@@ -365,7 +389,7 @@ export function formState(S) {
   // with no light sources, the switches for placing lights do nothing
   const off = Object.fromEntries(LIGHT_SWITCHES.map(k => [k, !!S.noLights]));
   const hideOptions = { center: S.style === 'ring' ? ['none'] : S.style === 'spine' ? ['courtyard'] : [] };
-  return { hidden: h, labels, off, max: { atrium: S.floors }, hideOptions, texts: { styleHint: STYLE_HINTS[S.style] || '', oddHint: oddHintText(S) } };
+  return { hidden: h, hiddenKeys, labels, off, max: { atrium: S.floors }, hideOptions, texts: { styleHint: STYLE_HINTS[S.style] || '', oddHint: oddHintText(S), wheelHint: isWheel(S) ? wheelText(S) : '' } };
 }
 
 // the controls for a plan, ready to draw from data: PANELS and WINDOWS with the rules applied.
@@ -374,11 +398,12 @@ export function formState(S) {
 export function form(S, tiers = []) {
   const st = formState(S), locks = S.locks || [];
   const choices = {
-    style: Object.entries(STYLES).map(([k, v]) => [k, v.label]),
+    style: Object.entries(ALL_STYLES).map(([k, v]) => [k, v.label]),
     progress: [['', 'Not set: every block'], ...tiers.filter(t => /^T\d/.test(t)).map(t => [t, t])],
   };
   const item = i => {
     const o = { ...i, hidden: i.id in st.hidden ? st.hidden[i.id] : i.in ? !!st.hidden[i.in] : !!i.hidden };
+    if (st.hiddenKeys.includes(i.key)) o.hidden = true;
     if (i.labelId && st.labels[i.labelId]) o.label = st.labels[i.labelId];
     if (i.type === 'hint' && i.id in st.texts) o.text = st.texts[i.id];
     if (i.type === 'select') {

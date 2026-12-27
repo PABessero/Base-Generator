@@ -1,7 +1,7 @@
 // The Blocks section as data: which parts of the base matter
 // for a plan, their groups, the themes with the stage each needs, and the changes the section makes (a theme, a
 // part's block). blocksForm(S, cat) gives all of it for a plan, ready to draw; materials(model) the blocks to gather.
-import { STYLES } from './layout.js';
+import { STYLES, isWheel } from './layout.js';
 import { ROLES, GRADIENT_PARTS } from './build.js';
 import { anyRoundRooms } from './settings.js';
 import { presets, presetTier, adaptToTier } from './themes.js';
@@ -25,6 +25,7 @@ const ROLE = Object.fromEntries(ROLES.map(r => [r.key, r]));
 
 // whether a part's block matters for the current settings (the Blocks list shows only those)
 export function roleShown(S, r) {
+  if (isWheel(S)) return (r.key === 'light' && !!S.floorLights) || (r.key === 'rail' && !!S.wheelRail && S.wheelColours === 'theme') || (r.key === 'accent' && !S.perRoom) || (S.wheelColours === 'theme' && ['base', 'floor', 'aisle'].includes(r.key));
   const below = S.basement || (S.cryptLevels | 0) > 0 && S.style !== 'tomb';
   if (r.sub && !below) return false;
   if (r.stairs && !below && S.floors < 2) return false;
@@ -75,6 +76,7 @@ export const glowTier = cat => cat.framed?.glow ?? 0;
 export const needTier = (cat, p) => Math.max(p.tier ?? 0, p.shape != null ? sawTier(cat) : 0, p.glow ? glowTier(cat) : 0);
 // whether a gradient's part shows for the current settings
 export function gradientShown(S, p) {
+  if (isWheel(S)) return false;
   const round = anyRoundRooms(S);
   if (p.key === 'towerWall') return round;
   if (p.key === 'dome') return round && S.roundRoof === 'dome';

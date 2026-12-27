@@ -1416,10 +1416,18 @@ export const STYLES = {
   tomb: { label: 'Tomb (a building on the surface over levels dug into the ground)', gen: genTomb, tomb: true },
   necropolis: { label: 'Necropolis (a pyramid with temples, satellite pyramids and mastabas round it)', gen: genNecropolis, district: true, sym: true, mirrorAxis: 'x', pyramid: true, necropolis: true },
 };
+// The styles that are not buildings: a platform laid out and built by its own module. Kept apart from STYLES, whose
+// styles generate() lays out and any floor can take.
+export const PLATFORMS = {
+  wheel: { label: 'Tier wheel (a round platform with a wedge for each OneBlock tier)', wheel: true },
+};
+export const isWheel = S => !!PLATFORMS[S.style]?.wheel;
+// every style the Style setting offers
+export const ALL_STYLES = { ...STYLES, ...PLATFORMS };
 
 // whether a style's rooms can be given sizes: not a pyramid's, a necropolis's or a tomb's, whose floors keep the
 // shape their faces, or the levels above and below, need
-export const roomsSizable = S => !STYLES[S.style]?.pyramid && !STYLES[S.style]?.tomb;
+export const roomsSizable = S => !PLATFORMS[S.style] && !STYLES[S.style]?.pyramid && !STYLES[S.style]?.tomb;
 
 // The room styles a pyramid's floors can take (its Floor plan setting): the pyramid chambers, or one of these
 // fitted inside each floor. Each fills its floor's whole square, so the faces stand on walls all round.

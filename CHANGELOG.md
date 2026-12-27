@@ -11,6 +11,11 @@ The planner uses [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH. 
 
 The version shows at the foot of the planner page.
 
+## 1.1.0 — 2026-12-27
+- **New style: Tier wheel.** An open round platform after the wheel in the quest book: a wedge in each OneBlock tier's colour with marked spaces for 5 × 5 OneBlock structures, a machine floor for each tier, and a power area in the middle. The number of spaces, the machine floor and the power area can be set. Randomize doesn't pick it.
+- The guide lists roughly how much space the pack's quests ask for in each tier.
+- The colour buttons in the Rooms list show their block again, not a thin black bar.
+
 ## 1.0.0 — 2026-12-27
 The first version for **Project OneBlock** 0.1.7 (Minecraft 1.21.1), from the GTNH base planner 1.36.1.
 - **Blocks:** about 21,700 blocks and their textures from the pack, in place of GTNH's. All 23 themes use blocks from the pack.

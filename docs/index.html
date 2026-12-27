@@ -108,7 +108,7 @@ select{text-overflow:ellipsis}
 .room>input{grid-column:1;grid-row:1}.room>small{grid-row:2}.room>.swb:nth-of-type(1){grid-column:2}.room>.swb:nth-of-type(2){grid-column:3}.room>.fdsel{grid-row:3}
 .room .fdsel{grid-column:1/-1;font-size:12px;padding:3px 4px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:inherit}
 .room .swb{grid-row:1/3;width:34px;height:34px;border:1px solid var(--rule);border-radius:5px;padding:2px;background:var(--bg)}
-.room .swb .sw{width:100%;height:100%}
+.room .swb .sw{display:block;width:100%;height:100%}
 .room>.rsz{grid-column:1/-1;grid-row:4;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute)}
 .room .rszn{width:54px;min-height:28px;font-size:12px;font-weight:400;padding:2px 4px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:inherit}
 .room .rszfit{flex:1;min-width:0;font-size:12px;padding:3px 4px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:inherit}
@@ -597,6 +597,14 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
       <label class="chk" title="Every room's floor comes out an odd number of blocks across, both ways, so it has a middle row and column (for a machine's controller, a doorway or a floor design's centre). Walls move a block where they need to; your other settings stay as they are."><input type="checkbox" id="oddRooms">Odd room sizes</label>
       <p class="hint" id="oddHint" hidden></p>
       </div></section>
+      <section class="sg ctx" id="wheelF"><h3 class="sgh"><button type="button" aria-expanded="true">Tier wheel</button></h3><div class="sgb">
+        <div class="fld"><span title="How many full-size OneBlock structures (5 × 5 blocks each) every tier's wedge has room for. The wedges grow to fit them, with at least 3 blocks between two spaces for a breaker, a collector and a way through.">OneBlock spaces (5 × 5) per tier</span><div class="rng"><input type="range" id="wheelPadsR" min="1" max="8"><input class="num" id="wheelPads" type="number" min="1" max="8"></div></div>
+        <div class="fld"><span title="How deep the machine floor of each tier is, between its wedge and the power area.">Machine floor depth (blocks)</span><div class="rng"><input type="range" id="wheelMachinesR" min="5" max="30"><input class="num" id="wheelMachines" type="number" min="5" max="30"></div></div>
+        <div class="fld"><span title="How far across the round power area in the middle is. Its four square plots hold the reactors, turbines and batteries: at 75 each is 19 × 19, enough for the largest Mekanism fission reactor, turbine or induction matrix.">Power area (blocks across)</span><div class="rng"><input type="range" id="wheelPowerR" min="41" max="141"><input class="num" id="wheelPower" type="number" min="41" max="141"></div></div>
+        <label class="fld" title="Quest book: black, dark grey and white lines round the tier colours, as in the pack's quest book. My theme: the theme's Base, Room floors and Aisles blocks instead."><span>Colours between the tiers</span><select id="wheelColours"><option value="quest">Quest book (black and white)</option><option value="theme">My theme</option></select></label>
+        <label class="chk" title="A railing round the edge, so nobody walks off into the void, with a gap 5 wide at each side ticked under Outside entrances."><input type="checkbox" id="wheelRail">Railing round the edge</label>
+        <p class="hint" id="wheelHint"></p>
+      </div></section>
       <section class="sg ctx" id="castleF"><h3 class="sgh"><button type="button" aria-expanded="true">Castle</button></h3><div class="sgb">
         <label class="fld"><span>Castle plan</span><select id="castlePlan"><option value="random">Picked from the seed</option><option value="keep">Keep and bailey</option><option value="quad">Quadrangle (ranges round a courtyard)</option><option value="concentric">Concentric (two rings of walls)</option><option value="wards">Two wards (a cross wall)</option></select></label>
         <label class="fld"><span>Castle towers</span><select id="castleTowers"><option value="random">Picked from the seed</option><option value="round">Round</option><option value="square">Square</option><option value="mixed">Round corners, square gate towers</option><option value="octagon">Eight-sided</option></select></label>
@@ -820,7 +828,7 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
         <li><a href="https://github.com/DruidicData/Base-Generator" target="_blank" rel="noopener">The original planner, for GT New Horizons</a></li>
       </ul>
       <footer class="credits">
-      <a href="changelog.html" target="_blank" rel="noopener" id="version">Version 1.0.0</a> ·
+      <a href="changelog.html" target="_blank" rel="noopener" id="version">Version 1.1.0</a> ·
       A fork of <a href="https://github.com/DruidicData/Base-Generator" target="_blank" rel="noopener">Base-Generator</a> by <a href="https://github.com/DruidicData" target="_blank" rel="noopener">DruidicData</a> (MIT), changed for Project OneBlock · <a href="guide.html" target="_blank" rel="noopener">Guide</a> · <a href="colours.html" target="_blank" rel="noopener">Colours, palettes and gradients how-to</a> ·
       Block textures belong to Mojang Studios and the mod authors (<a href="credits.html" target="_blank" rel="noopener">full credits</a>) ·
       Shape models from <a href="https://github.com/GTNewHorizons/ArchitectureCraft" target="_blank" rel="noopener">ArchitectureCraft</a> by gcewing (MIT) ·
@@ -1004,8 +1012,8 @@ dialog::backdrop{background:rgba(4,5,7,.62)}
 </dialog>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 <!-- modules: written by tools/stamp.mjs -->
-<script type="importmap">{"imports":{"./js/acmodels.js":"./js/acmodels.js?v=f5efb1ea67","./js/app.js":"./js/app.js?v=ffa384757b","./js/build.js":"./js/build.js?v=99e89f9937","./js/check.js":"./js/check.js?v=7e9513e33e","./js/codec.js":"./js/codec.js?v=1561d4ea25","./js/colour.js":"./js/colour.js?v=0c2bb3991a","./js/floors.js":"./js/floors.js?v=fb9fc452ba","./js/framed.js":"./js/framed.js?v=4a4e28629b","./js/free.js":"./js/free.js?v=d3c139b2a2","./js/ghosts.js":"./js/ghosts.js?v=1134c7a666","./js/gradients.js":"./js/gradients.js?v=11a6020db7","./js/layout.js":"./js/layout.js?v=6014f9007b","./js/massing.js":"./js/massing.js?v=53d7e51253","./js/oddrooms.js":"./js/oddrooms.js?v=f3c8e96b70","./js/parts.js":"./js/parts.js?v=59e4e596e5","./js/pipeline.js":"./js/pipeline.js?v=5ba5dd9b63","./js/plans.js":"./js/plans.js?v=598bb089fa","./js/randomize.js":"./js/randomize.js?v=9f67d5437a","./js/render.js":"./js/render.js?v=a4311ebdab","./js/results.js":"./js/results.js?v=e9f83f26cf","./js/rooms.js":"./js/rooms.js?v=0c66cf7f9c","./js/roomsize.js":"./js/roomsize.js?v=fdde381218","./js/schematic.js":"./js/schematic.js?v=e92a59aa4b","./js/settings.js":"./js/settings.js?v=45f77ced94","./js/shapes.js":"./js/shapes.js?v=77c35323bc","./js/stairtowers.js":"./js/stairtowers.js?v=6512eafddf","./js/themes.js":"./js/themes.js?v=5c0813f3a2","./js/turn.js":"./js/turn.js?v=6fcac74129","./js/ui.js":"./js/ui.js?v=c396d44592"}}</script>
-<script type="module" src="js/app.js?v=ffa384757b"></script>
+<script type="importmap">{"imports":{"./js/acmodels.js":"./js/acmodels.js?v=f5efb1ea67","./js/app.js":"./js/app.js?v=99a1f101b7","./js/build.js":"./js/build.js?v=99e89f9937","./js/check.js":"./js/check.js?v=7e9513e33e","./js/codec.js":"./js/codec.js?v=1561d4ea25","./js/colour.js":"./js/colour.js?v=0c2bb3991a","./js/floors.js":"./js/floors.js?v=fb9fc452ba","./js/framed.js":"./js/framed.js?v=4a4e28629b","./js/free.js":"./js/free.js?v=d3c139b2a2","./js/ghosts.js":"./js/ghosts.js?v=1134c7a666","./js/gradients.js":"./js/gradients.js?v=11a6020db7","./js/layout.js":"./js/layout.js?v=cd569ad03a","./js/massing.js":"./js/massing.js?v=53d7e51253","./js/oddrooms.js":"./js/oddrooms.js?v=f3c8e96b70","./js/parts.js":"./js/parts.js?v=6315cedc4e","./js/pipeline.js":"./js/pipeline.js?v=3aeab7d8b7","./js/plans.js":"./js/plans.js?v=598bb089fa","./js/randomize.js":"./js/randomize.js?v=9f67d5437a","./js/render.js":"./js/render.js?v=a4311ebdab","./js/results.js":"./js/results.js?v=3ff15d7083","./js/rooms.js":"./js/rooms.js?v=0c66cf7f9c","./js/roomsize.js":"./js/roomsize.js?v=fdde381218","./js/schematic.js":"./js/schematic.js?v=e92a59aa4b","./js/settings.js":"./js/settings.js?v=cd6f580114","./js/shapes.js":"./js/shapes.js?v=77c35323bc","./js/stairtowers.js":"./js/stairtowers.js?v=6512eafddf","./js/themes.js":"./js/themes.js?v=4d9e2755cb","./js/turn.js":"./js/turn.js?v=6fcac74129","./js/ui.js":"./js/ui.js?v=c396d44592","./js/wheel.js":"./js/wheel.js?v=cb2ae5019a"}}</script>
+<script type="module" src="js/app.js?v=99a1f101b7"></script>
 <!-- /modules -->
 </body>
 </html>
