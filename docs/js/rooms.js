@@ -2,11 +2,12 @@
 // with its size, colours and floor design, floor by floor, and the changes the section makes. Names and colours
 // are kept by name; on a floor with its own plan the key carries the floor (pipeline.js roomKey).
 import { roomKey as rk, ACCENT_SEQ, blockInfo } from './pipeline.js';
-import { FLOOR_DESIGNS } from './floors.js';
+import { FLOOR_DESIGNS, PADS } from './floors.js';
 import { MAX_PLOT, roomsSizable } from './layout.js';
 
 // the floor designs a room can have instead of the building's
-export const ROOM_FLOORS = [['', 'Floor: as building'], ...FLOOR_DESIGNS.filter(d => d.key !== 'mixed').map(d => [d.key, d.label])];
+export const ROOM_FLOORS = [['', 'Floor: as building'], ...FLOOR_DESIGNS.filter(d => d.key !== 'mixed').map(d => [d.key, d.label]),
+  ...PADS.map(p => [`pads:${p}`, `Machine pads, ${p} × ${p}`])];
 
 // the rooms of a built plan (compute()'s plan: lays and accs), floor by floor; a floor repeating the one below
 // is left out and the label of the one it repeats says so. Each room: f (its floor), name, orig (its first name),

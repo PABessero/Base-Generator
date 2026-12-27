@@ -129,7 +129,7 @@ export function makeFloors(S, cat, bump) {
     const acc = roomAccents(S, cat, l, k);
     accs.push(acc);
     const plain = r => S.noLights ? unlit(cat, r) : r;
-    accInfo.push(acc.map(a => a ? { accent: blockInfo(cat, plain(a.accent)), bar: blockInfo(cat, plain(a.bar)) } : null));
+    accInfo.push(acc.map(a => a ? { accent: blockInfo(cat, plain(a.accent)), bar: blockInfo(cat, plain(a.bar)), floor: a.floor } : null));
   });
   return { lays, accs, accInfo, noWell, atriumCut };
 }

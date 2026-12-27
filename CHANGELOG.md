@@ -11,6 +11,11 @@ The planner uses [semantic versioning](https://semver.org/): MAJOR.MINOR.PATCH. 
 
 The version shows at the foot of the planner page.
 
+## 1.2.0 — 2026-12-27
+- **Ready-made layout: Square ring.** A room for each OneBlock tier round a power hall, opened by a link: `#layout=square-ring` after the planner's address. See the guide.
+- **Machine pads of 19 × 19**, for Mekanism's largest reactors, turbines and induction matrices. A room can have its own pad size: pick it as the room's floor design in the Rooms list.
+- Fixed: a floor design chosen for one room in the Rooms list had no effect. Plans that hold one now build with it.
+
 ## 1.1.0 — 2026-12-27
 - **New style: Tier wheel.** An open round platform after the wheel in the quest book: a wedge in each OneBlock tier's colour with marked spaces for 5 × 5 OneBlock structures, a machine floor for each tier, and a power area in the middle. The number of spaces, the machine floor and the power area can be set. Randomize doesn't pick it.
 - The guide lists roughly how much space the pack's quests ask for in each tier.

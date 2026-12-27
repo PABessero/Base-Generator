@@ -38,8 +38,9 @@ const MIX = ['tiles', 'checker', 'chess', 'cross', 'medallion', 'rings', 'diamon
 // Machine pads: square pads for multiblock machines, each framed by a one-block service border (ports, cables and
 // pipes), with walkways between them and round the walls.
 // PADS: the pad sides offered. 3 and 5 fit nearly all of Immersive Engineering's machines (docs/multiblocks.json); the
-// larger ones suit the machines whose size the player chooses (Mekanism's tanks and reactors, Extreme Reactors).
-export const PADS = [3, 5, 7, 9, 11, 15];
+// larger ones suit the machines whose size the player chooses (Mekanism's tanks and reactors, Extreme Reactors); 19
+// holds Mekanism's largest, 18 × 18, and only comes where it is asked for.
+export const PADS = [3, 5, 7, 9, 11, 15, 19];
 // The pad side that suits each tier of My progress (a name from blocks.json "tiers"): Immersive Engineering's 3 and 5
 // wide machines first, Mekanism's from Modded Metals on. No progress set: 7.
 export const STAGE_PAD = { 'T0 Beginnings': 5, 'T1 Surface': 5, 'T2 Depths': 5, 'T3 Nether': 5, 'T4 Gemstones': 7, 'T5 Modded Metals': 7, 'T6 The End': 7, 'T7 Ancient': 9,

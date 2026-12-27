@@ -2134,14 +2134,15 @@ export function build(layIn, cfg, palette, roomAccent) {
     const nearVoid = (x, z) => { for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) if (P.T(x + dx, z + dz) === VOID) return true; return false; };
     for (const sp of P.spaces) {
       if (!sp.area || bridge(sp)) continue;
-      const s = sp.id, over = curAcc && curAcc[s] && curAcc[s].floor;
+      // (a room's own design can carry its own pad size: 'pads:19')
+      const s = sp.id, [over, overPad] = String((curAcc && curAcc[s] && curAcc[s].floor) || '').split(':');
       if (sp.kind !== 'room' && !(sp.kind === 'hub' && over)) continue;   // corridors and the core keep their own floors
       const key = designFor(cfg.floorStyle, over, cfg.seed, st.k, s);
       const mine = new Set(['floor', 'aisle', 'accent', 'light'].map(n => role(n, s)).concat(ref(palette.light)));
       // machine pads: the side chosen, or for "auto" the one that suits the player's progress, shrinking to fit
       // (an even room's spare cell goes on the side towards the middle of the plot, so mirrored plans stay so)
       const b = sp.box, toMid = (lo, hi, N) => Math.sign((N - 1) - (lo + hi));
-      const opts = { S, corridor: cfg.corridor, pad: padFor(cfg.padSize, cfg.progress), shrink: !(+cfg.padSize), r: sp.round ? sp.round.r : 0, cut: sp.octCut || 0,
+      const opts = { S, corridor: cfg.corridor, pad: padFor(overPad || cfg.padSize, cfg.progress), shrink: !(+(overPad || cfg.padSize)), r: sp.round ? sp.round.r : 0, cut: sp.octCut || 0,
         bias: [toMid(b.x0, b.x1, W), toMid(b.z0, b.z1, L)] };
       for (let z = b.z0; z <= b.z1; z++) for (let x = b.x0; x <= b.x1; x++) {
         const c = at(x, z);

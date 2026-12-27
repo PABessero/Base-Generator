@@ -163,6 +163,14 @@ Several buildings with streets and open ground between them. Each building has i
 - **Avenue**: statues or obelisks every 4 blocks along both sides of the causeway, or **obelisks in threes** with the middle one taller. **Sacred lake**: a pool 2 deep behind the pyramid (beside the causeway when there is no room behind). **Mastaba rows**: one-room huts in rows wherever there is room, nearest the pyramid first, 40 at most.
 - When something doesn't fit, it is left out with a note saying so: make the plot longer or wider. **Mirror one axis** mirrors it side to side; **Mirror both axes** mirrors the pyramid both ways and the rest side to side.
 
+### Ready-made layout: Square ring
+[Open the Square ring](https://pabessero.github.io/Base-Generator/#layout=square-ring) and change anything you like. It is the tier wheel made square, for bases whose machines stand along the walls.
+- **A room for each tier**, T0 at the top right of the middle and on clockwise. Each is at least 25 × 25 inside, with four or six marked 5 × 5 spaces in the middle and 95 blocks or more of straight wall round them.
+- **A power hall in the centre**, 49 × 49 inside and 21 high, with four 19 × 19 pads. Each pad holds one of Mekanism's largest reactors, turbines or induction matrices (18 × 18).
+- A corridor 5 wide joins every room to the hall, with a way out on each side.
+
+It is large, so build it in parts: the power hall and the corridor first, then a tier's room when you reach that tier.
+
 ### Tier wheel
 An open round platform instead of a building, after the wheel in the pack's quest book. It is one layer of floor, so you can build on it as you like.
 - **A wedge for each OneBlock tier** in that tier's colour: T0 starts at the north, then clockwise to T15. Black lines part the wedges, and a rim in the same colours runs round the edge.

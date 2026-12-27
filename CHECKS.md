@@ -533,6 +533,14 @@ Run them with `npm test` (Node 20 or newer).
 - Stairs up the sides (a temple mirrored both axes; a temple with a stair up each side on a longer plot with low floors; a step pyramid with a stair up each side; a step pyramid with a stair up the front, mirrored both axes, with a perimeter wall; a temple mirrored front to back): the base passes the in-app checks with no slope seams; it has stair blocks outside the ground floor on each of the four sides (on the south and north only, mirrored front to back); mirrored both axes, every stair block has its mirror images both ways; from a cell beyond the foot of each stair every room of every floor is walked to; and with four stairs none of the ground floor's doorways is walled up.
 - The seed never picks the Temple (only True or Step), so old plans and Randomize build as before. The Roof comb setting starts off and shows only for a temple, which hides the Faces, Grand Gallery and Entrance passage settings and shows Outside stairs; a stair up each side hides the Entrance passage too. A roof comb on a step pyramid changes nothing.
 
+### Ready-made layouts
+<!-- test: ready-made layouts: each opens as the page opens it and passes every check -->
+<!-- test: square ring: every tier has a room with four 5 × 5 spaces or more and 90 blocks of straight wall, and the power hall four 19 × 19 pads -->
+<!-- test: a floor design set for one room, with its own pad size, is the one built there -->
+- Every file in `docs/layouts` holds only settings the planner knows, and its base passes the in-app checks with no dark spots and no blocks past T2.
+- In the Square ring the 16 tiers follow clockwise from the north. Each room is 25 × 25 or more, with 4 or more 5 × 5 pads and 90 blocks or more of straight wall in runs of 5 or longer. The power hall has four 19 × 19 pads with at least 18 clear blocks above them.
+- A room set to machine pads of one size gets pads of that size, whatever the building's floor design, and the rooms beside it keep the building's.
+
 ### Tier wheel
 <!-- test: tier wheel: every tier has its 5 × 5 spaces inside its own wedge, 3 blocks or more apart, and the power plots fit -->
 <!-- test: tier wheel: the wedges run clockwise from the north in the tiers' colours, all in blocks each tier has -->

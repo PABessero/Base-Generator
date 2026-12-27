@@ -1502,6 +1502,9 @@ function bindExport() {
   let loaded = false;
   const m = location.hash.match(/#p=([\w-]+)/);
   if (m) { try { adopt(await readShare(m[0])); loaded = true; } catch (e) { /* bad link: fall back */ } }
+  // a ready-made layout (docs/layouts), by name; the link is dropped once loaded, so a reload keeps later changes
+  const ready = location.hash.match(/#layout=([\w-]+)/);
+  if (ready) { try { adopt(await (await fetch(`layouts/${ready[1]}.json`)).json()); loaded = true; history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* no such layout: fall back */ } }
   if (!loaded) { try { const s = localStorage.getItem(STORE); if (s) { adopt(JSON.parse(s)); loaded = true; } } catch (e) { /* ignore */ } }
   if (!loaded) adopt({});
   bindControls(); bindPicker(); bindGradients(); bindPalette(); bindView(); bindExport(); initShell({ onResize: drawView });

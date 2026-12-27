@@ -1,0 +1,378 @@
+{
+ "style": "ring",
+ "width": 163,
+ "length": 163,
+ "rooms": 17,
+ "symmetric": true,
+ "oddRooms": true,
+ "allRoomSize": {
+  "w": 25,
+  "l": 25
+ },
+ "roomH": 9,
+ "hubH": 21,
+ "corrH": 7,
+ "corridor": 5,
+ "door": 5,
+ "doorH": 5,
+ "courtyard": "open",
+ "floorStyle": "pads",
+ "padSize": "5",
+ "preset": null,
+ "paletteFrom": "Space station",
+ "roomNames": {
+  "North Room 3": "T0 Beginnings",
+  "North-West Room 3": "T1 Surface",
+  "North-West Room 4": "T2 Depths",
+  "West Room 3": "T3 Nether",
+  "West Room 6": "T4 Gemstones",
+  "North-West Room 8": "T5 Modded Metals",
+  "North-West Room 6": "T6 The End",
+  "North Room 5": "T7 Ancient",
+  "North Room 4": "T8 Monolium",
+  "North-West Room 5": "T9 Unununium",
+  "North-West Room 7": "T10 Storm",
+  "West Room 5": "T11 Singularium",
+  "West Room 1": "T12 Chaos",
+  "North-West Room 2": "T13 Ether",
+  "North-West Room 1": "T14 Stellar",
+  "North Room 1": "T15 Monolith",
+  "Core": "Power"
+ },
+ "roomOverrides": {
+  "T0 Beginnings": {
+   "accent": {
+    "id": "dyenamics:conifer_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:lime_luminax_block",
+    "meta": 0
+   }
+  },
+  "T1 Surface": {
+   "accent": {
+    "id": "dyenamics:peach_terracotta",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:brown_luminax_block",
+    "meta": 0
+   }
+  },
+  "T2 Depths": {
+   "accent": {
+    "id": "immersiveengineering:sheetmetal_colored_light_blue",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:light_gray_luminax_block",
+    "meta": 0
+   }
+  },
+  "T3 Nether": {
+   "accent": {
+    "id": "minecraft:red_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:red_luminax_block",
+    "meta": 0
+   }
+  },
+  "T4 Gemstones": {
+   "accent": {
+    "id": "excessive_utilities:colored_stone_cyan",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:cyan_luminax_block",
+    "meta": 0
+   }
+  },
+  "T5 Modded Metals": {
+   "accent": {
+    "id": "minecraft:yellow_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:yellow_luminax_block",
+    "meta": 0
+   }
+  },
+  "T6 The End": {
+   "accent": {
+    "id": "minecraft:amethyst_block",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:purple_luminax_block",
+    "meta": 0
+   }
+  },
+  "T7 Ancient": {
+   "accent": {
+    "id": "minecraft:brown_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:brown_luminax_block",
+    "meta": 0
+   }
+  },
+  "T8 Monolium": {
+   "accent": {
+    "id": "minecraft:honeycomb_block",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:orange_luminax_block",
+    "meta": 0
+   }
+  },
+  "T9 Unununium": {
+   "accent": {
+    "id": "minecraft:purple_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:purple_luminax_block",
+    "meta": 0
+   }
+  },
+  "T10 Storm": {
+   "accent": {
+    "id": "dyenamics:icy_blue_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:light_blue_luminax_block",
+    "meta": 0
+   }
+  },
+  "T11 Singularium": {
+   "accent": {
+    "id": "minecraft:orange_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:orange_luminax_block",
+    "meta": 0
+   }
+  },
+  "T12 Chaos": {
+   "accent": {
+    "id": "dyenamics:rose_terracotta",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:red_luminax_block",
+    "meta": 0
+   }
+  },
+  "T13 Ether": {
+   "accent": {
+    "id": "minecraft:magenta_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:magenta_luminax_block",
+    "meta": 0
+   }
+  },
+  "T14 Stellar": {
+   "accent": {
+    "id": "minecraft:yellow_wool",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:yellow_luminax_block",
+    "meta": 0
+   }
+  },
+  "T15 Monolith": {
+   "accent": {
+    "id": "minecraft:white_concrete",
+    "meta": 0
+   },
+   "bar": {
+    "id": "luminax:white_luminax_block",
+    "meta": 0
+   }
+  },
+  "Power": {
+   "size": {
+    "w": 49,
+    "l": 49
+   },
+   "floor": "pads:19"
+  }
+ },
+ "palette": {
+  "wall": {
+   "id": "chisel:panel/gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "base": {
+   "id": "chisel:panel/deepslate",
+   "meta": 0,
+   "glow": false
+  },
+  "pillar": {
+   "id": "chisel:panel/black_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "skirting": {
+   "id": "chisel:cut/gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "accent": {
+   "id": "minecraft:white_concrete",
+   "meta": 0
+  },
+  "frame": {
+   "id": "chisel:panel/black_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "floor": {
+   "id": "chisel:large_tile/gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "aisle": {
+   "id": "minecraft:white_concrete",
+   "meta": 0
+  },
+  "ceiling": {
+   "id": "chisel:panel/black_concrete",
+   "meta": 0
+  },
+  "light": {
+   "id": "luminax:white_luminax_block",
+   "meta": 0,
+   "glow": false
+  },
+  "bar": {
+   "id": "luminax:white_luminax_block",
+   "meta": 0
+  },
+  "glass": {
+   "id": "connectedglass:borderless_glass",
+   "meta": 0,
+   "glow": false
+  },
+  "window": {
+   "id": "connectedglass:borderless_glass",
+   "meta": 0,
+   "glow": false
+  },
+  "subFloor": {
+   "id": "chisel:raw/gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "subWall": {
+   "id": "chisel:panel/deepslate",
+   "meta": 0,
+   "glow": false
+  },
+  "stairs": {
+   "id": "minecraft:deepslate_tile_stairs",
+   "meta": 0,
+   "glow": false
+  },
+  "rail": {
+   "id": "connectedglass:tinted_borderless_glass_gray",
+   "meta": 0,
+   "glow": false
+  },
+  "slope": {
+   "id": "chisel:panel/gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "trim": {
+   "id": "luminax:white_luminax_block",
+   "meta": 0
+  },
+  "support": {
+   "id": "chisel:panel/black_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "supportCap": {
+   "id": "chisel:panel/deepslate",
+   "meta": 0,
+   "glow": false
+  },
+  "road": {
+   "id": "minecraft:gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "roadLine": {
+   "id": "minecraft:white_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "sidewalk": {
+   "id": "chisel:panel/light_gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "yard": {
+   "id": "immersiveengineering:sheetmetal_iron",
+   "meta": 0,
+   "glow": false
+  },
+  "green": {
+   "id": "minecraft:grass_block",
+   "meta": 0,
+   "glow": false
+  },
+  "path": {
+   "id": "chisel:panel/light_gray_concrete",
+   "meta": 0,
+   "glow": false
+  },
+  "plaza": {
+   "id": "chisel:panel/deepslate",
+   "meta": 0,
+   "glow": false
+  },
+  "lampPost": {
+   "id": "immersiveengineering:steel_fence",
+   "meta": 0,
+   "glow": false
+  },
+  "streetLight": {
+   "id": "luminax:light_blue_luminax_block",
+   "meta": 0,
+   "glow": false
+  },
+  "portcullis": {
+   "id": "minecraft:iron_bars",
+   "meta": 0,
+   "glow": false
+  },
+  "bridgeDeck": {
+   "id": "minecraft:spruce_planks",
+   "meta": 0,
+   "glow": false
+  },
+  "bridgeFrame": {
+   "id": "minecraft:spruce_log",
+   "meta": 0,
+   "glow": false
+  },
+  "chain": {
+   "id": "minecraft:chain",
+   "meta": 0,
+   "glow": false
+  }
+ }
+}
